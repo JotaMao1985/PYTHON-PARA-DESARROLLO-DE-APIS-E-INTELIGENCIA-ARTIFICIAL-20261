@@ -616,7 +616,7 @@ Una de las cuatro pruebas de 10.6; las otras comprueban `/health`, la extrapolac
 ```text requirements.txt
 fastapi==0.111.0
 uvicorn[standard]==0.30.1
-pydantic==2.7.4
+pydantic==2.13.5
 ```
 
 `==` fija los tres paquetes pedidos, no sus dependencias: para congelar el árbol, `pip freeze` o `pip-compile`.

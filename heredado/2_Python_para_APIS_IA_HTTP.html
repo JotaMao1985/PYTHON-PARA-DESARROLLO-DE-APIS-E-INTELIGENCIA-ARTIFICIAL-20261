@@ -1088,14 +1088,14 @@ source .venv/bin/activate
 # (Verás que tu terminal cambia: "(.venv) user@mac:~$")
 
 # 3. INSTALAR librerías (Se guardan en .venv, no en el sistema)
-pip install pandas==2.0.3 numpy scikit-learn
+pip install pandas==2.3.3 numpy scikit-learn
 
 # 4. CONGELAR versiones para compartir
 pip freeze > requirements.txt
 
 # --- Contenido generado en requirements.txt ---
-# numpy==1.24.3
-# pandas==2.0.3
+# numpy==2.5.4
+# pandas==2.3.3
 # ...`,
                             output: "(.venv) $ pip freeze > requirements.txt\n(Se crea el archivo con las versiones exactas)"
                         },

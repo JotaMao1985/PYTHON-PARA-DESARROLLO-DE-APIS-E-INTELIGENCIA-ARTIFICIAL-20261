@@ -1359,13 +1359,13 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
-pydantic==2.9.2
-scikit-learn==1.5.2
+pydantic==2.13.5
+scikit-learn==1.9.1
 joblib==1.4.2
-numpy==1.26.4
+numpy==2.4.6
 
 # Forzar la rueda CPU sufijada con +cpu.
-torch==2.4.1+cpu
+torch==2.15.0+cpu
 `;
 
         const pipCacheCode = `# Opción A — flag por comando (queda al gusto del autor).
@@ -1730,10 +1730,10 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
         // ============================================================
         const requirementsProyectoCode = `fastapi==0.115.0
 uvicorn[standard]==0.30.6
-pydantic==2.9.2
-scikit-learn==1.5.2
+pydantic==2.13.5
+scikit-learn==1.9.1
 joblib==1.4.2
-numpy==1.26.4
+numpy==2.4.6
 httpx==0.27.2          # requerido por TestClient
 pytest==8.3.3
 `;
@@ -2548,7 +2548,7 @@ document.getElementById("formulario").addEventListener("submit", async (evento) 
                                             Material elaborado para el curso de Python para APIs e Inteligencia Artificial.
                                         </p>
                                         <p className="text-[10px] mt-2 text-white/50">
-                                            Versiones de referencia: Python 3.14.10 · FastAPI 0.115 · scikit-learn 1.5 · Docker (Debian 12 bookworm).
+                                            Versiones de referencia: Python 3.14.10 · FastAPI 0.115 · scikit-learn 1.9 · Docker (Debian 12 bookworm).
                                         </p>
                                     </div>
                                 </footer>
