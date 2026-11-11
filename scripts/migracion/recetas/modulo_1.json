@@ -3,25 +3,26 @@
   "piezas": "build/migracion/m1",
   "salida": "1_Python_para_APIS_IA.html",
   "titulo_html": "Semana 1 — Del script al entorno de producción · Python para APIs e IA",
-  "descripcion": "Semana 1 del curso Python para Desarrollo de APIs e Inteligencia Artificial: Python 3.11.9, entornos virtuales, Git y decoradores. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
+  "descripcion": "Semana 1 del curso Python para Desarrollo de APIs e Inteligencia Artificial: la versión de Python que fija el curso (3.14.10), anotaciones de tipo, match, entornos virtuales con dependencias fijadas, Git y decoradores. Universidad Santo Tomás, Pregrado en Estadística.",
   "config": {
     "asignatura": "Python para Desarrollo de APIs e IA",
     "docente": "Javier Mauricio Sierra",
     "numero": "1",
     "titulo": "Del script al entorno de producción",
-    "subtitulo": "Configurar un entorno de desarrollo aislado y reproducible con Python 3.11.9, venv y Git",
+    "subtitulo": "Un entorno aislado y reproducible para el proyecto: Python 3.14.10, venv, requirements.txt y Git",
     "lema": "No vas a escribir una API hoy. Vas a montar el sitio donde va a vivir.",
-    "notaPie": "Material de la Semana 1. Pregrado en Estadística · 2026-II.",
+    "notaPie": "Material de la Semana 1. Pregrado en Estadística.",
     "horas": 4,
-    "ra": "Configurar un entorno de desarrollo aislado y reproducible con Python 3.11.9, venv y Git.",
-    "contenidoSyllabus": "Por qué Python 3.11.9: rendimiento y estabilidad. Entornos virtuales (venv frente a conda). Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de todo lo que viene.",
+    "ra": "Configurar un entorno de desarrollo aislado y reproducible con Python 3.14, venv y Git.",
+    "contenidoSyllabus": "Por qué el curso fija una versión de Python (3.14.10). Entornos virtuales y dependencias fijadas. Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de lo que viene.",
     "temas": [
-      "Python 3.11.9",
+      "Python 3.14",
+      "Anotaciones de tipo",
       "venv",
       "Git",
       "Decoradores"
     ],
-    "stack": "Python 3.11.9 · venv · Git · VS Code",
+    "stack": "Python 3.14 · venv · Git · mypy",
     "storageKey": "usta_2026i_apis_cap01"
   },
   "secciones": [
@@ -29,43 +30,58 @@
       "id": "portada",
       "componente": "AperturaSection",
       "titulo": "1. Antes de empezar",
-      "icono": "BookOpen"
+      "icono": "BookOpen",
+      "propia": true
     },
     {
-      "id": "m1",
-      "componente": "PythonModernoSection",
-      "titulo": "2. Python moderno: pattern matching y rendimiento",
-      "icono": "Cpu"
+      "id": "version",
+      "componente": "VersionSection",
+      "titulo": "2. La versión de Python, las anotaciones y match",
+      "icono": "Cpu",
+      "propia": true
     },
     {
-      "id": "m2",
+      "id": "entornos",
       "componente": "EntornosSection",
-      "titulo": "3. Entornos virtuales: venv frente a conda",
-      "icono": "Binary"
+      "titulo": "3. Entornos virtuales y dependencias fijadas",
+      "icono": "Layers",
+      "propia": true
     },
     {
-      "id": "m3",
-      "componente": "DockerSection",
-      "titulo": "4. Docker frente a entornos virtuales",
-      "icono": "Layers"
+      "id": "contenedor",
+      "componente": "ContenedorSection",
+      "titulo": "4. Cuándo un entorno no basta",
+      "icono": "Grid",
+      "propia": true
     },
     {
-      "id": "m4",
+      "id": "git",
       "componente": "GitSection",
-      "titulo": "5. Git y GitHub para investigadores",
-      "icono": "GitBranch"
+      "titulo": "5. Git para un solo desarrollador",
+      "icono": "GitBranch",
+      "propia": true
     },
     {
-      "id": "m5",
+      "id": "decoradores",
       "componente": "DecoradoresSection",
-      "titulo": "6. Decoradores como guardianes",
-      "icono": "FunctionSquare"
+      "titulo": "6. Decoradores",
+      "icono": "FunctionSquare",
+      "propia": true
     },
     {
-      "id": "synth",
+      "id": "practica",
+      "componente": "PracticaSection",
+      "titulo": "7. Práctica guiada: el repositorio del proyecto",
+      "icono": "Award",
+      "propia": true
+    },
+    {
+      "id": "sintesis",
       "componente": "SintesisSection",
-      "titulo": "7. Síntesis: de idea a análisis reproducible",
-      "icono": "Workflow"
+      "titulo": "8. Síntesis y puente al capítulo 2",
+      "icono": "Workflow",
+      "propia": true
     }
-  ]
+  ],
+  "componentes": "scripts/migracion/componentes/modulo_1.jsx"
 }
