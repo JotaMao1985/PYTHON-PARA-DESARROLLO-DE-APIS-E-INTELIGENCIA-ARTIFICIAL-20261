@@ -36,6 +36,10 @@ import verificar_fuentes as vf  # noqa: E402
 
 ROJO, VERDE, AMAR, GRIS, FIN = "\033[31m", "\033[32m", "\033[33m", "\033[90m", "\033[0m"
 
+# El `CodeBlock` con `outputs/*` es la regresión del 2026-11-11: ese `/*`, dentro
+# de un programa, abría un comentario hasta el `*/` de más abajo y se tragaba
+# el `<Referencias />` (ver `fuentes.sin_comentarios`).
+#
 # La sangría de ocho espacios no es decorativa: la regla 27 busca la última
 # lección del `curriculum` como `\n        const Nombre =`, que es como la
 # escribe `montar.py`.
@@ -52,6 +56,8 @@ CAPITULO = """<!DOCTYPE html>
             <div className="prose-lp">
                 <p>El dato de prueba sale de la obra ficticia <Cita k="ficticio_autor2019" loc="p. 12"/>.</p>
                 <p>La página ficticia lo confirma <Cita k="ficticio_pagina2024" loc="sección 2"/>.</p>
+                <CodeBlock title="Un programa" lang="shell" code={`ls outputs/*
+# <Cita k="no_es_una_cita"/> dentro de un programa no cuenta`} />
             </div>
         );
 
@@ -59,6 +65,7 @@ CAPITULO = """<!DOCTYPE html>
             <div className="prose-lp">
                 <p>Cierre de la prueba.</p>
                 <Referencias />
+                {/* el «outputs/*» del programa de arriba no puede abrir un comentario hasta aquí */}
             </div>
         );
         const curriculum = [

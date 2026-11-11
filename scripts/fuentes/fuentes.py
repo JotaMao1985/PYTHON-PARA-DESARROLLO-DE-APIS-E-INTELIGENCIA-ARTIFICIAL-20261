@@ -273,7 +273,15 @@ def sin_comentarios(texto):
 
     Los `//` precedidos de `:` se dejan: son los de `https://…`, y blanquear
     desde ahí se llevaría una cita escrita en el mismo renglón que una URL.
+
+    28549 · Antes se blanquean los programas de los `CodeBlock`, los
+    `code={`…`}`. En LPF el código va en propiedades por lenguaje y esto no
+    pasaba; aquí, el `outputs/*` de un bloque bash de la síntesis del
+    capítulo 1 abría un «comentario» que llegaba hasta el `*/` del siguiente
+    centinela y se tragaba el `<Referencias />`: la regla 27 decía que no
+    había lista. Y lo que va dentro de un programa tampoco es una cita.
     """
+    texto = re.sub(r"(?<=code=\{`)(?:[^`\\]|\\[\s\S])*(?=`\})", _blanquear, texto)
     texto = re.sub(r"/\*[\s\S]*?\*/", _blanquear, texto)
     return re.sub(r"(?<!:)//[^\n]*", _blanquear, texto)
 

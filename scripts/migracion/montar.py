@@ -520,11 +520,11 @@ def main():
     if t:
         texto = texto[:t[0]] + texto[t[1]:]
     previa = salida.read_text(encoding="utf-8") if salida.exists() else ""
-    t = tramo_refs(previa)
-    if t:
+    conservada = tramo_refs(previa)
+    if conservada:
         cierre = texto.rfind("</body>")
         k = texto.rfind("\n", 0, cierre) + 1
-        texto = texto[:k] + previa[t[0]:t[1]] + texto[k:]
+        texto = texto[:k] + previa[conservada[0]:conservada[1]] + texto[k:]
     secciones = entre(texto, INI_SEC, FIN_SEC)
     cuerpo_sec = texto[secciones[0]:secciones[1]] if secciones else ""
     cita = re.search(r"<(Cita|Referencias|Fuente)\b", cuerpo_sec + fuente_propia)
@@ -540,7 +540,7 @@ def main():
     if t and "newPlot" in texto[t[0]:t[1]]:
         print("    AVISO: queda un newPlot en las secciones sin sustituir", file=sys.stderr)
     if cita:
-        print(f"    {'isla de referencias conservada' if t else 'AVISO: el capítulo cita y no tiene isla de referencias'}"
+        print(f"    {'isla de referencias conservada' if conservada else 'AVISO: el capítulo cita y no tiene isla de referencias'}"
               f" — si cambiaron las citas, siguiente:\n"
               f"      python3 scripts/fuentes/estampar_referencias.py {receta['salida']}\n"
               f"      python3 scripts/fuentes/verificar_fuentes.py {receta['salida']}",
