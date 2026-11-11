@@ -82,7 +82,7 @@ def verificar_config_syllabus() -> tuple[int, int]:
 # Descripciones: se conserva la del módulo si existe; sólo se completa lo que falta
 # ---------------------------------------------------------------------------
 DESCRIPCION_POR_DEFECTO = {
-    3: "Modelado de entidades estadísticas con clases en Python 3.11.9: atributos, "
+    3: "Modelado de entidades estadísticas con clases en Python 3.14.10: atributos, "
        "métodos, composición frente a herencia, dataclasses y por qué Pydantic, "
        "SQLAlchemy y FastAPI exigen entender esto primero.",
     6: "Implementación de APIs con FastAPI: el type hinting como contrato "
@@ -158,7 +158,7 @@ REPARTO: dict[int, dict] = {
             "Convertir el módulo de limpieza de la semana 1 en una clase con estado",
             "Separar responsabilidades del pipeline en clases distintas",
             "Escribir la dataclass de la observación del proyecto, con sus tipos",
-            "Comprobar en Python 3.11.9 que @dataclass no valida los tipos que declara",
+            "Comprobar en Python 3.14.10 que @dataclass no valida los tipos que declara",
         ],
         "consulta": [
             "Constructor IA: generar una clase a partir de un concepto",
@@ -167,7 +167,7 @@ REPARTO: dict[int, dict] = {
         ],
         "nota": "La sección «Por qué esto es el cimiento del curso» es la bisagra de la "
                 "semana: enseña qué parte de lo que has visto hoy reaparece en las "
-                "semanas 4, 6 y 9. El entorno es Python 3.11.9, el mismo de la semana 1.",
+                "semanas 4, 6 y 9. El entorno es Python 3.14.10, el mismo de la semana 1.",
     },
     4: {
         "modo": "autonomo",
@@ -192,7 +192,7 @@ REPARTO: dict[int, dict] = {
         "nota": "Ésta es la única semana sin sesión de exposición: el syllabus la "
                 "declara «módulo de estudio autónomo: recorrer el material completo». "
                 "Por eso este material es más corto que el resto — no le falta nada, "
-                "está dimensionado para lo que es. Entorno: Python 3.11.9.",
+                "está dimensionado para lo que es. Entorno: Python 3.14.10.",
     },
     5: {
         "exposicion": [
@@ -216,7 +216,7 @@ REPARTO: dict[int, dict] = {
                 "no como herramienta de trabajo: es lo que el syllabus pide para esta "
                 "semana («Flask frente a los frameworks modernos») y lo que vas a "
                 "encontrar en el código Python que ya está en producción. Lo que tú "
-                "escribes, aquí y en el proyecto, es FastAPI sobre Python 3.11.9.",
+                "escribes, aquí y en el proyecto, es FastAPI sobre Python 3.14.10.",
     },
     6: {
         "exposicion": [
@@ -235,7 +235,7 @@ REPARTO: dict[int, dict] = {
         ],
         "nota": "Es la semana en la que el proyecto deja de ser un script: a partir de "
                 "aquí todo lo demás —dependencias, base de datos, pruebas, contenedor— "
-                "se monta encima de esta API. Entorno: Python 3.11.9 con FastAPI y Uvicorn.",
+                "se monta encima de esta API. Entorno: Python 3.14.10 con FastAPI y Uvicorn.",
     },
     7: {
         # Los minutos de la exposición son tiempo de clase asignado a cada
@@ -269,7 +269,7 @@ REPARTO: dict[int, dict] = {
                 "trabajo autónomo de la semana, según el syllabus, es añadir rangos lógicos "
                 "y descripciones de campo a los esquemas del proyecto integrador; la "
                 "sección 3 enseña cómo se escriben. "
-                "Entorno: Python 3.11.9 con Pydantic v2 y FastAPI.",
+                "Entorno: Python 3.14.10 con Pydantic v2 y FastAPI.",
     },
     8: {
         "exposicion": [
@@ -288,7 +288,7 @@ REPARTO: dict[int, dict] = {
         ],
         "nota": "El ejemplo de la cadena de conexión con la credencial embebida está "
                 "ahí para enseñar por qué NO se hace: es el antipatrón, no el patrón. "
-                "Entorno: Python 3.11.9 con FastAPI Depends y python-dotenv.",
+                "Entorno: Python 3.14.10 con FastAPI Depends y python-dotenv.",
     },
     9: {
         "exposicion": [
@@ -307,7 +307,7 @@ REPARTO: dict[int, dict] = {
             "Bibliografía y fuentes consultadas",
         ],
         "nota": "El histórico de predicciones que montes aquí es lo que la semana 13 "
-                "va a rellenar con las salidas del modelo. Entorno: Python 3.11.9 con "
+                "va a rellenar con las salidas del modelo. Entorno: Python 3.14.10 con "
                 "SQLAlchemy, SQLite y Alembic.",
     },
     10: {
@@ -329,13 +329,13 @@ REPARTO: dict[int, dict] = {
         ],
         "nota": "«Cada modo de fallo previsto» es la parte que se suele saltar y la que "
                 "la rúbrica mira: una API que sólo tiene pruebas del camino feliz no "
-                "está probada. Entorno: Python 3.11.9 con pytest, httpx y TestClient.",
+                "está probada. Entorno: Python 3.14.10 con pytest, httpx y TestClient.",
     },
     11: {
         "exposicion": [
             "Del entorno virtual al contenedor",
             "Contenedores frente a máquinas virtuales",
-            "Estructura del Dockerfile y la imagen base python:3.11.9-slim-bookworm",
+            "Estructura del Dockerfile y la imagen base python:3.14.10-slim-bookworm",
             "Construcción multietapa",
         ],
         "practica": [
