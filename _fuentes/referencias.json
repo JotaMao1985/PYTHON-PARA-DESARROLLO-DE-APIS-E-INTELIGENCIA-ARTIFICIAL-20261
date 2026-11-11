@@ -1,0 +1,2486 @@
+[
+  {
+    "id": "alembic-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "alembic",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          10,
+          22
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://alembic.sqlalchemy.org"
+  },
+  {
+    "id": "bray2017json",
+    "type": "report",
+    "author": [
+      {
+        "family": "Bray",
+        "given": "T."
+      }
+    ],
+    "title": "The JavaScript Object Notation (JSON) data interchange format",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2017",
+          12
+        ]
+      ]
+    },
+    "number": "RFC 8259",
+    "DOI": "10.17487/RFC8259",
+    "URL": "https://doi.org/10.17487/RFC8259",
+    "language": "en"
+  },
+  {
+    "id": "chacon2014progit",
+    "type": "book",
+    "author": [
+      {
+        "family": "Chacon",
+        "given": "Scott"
+      },
+      {
+        "family": "Straub",
+        "given": "Ben"
+      }
+    ],
+    "title": "Pro Git",
+    "publisher": "Apress",
+    "issued": {
+      "date-parts": [
+        [
+          "2014"
+        ]
+      ]
+    },
+    "edition": "2",
+    "DOI": "10.1007/978-1-4842-0076-6",
+    "ISBN": "978-1-4842-0077-3",
+    "URL": "https://git-scm.com/book/en/v2",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-python",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Docker"
+      }
+    ],
+    "title": "Python language-specific guide",
+    "container-title": "Docker documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/guides/python/",
+    "language": "en"
+  },
+  {
+    "id": "dusseault2007webdav",
+    "type": "report",
+    "author": [
+      {
+        "family": "Dusseault",
+        "given": "L."
+      }
+    ],
+    "title": "HTTP extensions for Web Distributed Authoring and Versioning (WebDAV)",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2007",
+          6
+        ]
+      ]
+    },
+    "number": "RFC 4918",
+    "DOI": "10.17487/RFC4918",
+    "URL": "https://doi.org/10.17487/RFC4918",
+    "language": "en"
+  },
+  {
+    "id": "efron1979bootstrap",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Efron",
+        "given": "B."
+      }
+    ],
+    "title": "Bootstrap methods: Another look at the jackknife",
+    "container-title": "The Annals of Statistics",
+    "issued": {
+      "date-parts": [
+        [
+          "1979"
+        ]
+      ]
+    },
+    "volume": "7",
+    "issue": "1",
+    "page": "1-26",
+    "DOI": "10.1214/aos/1176344552",
+    "URL": "https://doi.org/10.1214/aos/1176344552",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "FastAPI",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-errors",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Handling errors",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-nested",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Body - Nested models",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-testing",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Testing",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "FastAPI",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          10
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://github.com/fastapi/fastapi"
+  },
+  {
+    "id": "fielding2000architectural",
+    "type": "thesis",
+    "author": [
+      {
+        "family": "Fielding",
+        "given": "Roy Thomas"
+      }
+    ],
+    "title": "Architectural styles and the design of network-based software architectures",
+    "publisher": "University of California, Irvine",
+    "issued": {
+      "date-parts": [
+        [
+          "2000"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm",
+    "language": "en"
+  },
+  {
+    "id": "fielding2022caching",
+    "type": "report",
+    "author": [
+      {
+        "family": "Fielding",
+        "given": "R."
+      },
+      {
+        "family": "Nottingham",
+        "given": "M."
+      },
+      {
+        "family": "Reschke",
+        "given": "J."
+      }
+    ],
+    "title": "HTTP caching",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2022",
+          6
+        ]
+      ]
+    },
+    "number": "RFC 9111",
+    "DOI": "10.17487/RFC9111",
+    "URL": "https://doi.org/10.17487/RFC9111",
+    "language": "en"
+  },
+  {
+    "id": "fielding2022http11",
+    "type": "report",
+    "author": [
+      {
+        "family": "Fielding",
+        "given": "R."
+      },
+      {
+        "family": "Nottingham",
+        "given": "M."
+      },
+      {
+        "family": "Reschke",
+        "given": "J."
+      }
+    ],
+    "title": "HTTP/1.1",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2022",
+          6
+        ]
+      ]
+    },
+    "number": "RFC 9112",
+    "DOI": "10.17487/RFC9112",
+    "URL": "https://doi.org/10.17487/RFC9112",
+    "language": "en"
+  },
+  {
+    "id": "fielding2022semantics",
+    "type": "report",
+    "author": [
+      {
+        "family": "Fielding",
+        "given": "R."
+      },
+      {
+        "family": "Nottingham",
+        "given": "M."
+      },
+      {
+        "family": "Reschke",
+        "given": "J."
+      }
+    ],
+    "title": "HTTP semantics",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2022",
+          6
+        ]
+      ]
+    },
+    "number": "RFC 9110",
+    "DOI": "10.17487/RFC9110",
+    "URL": "https://doi.org/10.17487/RFC9110",
+    "language": "en"
+  },
+  {
+    "id": "fisher1936use",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Fisher",
+        "given": "R. A."
+      }
+    ],
+    "title": "The use of multiple measurements in taxonomic problems",
+    "container-title": "Annals of Eugenics",
+    "issued": {
+      "date-parts": [
+        [
+          "1936"
+        ]
+      ]
+    },
+    "volume": "7",
+    "issue": "2",
+    "page": "179-188",
+    "DOI": "10.1111/j.1469-1809.1936.tb02137.x",
+    "URL": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+    "language": "en"
+  },
+  {
+    "id": "gelman2006multilevel",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Gelman",
+        "given": "Andrew"
+      }
+    ],
+    "title": "Multilevel (hierarchical) modeling: What it can and cannot do",
+    "container-title": "Technometrics",
+    "issued": {
+      "date-parts": [
+        [
+          "2006"
+        ]
+      ]
+    },
+    "volume": "48",
+    "issue": "3",
+    "page": "432-435",
+    "DOI": "10.1198/004017005000000661",
+    "URL": "https://doi.org/10.1198/004017005000000661",
+    "language": "en"
+  },
+  {
+    "id": "gelmanhill2007data",
+    "type": "book",
+    "author": [
+      {
+        "family": "Gelman",
+        "given": "Andrew"
+      },
+      {
+        "family": "Hill",
+        "given": "Jennifer"
+      }
+    ],
+    "title": "Data analysis using regression and multilevel/hierarchical models",
+    "publisher": "Cambridge University Press",
+    "issued": {
+      "date-parts": [
+        [
+          "2007"
+        ]
+      ]
+    },
+    "DOI": "10.1017/CBO9780511790942",
+    "ISBN": "978-0-521-68689-1",
+    "URL": "https://doi.org/10.1017/CBO9780511790942",
+    "language": "en"
+  },
+  {
+    "id": "harris2020array",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "Walt",
+        "given": "Stéfan J.",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Taylor",
+        "given": "Julian"
+      },
+      {
+        "family": "Berg",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Picus",
+        "given": "Matti"
+      },
+      {
+        "family": "Hoyer",
+        "given": "Stephan"
+      },
+      {
+        "family": "Kerkwijk",
+        "given": "Marten H.",
+        "non-dropping-particle": "van"
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Haldane",
+        "given": "Allan"
+      },
+      {
+        "family": "Río",
+        "given": "Jaime Fernández",
+        "non-dropping-particle": "del"
+      },
+      {
+        "family": "Wiebe",
+        "given": "Mark"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Gérard-Marchant",
+        "given": "Pierre"
+      },
+      {
+        "family": "Sheppard",
+        "given": "Kevin"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Hameer"
+      },
+      {
+        "family": "Gohlke",
+        "given": "Christoph"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      }
+    ],
+    "title": "Array programming with NumPy",
+    "container-title": "Nature",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "volume": "585",
+    "issue": "7825",
+    "page": "357-362",
+    "DOI": "10.1038/s41586-020-2649-2",
+    "URL": "https://doi.org/10.1038/s41586-020-2649-2",
+    "language": "en"
+  },
+  {
+    "id": "henderson1981building",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Henderson",
+        "given": "Harold V."
+      },
+      {
+        "family": "Velleman",
+        "given": "Paul F."
+      }
+    ],
+    "title": "Building multiple regression models interactively",
+    "container-title": "Biometrics",
+    "issued": {
+      "date-parts": [
+        [
+          "1981"
+        ]
+      ]
+    },
+    "volume": "37",
+    "issue": "2",
+    "page": "391",
+    "DOI": "10.2307/2530428",
+    "URL": "https://doi.org/10.2307/2530428",
+    "language": "en"
+  },
+  {
+    "id": "httpx-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "HTTPX",
+    "issued": {
+      "date-parts": [
+        [
+          "2024",
+          12,
+          6
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://github.com/encode/httpx"
+  },
+  {
+    "id": "little2019statistical",
+    "type": "book",
+    "author": [
+      {
+        "family": "Little",
+        "given": "Roderick J. A."
+      },
+      {
+        "family": "Rubin",
+        "given": "Donald B."
+      }
+    ],
+    "title": "Statistical analysis with missing data",
+    "publisher": "Wiley",
+    "issued": {
+      "date-parts": [
+        [
+          "2019"
+        ]
+      ]
+    },
+    "edition": "3",
+    "DOI": "10.1002/9781119482260",
+    "ISBN": "978-0-470-52679-8",
+    "URL": "https://doi.org/10.1002/9781119482260",
+    "language": "en"
+  },
+  {
+    "id": "lubanovic2023fastapi",
+    "type": "book",
+    "author": [
+      {
+        "family": "Lubanovic",
+        "given": "Bill"
+      }
+    ],
+    "title": "FastAPI: Modern Python web development",
+    "publisher": "O'Reilly Media",
+    "issued": {
+      "date-parts": [
+        [
+          "2023"
+        ]
+      ]
+    },
+    "ISBN": "978-1-0981-3550-8",
+    "URL": "https://www.oreilly.com/library/view/fastapi/9781098135492/",
+    "language": "en"
+  },
+  {
+    "id": "maas2005sufficient",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Maas",
+        "given": "Cora J. M."
+      },
+      {
+        "family": "Hox",
+        "given": "Joop J."
+      }
+    ],
+    "title": "Sufficient sample sizes for multilevel modeling",
+    "container-title": "Methodology",
+    "issued": {
+      "date-parts": [
+        [
+          "2005"
+        ]
+      ]
+    },
+    "volume": "1",
+    "issue": "3",
+    "page": "86-92",
+    "DOI": "10.1027/1614-2241.1.3.86",
+    "URL": "https://doi.org/10.1027/1614-2241.1.3.86",
+    "language": "en"
+  },
+  {
+    "id": "mckinney2010data",
+    "type": "paper-conference",
+    "author": [
+      {
+        "family": "McKinney",
+        "given": "Wes"
+      }
+    ],
+    "title": "Data structures for statistical computing in Python",
+    "container-title": "Proceedings of the Python in Science Conference",
+    "issued": {
+      "date-parts": [
+        [
+          "2010"
+        ]
+      ]
+    },
+    "page": "56-61",
+    "event-title": "Proceedings of the Python in Science Conference",
+    "DOI": "10.25080/majora-92bf1922-00a",
+    "URL": "https://doi.org/10.25080/majora-92bf1922-00a",
+    "language": "en"
+  },
+  {
+    "id": "mckinney2022python",
+    "type": "book",
+    "author": [
+      {
+        "family": "McKinney",
+        "given": "Wes"
+      }
+    ],
+    "title": "Python for data analysis: Data wrangling with pandas, NumPy, and Jupyter",
+    "publisher": "O'Reilly Media",
+    "issued": {
+      "date-parts": [
+        [
+          "2022"
+        ]
+      ]
+    },
+    "edition": "3",
+    "ISBN": "978-1-0981-0403-0",
+    "URL": "https://wesmckinney.com/book/",
+    "language": "en"
+  },
+  {
+    "id": "nottingham2023problem",
+    "type": "report",
+    "author": [
+      {
+        "family": "Nottingham",
+        "given": "M."
+      },
+      {
+        "family": "Wilde",
+        "given": "E."
+      },
+      {
+        "family": "Dalal",
+        "given": "S."
+      }
+    ],
+    "title": "Problem details for HTTP APIs",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2023",
+          7
+        ]
+      ]
+    },
+    "number": "RFC 9457",
+    "DOI": "10.17487/RFC9457",
+    "URL": "https://doi.org/10.17487/RFC9457",
+    "language": "en"
+  },
+  {
+    "id": "openapi-spec-321",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "OpenAPI Initiative"
+      }
+    ],
+    "title": "OpenAPI Specification v3.2.1",
+    "container-title": "OpenAPI Initiative",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          9,
+          10
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://spec.openapis.org/oas/latest.html",
+    "language": "en"
+  },
+  {
+    "id": "owasp-docker",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "OWASP Foundation"
+      }
+    ],
+    "title": "Docker security cheat sheet",
+    "container-title": "OWASP Cheat Sheet Series",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+    "language": "en"
+  },
+  {
+    "id": "pedregosa2011scikitlearn",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "Varoquaux",
+        "given": "Gaël"
+      },
+      {
+        "family": "Gramfort",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Michel",
+        "given": "Vincent"
+      },
+      {
+        "family": "Thirion",
+        "given": "Bertrand"
+      },
+      {
+        "family": "Grisel",
+        "given": "Olivier"
+      },
+      {
+        "family": "Blondel",
+        "given": "Mathieu"
+      },
+      {
+        "family": "Prettenhofer",
+        "given": "Peter"
+      },
+      {
+        "family": "Weiss",
+        "given": "Ron"
+      },
+      {
+        "family": "Dubourg",
+        "given": "Vincent"
+      },
+      {
+        "family": "Vanderplas",
+        "given": "Jake"
+      },
+      {
+        "family": "Passos",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Brucher",
+        "given": "Matthieu"
+      },
+      {
+        "family": "Perrot",
+        "given": "Matthieu"
+      },
+      {
+        "family": "Duchesnay",
+        "given": "Édouard"
+      }
+    ],
+    "title": "Scikit-learn: Machine learning in Python",
+    "container-title": "Journal of Machine Learning Research",
+    "issued": {
+      "date-parts": [
+        [
+          "2011"
+        ]
+      ]
+    },
+    "volume": "12",
+    "issue": "85",
+    "page": "2825-2830",
+    "URL": "https://jmlr.org/papers/v12/pedregosa11a.html",
+    "language": "en"
+  },
+  {
+    "id": "pep0008",
+    "type": "report",
+    "author": [
+      {
+        "family": "Rossum",
+        "given": "Guido",
+        "non-dropping-particle": "van"
+      },
+      {
+        "family": "Warsaw",
+        "given": "Barry"
+      },
+      {
+        "family": "Coghlan",
+        "given": "Alyssa"
+      }
+    ],
+    "title": "Style guide for Python code",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2001"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 8",
+    "URL": "https://peps.python.org/pep-0008/",
+    "language": "en"
+  },
+  {
+    "id": "pep0484",
+    "type": "report",
+    "author": [
+      {
+        "family": "Rossum",
+        "given": "Guido",
+        "non-dropping-particle": "van"
+      },
+      {
+        "family": "Lehtosalo",
+        "given": "Jukka"
+      },
+      {
+        "family": "Langa",
+        "given": "Łukasz"
+      }
+    ],
+    "title": "Type hints",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2014"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 484",
+    "URL": "https://peps.python.org/pep-0484/",
+    "language": "en"
+  },
+  {
+    "id": "pep0517",
+    "type": "report",
+    "author": [
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kluyver",
+        "given": "Thomas"
+      }
+    ],
+    "title": "A build-system independent format for source trees",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2015"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 517",
+    "URL": "https://peps.python.org/pep-0517/",
+    "language": "en"
+  },
+  {
+    "id": "pep0557",
+    "type": "report",
+    "author": [
+      {
+        "family": "Smith",
+        "given": "Eric V."
+      }
+    ],
+    "title": "Data classes",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2017"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 557",
+    "URL": "https://peps.python.org/pep-0557/",
+    "language": "en"
+  },
+  {
+    "id": "pep0619",
+    "type": "report",
+    "author": [
+      {
+        "family": "Galindo Salgado",
+        "given": "Pablo"
+      }
+    ],
+    "title": "Python 3.10 release schedule",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 619",
+    "URL": "https://peps.python.org/pep-0619/",
+    "language": "en"
+  },
+  {
+    "id": "pep0621",
+    "type": "report",
+    "author": [
+      {
+        "family": "Cannon",
+        "given": "Brett"
+      },
+      {
+        "family": "Ingram",
+        "given": "Dustin"
+      },
+      {
+        "family": "Ganssle",
+        "given": "Paul"
+      },
+      {
+        "family": "Gedam",
+        "given": "Pradyun"
+      },
+      {
+        "family": "Eustace",
+        "given": "Sébastien"
+      },
+      {
+        "family": "Kluyver",
+        "given": "Thomas"
+      },
+      {
+        "family": "Chung",
+        "given": "Tzu-ping"
+      }
+    ],
+    "title": "Storing project metadata in pyproject.toml",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 621",
+    "URL": "https://peps.python.org/pep-0621/",
+    "language": "en"
+  },
+  {
+    "id": "pep0634",
+    "type": "report",
+    "author": [
+      {
+        "family": "Bucher",
+        "given": "Brandt"
+      },
+      {
+        "family": "Rossum",
+        "given": "Guido",
+        "non-dropping-particle": "van"
+      }
+    ],
+    "title": "Structural pattern matching: Specification",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 634",
+    "URL": "https://peps.python.org/pep-0634/",
+    "language": "en"
+  },
+  {
+    "id": "pep0636",
+    "type": "report",
+    "author": [
+      {
+        "family": "Moisset",
+        "given": "Daniel F."
+      }
+    ],
+    "title": "Structural pattern matching: Tutorial",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 636",
+    "URL": "https://peps.python.org/pep-0636/",
+    "language": "en"
+  },
+  {
+    "id": "pep0664",
+    "type": "report",
+    "author": [
+      {
+        "family": "Galindo Salgado",
+        "given": "Pablo"
+      }
+    ],
+    "title": "Python 3.11 release schedule",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2021"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 664",
+    "URL": "https://peps.python.org/pep-0664/",
+    "language": "en"
+  },
+  {
+    "id": "pep3333",
+    "type": "report",
+    "author": [
+      {
+        "family": "Eby",
+        "given": "Phillip J."
+      }
+    ],
+    "title": "Python Web Server Gateway Interface v1.0.1",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2010"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 3333",
+    "URL": "https://peps.python.org/pep-3333/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-core-readme",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "<span class=\"nocase\">pydantic-core</span>",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://github.com/pydantic/pydantic/tree/main/pydantic-core",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Pydantic validation",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/get-started/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-errors",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Validation errors",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/errors/validation_errors/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-fields",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Fields",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/fields/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-strict",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Strict mode",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-types",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Types",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/types/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-validators",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Validators",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/validators/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-settings-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Colvin",
+        "given": "Samuel"
+      }
+    ],
+    "title": "<span class=\"nocase\">pydantic-settings</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          10,
+          28
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://github.com/pydantic/pydantic-settings"
+  },
+  {
+    "id": "pydantic-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Colvin",
+        "given": "Samuel"
+      }
+    ],
+    "title": "pydantic",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          5
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://github.com/pydantic/pydantic"
+  },
+  {
+    "id": "pytest-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "<span class=\"nocase\">pytest</span> documentation",
+    "container-title": "<span class=\"nocase\">pytest</span>",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/",
+    "language": "en"
+  },
+  {
+    "id": "pytest-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Krekel",
+        "given": "Holger"
+      }
+    ],
+    "title": "<span class=\"nocase\">pytest</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          10,
+          27
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://docs.pytest.org/en/latest/"
+  },
+  {
+    "id": "python-devguide-versions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Status of Python versions",
+    "container-title": "Python Developer's Guide",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://devguide.python.org/versions/",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-typing311",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "typing — Support for type hints",
+    "container-title": "Python 3.11 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.11/library/typing.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-venv",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "venv — Creation of virtual environments",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/library/venv.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-whatsnew310",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "What's new in Python 3.10",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/whatsnew/3.10.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-whatsnew311",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "What's new in Python 3.11",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/whatsnew/3.11.html",
+    "language": "en"
+  },
+  {
+    "id": "python311",
+    "type": "software",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Python",
+    "issued": {
+      "date-parts": [
+        [
+          "2024",
+          4,
+          2
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://www.python.org/downloads/release/python-3119/"
+  },
+  {
+    "id": "rasch2011twosample",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rasch",
+        "given": "Dieter"
+      },
+      {
+        "family": "Kubinger",
+        "given": "Klaus D."
+      },
+      {
+        "family": "Moder",
+        "given": "Karl"
+      }
+    ],
+    "title": "The two-sample t test: Pre-testing its assumptions does not pay off",
+    "container-title": "Statistical Papers",
+    "issued": {
+      "date-parts": [
+        [
+          "2011"
+        ]
+      ]
+    },
+    "volume": "52",
+    "issue": "1",
+    "page": "219-231",
+    "DOI": "10.1007/s00362-009-0224-x",
+    "URL": "https://doi.org/10.1007/s00362-009-0224-x",
+    "language": "en"
+  },
+  {
+    "id": "realpython-fastapi",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Real Python"
+      }
+    ],
+    "title": "A close look at a FastAPI example application",
+    "container-title": "Real Python",
+    "issued": {
+      "date-parts": [
+        [
+          "2025",
+          11,
+          3
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://realpython.com/fastapi-python-web-apis/",
+    "language": "en"
+  },
+  {
+    "id": "rochon2012test",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rochon",
+        "given": "Justine"
+      },
+      {
+        "family": "Gondan",
+        "given": "Matthias"
+      },
+      {
+        "family": "Kieser",
+        "given": "Meinhard"
+      }
+    ],
+    "title": "To test or not to test: Preliminary assessment of normality when comparing two independent samples",
+    "container-title": "BMC Medical Research Methodology",
+    "issued": {
+      "date-parts": [
+        [
+          "2012"
+        ]
+      ]
+    },
+    "volume": "12",
+    "issue": "1",
+    "page": "81",
+    "DOI": "10.1186/1471-2288-12-81",
+    "URL": "https://doi.org/10.1186/1471-2288-12-81",
+    "language": "en"
+  },
+  {
+    "id": "rubin1976inference",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rubin",
+        "given": "Donald B."
+      }
+    ],
+    "title": "Inference and missing data",
+    "container-title": "Biometrika",
+    "issued": {
+      "date-parts": [
+        [
+          "1976"
+        ]
+      ]
+    },
+    "volume": "63",
+    "issue": "3",
+    "page": "581-592",
+    "DOI": "10.1093/biomet/63.3.581",
+    "URL": "https://doi.org/10.1093/biomet/63.3.581",
+    "language": "en"
+  },
+  {
+    "id": "schulz2010consort",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Schulz",
+        "given": "K. F."
+      },
+      {
+        "family": "Altman",
+        "given": "D. G."
+      },
+      {
+        "family": "Moher",
+        "given": "D."
+      }
+    ],
+    "title": "CONSORT 2010 statement: Updated guidelines for reporting parallel group randomised trials",
+    "container-title": "BMJ",
+    "issued": {
+      "date-parts": [
+        [
+          "2010"
+        ]
+      ]
+    },
+    "volume": "340",
+    "page": "c332",
+    "DOI": "10.1136/bmj.c332",
+    "URL": "https://doi.org/10.1136/bmj.c332",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-quickstart",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "ORM quick start",
+    "container-title": "SQLAlchemy 2.0 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "SQLAlchemy",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          4
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://www.sqlalchemy.org"
+  },
+  {
+    "id": "stevens1946theory",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Stevens",
+        "given": "S. S."
+      }
+    ],
+    "title": "On the theory of scales of measurement",
+    "container-title": "Science",
+    "issued": {
+      "date-parts": [
+        [
+          "1946"
+        ]
+      ]
+    },
+    "volume": "103",
+    "issue": "2684",
+    "page": "677-680",
+    "DOI": "10.1126/science.103.2684.677",
+    "URL": "https://doi.org/10.1126/science.103.2684.677",
+    "language": "en"
+  },
+  {
+    "id": "uvicorn-software",
+    "type": "software",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "uvicorn",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          9,
+          25
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://uvicorn.dev/"
+  },
+  {
+    "id": "virtanen2020scipy",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      },
+      {
+        "family": "Haberland",
+        "given": "Matt"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Burovski",
+        "given": "Evgeni"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Bright",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Walt",
+        "given": "Stéfan J.",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Wilson",
+        "given": "Joshua"
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "Mayorov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Nelson",
+        "given": "Andrew R. J."
+      },
+      {
+        "family": "Jones",
+        "given": "Eric"
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Larson",
+        "given": "Eric"
+      },
+      {
+        "family": "Carey",
+        "given": "C. J."
+      },
+      {
+        "family": "Polat",
+        "given": "İlhan"
+      },
+      {
+        "family": "Feng",
+        "given": "Yu"
+      },
+      {
+        "family": "Moore",
+        "given": "Eric W."
+      },
+      {
+        "family": "VanderPlas",
+        "given": "Jake"
+      },
+      {
+        "family": "Laxalde",
+        "given": "Denis"
+      },
+      {
+        "family": "Perktold",
+        "given": "Josef"
+      },
+      {
+        "family": "Cimrman",
+        "given": "Robert"
+      },
+      {
+        "family": "Henriksen",
+        "given": "Ian"
+      },
+      {
+        "family": "Quintero",
+        "given": "E. A."
+      },
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Archibald",
+        "given": "Anne M."
+      },
+      {
+        "family": "Ribeiro",
+        "given": "Antônio H."
+      },
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "Mulbregt",
+        "given": "Paul",
+        "non-dropping-particle": "van"
+      },
+      {
+        "family": "Vijaykumar",
+        "given": "Aditya"
+      },
+      {
+        "family": "Bardelli",
+        "given": "Alessandro Pietro"
+      },
+      {
+        "family": "Rothberg",
+        "given": "Alex"
+      },
+      {
+        "family": "Hilboll",
+        "given": "Andreas"
+      },
+      {
+        "family": "Kloeckner",
+        "given": "Andreas"
+      },
+      {
+        "family": "Scopatz",
+        "given": "Anthony"
+      },
+      {
+        "family": "Lee",
+        "given": "Antony"
+      },
+      {
+        "family": "Rokem",
+        "given": "Ariel"
+      },
+      {
+        "family": "Woods",
+        "given": "C. Nathan"
+      },
+      {
+        "family": "Fulton",
+        "given": "Chad"
+      },
+      {
+        "family": "Masson",
+        "given": "Charles"
+      },
+      {
+        "family": "Häggström",
+        "given": "Christian"
+      },
+      {
+        "family": "Fitzgerald",
+        "given": "Clark"
+      },
+      {
+        "family": "Nicholson",
+        "given": "David A."
+      },
+      {
+        "family": "Hagen",
+        "given": "David R."
+      },
+      {
+        "family": "Pasechnik",
+        "given": "Dmitrii V."
+      },
+      {
+        "family": "Olivetti",
+        "given": "Emanuele"
+      },
+      {
+        "family": "Martin",
+        "given": "Eric"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Silva",
+        "given": "Fabrice"
+      },
+      {
+        "family": "Lenders",
+        "given": "Felix"
+      },
+      {
+        "family": "Wilhelm",
+        "given": "Florian"
+      },
+      {
+        "family": "Young",
+        "given": "G."
+      },
+      {
+        "family": "Price",
+        "given": "Gavin A."
+      },
+      {
+        "family": "Ingold",
+        "given": "Gert-Ludwig"
+      },
+      {
+        "family": "Allen",
+        "given": "Gregory E."
+      },
+      {
+        "family": "Lee",
+        "given": "Gregory R."
+      },
+      {
+        "family": "Audren",
+        "given": "Hervé"
+      },
+      {
+        "family": "Probst",
+        "given": "Irvin"
+      },
+      {
+        "family": "Dietrich",
+        "given": "Jörg P."
+      },
+      {
+        "family": "Silterra",
+        "given": "Jacob"
+      },
+      {
+        "family": "Webber",
+        "given": "James T."
+      },
+      {
+        "family": "Slavič",
+        "given": "Janko"
+      },
+      {
+        "family": "Nothman",
+        "given": "Joel"
+      },
+      {
+        "family": "Buchner",
+        "given": "Johannes"
+      },
+      {
+        "family": "Kulick",
+        "given": "Johannes"
+      },
+      {
+        "family": "Schönberger",
+        "given": "Johannes L."
+      },
+      {
+        "family": "Miranda Cardoso",
+        "given": "José Vinícius",
+        "non-dropping-particle": "de"
+      },
+      {
+        "family": "Reimer",
+        "given": "Joscha"
+      },
+      {
+        "family": "Harrington",
+        "given": "Joseph"
+      },
+      {
+        "family": "Rodríguez",
+        "given": "Juan Luis Cano"
+      },
+      {
+        "family": "Nunez-Iglesias",
+        "given": "Juan"
+      },
+      {
+        "family": "Kuczynski",
+        "given": "Justin"
+      },
+      {
+        "family": "Tritz",
+        "given": "Kevin"
+      },
+      {
+        "family": "Thoma",
+        "given": "Martin"
+      },
+      {
+        "family": "Newville",
+        "given": "Matthew"
+      },
+      {
+        "family": "Kümmerer",
+        "given": "Matthias"
+      },
+      {
+        "family": "Bolingbroke",
+        "given": "Maximilian"
+      },
+      {
+        "family": "Tartre",
+        "given": "Michael"
+      },
+      {
+        "family": "Pak",
+        "given": "Mikhail"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Nowaczyk",
+        "given": "Nikolai"
+      },
+      {
+        "family": "Shebanov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Pavlyk",
+        "given": "Oleksandr"
+      },
+      {
+        "family": "Brodtkorb",
+        "given": "Per A."
+      },
+      {
+        "family": "Lee",
+        "given": "Perry"
+      },
+      {
+        "family": "McGibbon",
+        "given": "Robert T."
+      },
+      {
+        "family": "Feldbauer",
+        "given": "Roman"
+      },
+      {
+        "family": "Lewis",
+        "given": "Sam"
+      },
+      {
+        "family": "Tygier",
+        "given": "Sam"
+      },
+      {
+        "family": "Sievert",
+        "given": "Scott"
+      },
+      {
+        "family": "Vigna",
+        "given": "Sebastiano"
+      },
+      {
+        "family": "Peterson",
+        "given": "Stefan"
+      },
+      {
+        "family": "More",
+        "given": "Surhud"
+      },
+      {
+        "family": "Pudlik",
+        "given": "Tadeusz"
+      },
+      {
+        "family": "Oshima",
+        "given": "Takuya"
+      },
+      {
+        "family": "Pingel",
+        "given": "Thomas J."
+      },
+      {
+        "family": "Robitaille",
+        "given": "Thomas P."
+      },
+      {
+        "family": "Spura",
+        "given": "Thomas"
+      },
+      {
+        "family": "Jones",
+        "given": "Thouis R."
+      },
+      {
+        "family": "Cera",
+        "given": "Tim"
+      },
+      {
+        "family": "Leslie",
+        "given": "Tim"
+      },
+      {
+        "family": "Zito",
+        "given": "Tiziano"
+      },
+      {
+        "family": "Krauss",
+        "given": "Tom"
+      },
+      {
+        "family": "Upadhyay",
+        "given": "Utkarsh"
+      },
+      {
+        "family": "Halchenko",
+        "given": "Yaroslav O."
+      },
+      {
+        "family": "Vázquez-Baeza",
+        "given": "Yoshiki"
+      }
+    ],
+    "title": "SciPy 1.0: Fundamental algorithms for scientific computing in Python",
+    "container-title": "Nature Methods",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "volume": "17",
+    "issue": "3",
+    "page": "261-272",
+    "DOI": "10.1038/s41592-019-0686-2",
+    "URL": "https://doi.org/10.1038/s41592-019-0686-2",
+    "language": "en"
+  },
+  {
+    "id": "vonelm2007strengthening",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Elm",
+        "given": "Erik",
+        "non-dropping-particle": "von"
+      },
+      {
+        "family": "Altman",
+        "given": "Douglas G."
+      },
+      {
+        "family": "Egger",
+        "given": "Matthias"
+      },
+      {
+        "family": "Pocock",
+        "given": "Stuart J."
+      },
+      {
+        "family": "Gøtzsche",
+        "given": "Peter C."
+      },
+      {
+        "family": "Vandenbroucke",
+        "given": "Jan P."
+      }
+    ],
+    "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: Guidelines for reporting observational studies",
+    "container-title": "PLoS Medicine",
+    "issued": {
+      "date-parts": [
+        [
+          "2007"
+        ]
+      ]
+    },
+    "volume": "4",
+    "issue": "10",
+    "page": "e296",
+    "DOI": "10.1371/journal.pmed.0040296",
+    "URL": "https://doi.org/10.1371/journal.pmed.0040296",
+    "language": "en"
+  },
+  {
+    "id": "wiggins-twelvefactor",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Wiggins",
+        "given": "Adam"
+      }
+    ],
+    "title": "The twelve-factor app",
+    "container-title": "<span class=\"nocase\">12factor.net</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2017"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://12factor.net/",
+    "language": "en"
+  },
+  {
+    "id": "zimmerman2004note",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Zimmerman",
+        "given": "Donald W."
+      }
+    ],
+    "title": "A note on preliminary tests of equality of variances",
+    "container-title": "British Journal of Mathematical and Statistical Psychology",
+    "issued": {
+      "date-parts": [
+        [
+          "2004"
+        ]
+      ]
+    },
+    "volume": "57",
+    "issue": "1",
+    "page": "173-181",
+    "DOI": "10.1348/000711004849222",
+    "URL": "https://doi.org/10.1348/000711004849222",
+    "language": "en"
+  }
+]

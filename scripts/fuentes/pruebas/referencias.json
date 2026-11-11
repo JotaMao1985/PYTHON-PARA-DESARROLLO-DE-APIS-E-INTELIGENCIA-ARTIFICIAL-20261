@@ -1,0 +1,73 @@
+[
+  {
+    "id": "ficticio_autor2019",
+    "type": "book",
+    "author": [
+      {
+        "family": "Autora Ficticia",
+        "given": "Ana María"
+      }
+    ],
+    "title": "APIs de prueba: una obra que no existe",
+    "publisher": "Editorial Inexistente",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "ISBN": "978-0-00-000000-2",
+    "language": "es"
+  },
+  {
+    "id": "ficticio_pagina2024",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Fundación Ficticia de Estándares"
+      }
+    ],
+    "title": "Especificación de prueba (documento ficticio)",
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          3,
+          15
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://example.org/fundacion-ficticia/especificacion",
+    "language": "es"
+  },
+  {
+    "id": "ficticio_sincitar1999",
+    "type": "book",
+    "author": [
+      {
+        "family": "Nadie Cita",
+        "given": "Pedro"
+      }
+    ],
+    "title": "Un libro impreso sin ISBN que nadie cita",
+    "publisher": "Editorial Inexistente",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "language": "es"
+  }
+]

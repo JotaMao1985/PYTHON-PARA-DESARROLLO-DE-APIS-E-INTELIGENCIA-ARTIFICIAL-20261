@@ -27,7 +27,9 @@ Uso:
 """
 
 import json
+import os
 import re
+import subprocess
 import sys
 import textwrap
 from pathlib import Path
@@ -84,6 +86,66 @@ FIN_COMP = "        /* === COMPONENTES DEL MÓDULO FIN === */"
 # resaltar y en silencio, que es el defecto que cerró `ensamblar.py`.
 GRAMATICAS = ("prism-bash", "prism-docker", "prism-yaml", "prism-sql",
               "prism-toml", "prism-json", "prism-python")
+
+
+# La isla de referencias. `lp-base.html` trae la de su capítulo de muestra
+# —las fuentes de prueba de LPF—, y un capítulo de este curso no puede
+# publicarla: la regla 27 la denunciaría por traer entradas que nadie cita.
+# Va FUERA del script Babel, entre su `</script>` y `</body>`, y la escribe
+# `scripts/fuentes/estampar_referencias.py`. Ver el paso 8 de `main`.
+REFS_INI = "<!-- === LP-REFS INICIO"
+REFS_FIN = "<!-- === LP-REFS FIN === -->"
+
+# Dónde está `lp-base.html`. La receta la nombra relativa a la raíz del
+# repositorio —`../../Usta 2026II/…`—, que vale desde la carpeta principal
+# y NO desde un worktree: `.claude/worktrees/x/../../Usta 2026II` cae dentro
+# de `.claude/`. Se prueba, en este orden:
+#
+#   1. la variable de entorno LP_BASE, si está puesta (y entonces es la única:
+#      quien la pone quiere ESA plantilla, y caer a otra en silencio sería
+#      montar con una librería distinta de la que pidió);
+#   2. la ruta de la receta contra la raíz de este checkout;
+#   3. la misma ruta contra la carpeta principal del repositorio, que es la
+#      primera de `git worktree list`. Desde la carpeta principal 2 y 3 son
+#      la misma, así que el montaje de siempre no cambia.
+VAR_BASE = "LP_BASE"
+
+
+def carpeta_principal(desde):
+    """La carpeta principal del repositorio, aunque se llame desde un worktree."""
+    try:
+        r = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=desde,
+                           capture_output=True, text=True, timeout=30)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    for linea in r.stdout.splitlines() if r.returncode == 0 else []:
+        if linea.startswith("worktree "):
+            return Path(linea[len("worktree "):])
+    return None
+
+
+def plantilla(relativa, raiz):
+    """(ruta de lp-base.html o None, rutas probadas)."""
+    env = os.environ.get(VAR_BASE, "").strip()
+    if env:
+        p = Path(env).expanduser().resolve()
+        return (p if p.is_file() else None), [p]
+    p = Path(relativa).expanduser()
+    if p.is_absolute():
+        return (p if p.is_file() else None), [p]
+    candidatas = [(raiz / p).resolve()]
+    principal = carpeta_principal(raiz)
+    if principal is not None and principal.resolve() != raiz.resolve():
+        candidatas.append((principal / p).resolve())
+    return next((c for c in candidatas if c.is_file()), None), candidatas
+
+
+def tramo_refs(texto):
+    """(inicio, fin) de la isla de referencias, líneas enteras; None si no hay."""
+    i, j = texto.find(REFS_INI), texto.find(REFS_FIN)
+    if i == -1 or j == -1 or j < i:
+        return None
+    return texto.rfind("\n", 0, i) + 1, j + len(REFS_FIN) + 1
 
 
 def entre(texto, ini, fin):
@@ -233,14 +295,17 @@ def main():
         p = Path(receta[clave]).expanduser()
         return p if p.is_absolute() else (raiz / p).resolve()
 
-    base, piezas, salida = ruta("base"), ruta("piezas"), ruta("salida")
+    piezas, salida = ruta("piezas"), ruta("salida")
+    base, probadas = plantilla(receta["base"], raiz)
 
-    if not base.exists():
-        print(f"ERROR: no se encuentra la plantilla {base}.\n"
-              f"       Vive en el repositorio de Lógica de Programación; compruebe que las dos\n"
-              f"       carpetas de curso siguen colgando del mismo directorio padre.",
+    if base is None:
+        print("ERROR: no se encuentra la plantilla lp-base.html. Se buscó en:\n"
+              + "".join(f"         · {p}\n" for p in probadas)
+              + f"       Vive en el repositorio de Lógica de Programación. Desde otra carpeta,\n"
+              f"       indique la ruta con {VAR_BASE}=/ruta/a/_plantilla/lp-base.html.",
               file=sys.stderr)
         return 1
+    print(f"    plantilla: {base}", file=sys.stderr)
     if not (piezas / "jsx").is_dir():
         print(f"ERROR: no hay piezas en {piezas}.\n"
               f"       Ejecute antes graficas.py y convertir.py con --salida {piezas}.",
@@ -441,6 +506,29 @@ def main():
     # sobreviven al montaje y confunden a quien lea el archivo.
     texto = podar(texto, {s["componente"] for s in receta["secciones"]})
 
+    # 8 · la isla de referencias
+    #
+    # Fuera la de la plantilla, que es de las fuentes de prueba de LPF. Y la
+    # del capítulo, si el archivo ya la tenía, se conserva tal cual: el montaje
+    # parte siempre de `lp-base.html`, así que sin esto cada remontaje borraría
+    # la isla y el archivo dejaría de ser idéntico al publicado aunque no
+    # hubiera cambiado nada. Si las citas cambiaron, la isla conservada queda
+    # vieja y lo dice `scripts/fuentes/verificar_fuentes.py` (regla 28); se
+    # rehace con `estampar_referencias.py`, que no corre aquí porque necesita
+    # pandoc y el montaje no.
+    t = tramo_refs(texto)
+    if t:
+        texto = texto[:t[0]] + texto[t[1]:]
+    previa = salida.read_text(encoding="utf-8") if salida.exists() else ""
+    conservada = tramo_refs(previa)
+    if conservada:
+        cierre = texto.rfind("</body>")
+        k = texto.rfind("\n", 0, cierre) + 1
+        texto = texto[:k] + previa[conservada[0]:conservada[1]] + texto[k:]
+    secciones = entre(texto, INI_SEC, FIN_SEC)
+    cuerpo_sec = texto[secciones[0]:secciones[1]] if secciones else ""
+    cita = re.search(r"<(Cita|Referencias|Fuente)\b", cuerpo_sec + fuente_propia)
+
     salida.write_text(texto, encoding="utf-8")
     print(f"OK  {salida}")
     print(f"    {len(texto.splitlines())} líneas · {len(receta['secciones'])} secciones · "
@@ -451,6 +539,12 @@ def main():
     t = entre(texto, INI_SEC, FIN_SEC)
     if t and "newPlot" in texto[t[0]:t[1]]:
         print("    AVISO: queda un newPlot en las secciones sin sustituir", file=sys.stderr)
+    if cita:
+        print(f"    {'isla de referencias conservada' if conservada else 'AVISO: el capítulo cita y no tiene isla de referencias'}"
+              f" — si cambiaron las citas, siguiente:\n"
+              f"      python3 scripts/fuentes/estampar_referencias.py {receta['salida']}\n"
+              f"      python3 scripts/fuentes/verificar_fuentes.py {receta['salida']}",
+              file=sys.stderr)
     return 0
 
 
