@@ -4,7 +4,7 @@
 - id: "c01-s2-a01"
   seccion: "2. Python moderno: pattern matching y rendimiento"
   ancla: "Python 3.10 introdujo <code>match/case</code> (estructural pattern matching)"
-  clave: "bucher2020pep634"
+  clave: "pep0634"
   loc: "encabezado"
   tema: "lenguaje"
   leido:
@@ -15,7 +15,7 @@
 - id: "c01-s2-a02"
   seccion: "2. Python moderno: pattern matching y rendimiento"
   ancla: "y ~1,25× de media en el conjunto de referencia pyperformance"
-  clave: "psf2026whatsnew311"
+  clave: "python-doc-whatsnew311"
   loc: "sección «Faster CPython»"
   tema: "lenguaje"
   leido:

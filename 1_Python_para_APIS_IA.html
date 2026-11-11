@@ -2780,7 +2780,7 @@
             <div className="prose-lp">
                 <h3>Pattern Matching & Rendimiento</h3>
 
-                <p>En estadística, a menudo clasificamos observaciones basándonos en múltiples condiciones complejas. Python 3.10 introdujo <code>match/case</code> (estructural pattern matching) <Cita k='bucher2020pep634' loc='encabezado'/>, que es mucho más que un 'switch' de otros lenguajes. Imagínalo como una función <code>filter()</code> supervitaminada que entiende la estructura de tus datos.</p>
+                <p>En estadística, a menudo clasificamos observaciones basándonos en múltiples condiciones complejas. Python 3.10 introdujo <code>match/case</code> (estructural pattern matching) <Cita k='pep0634' loc='encabezado'/>, que es mucho más que un 'switch' de otros lenguajes. Imagínalo como una función <code>filter()</code> supervitaminada que entiende la estructura de tus datos.</p>
                 <p><strong>¿Por qué Python 3.11 y no una versión más reciente?</strong> Aunque existen Python 3.12 y 3.13, <strong>3.11 representa el equilibrio óptimo</strong> entre rendimiento, estabilidad y compatibilidad de ecosistema. Las librerías científicas críticas (NumPy, Pandas, Scipy, Statsmodels) tienen soporte completo y probado en 3.11, mientras que versiones más nuevas pueden presentar incompatibilidades con extensiones C o binarios precompilados que aún no han sido actualizados.</p>
 
                 <Box type="tip" label="Analogía">
@@ -2792,7 +2792,7 @@
                 </Box>
 
                 <GraficaM1 descripcion="Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10."
-                    caption={<>Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance <Cita k='psf2026whatsnew311' loc='sección «Faster CPython»'/>. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10.</>} />
+                    caption={<>Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance <Cita k='python-doc-whatsnew311' loc='sección «Faster CPython»'/>. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10.</>} />
 
                 <CodeBlock title="Clasificación de Outliers con Pattern Matching" lang="python" code={`from typing import Literal, Union
 import pandas as pd
@@ -3578,24 +3578,24 @@ echo "✅ Proyecto listo para trabajar"`} />
     <script type="application/json" id="lp-referencias">
 {
   "v": 1,
-  "huella": "2b0b21e134be1b37fc5b8b0eb469dba778fd262f8a84cb3b049492e9592f06f2",
-  "sello": "37cedf46f505abcfa1ce8c23b460f492b071fafb2a9707b12ba6c2947db1f94f",
+  "huella": "171286c116e458e10e0dfe4124825278c9f593acd9259bc2cd47b071a9c6778d",
+  "sello": "432427e045fb185631c35e82492982bff68f7d42d0036dac8efb18f3e093909d",
   "orden": [
-    "bucher2020pep634",
-    "psf2026whatsnew311"
+    "pep0634",
+    "python-doc-whatsnew311"
   ],
   "entradas": {
-    "bucher2020pep634": {
+    "pep0634": {
       "autor": "Bucher y van Rossum",
       "anio": "2020",
-      "html": "Bucher, B., y van Rossum, G. (2020, septiembre 12). \u003cem>PEP 634 – Structural Pattern Matching: Specification\u003c/em>. Python Enhancement Proposals. \u003ca href=\"https://peps.python.org/pep-0634/\">https://peps.python.org/pep-0634/\u003c/a>",
-      "plano": "Bucher, B., y van Rossum, G. (2020, septiembre 12). PEP 634 – Structural Pattern Matching: Specification. Python Enhancement Proposals. https://peps.python.org/pep-0634/"
+      "html": "Bucher, B., y van Rossum, G. (2020). \u003cem>Structural pattern matching: Specification\u003c/em> (PEP 634). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0634/\">https://peps.python.org/pep-0634/\u003c/a>",
+      "plano": "Bucher, B., y van Rossum, G. (2020). Structural pattern matching: Specification (PEP 634). Python Software Foundation. https://peps.python.org/pep-0634/"
     },
-    "psf2026whatsnew311": {
+    "python-doc-whatsnew311": {
       "autor": "Python Software Foundation",
-      "anio": "2026",
-      "html": "Python Software Foundation. (2026, noviembre 11). \u003cem>What’s New In Python 3.11\u003c/em>. Python 3.15.2 Documentation. \u003ca href=\"https://docs.python.org/3/whatsnew/3.11.html\">https://docs.python.org/3/whatsnew/3.11.html\u003c/a>",
-      "plano": "Python Software Foundation. (2026, noviembre 11). What’s New In Python 3.11. Python 3.15.2 Documentation. https://docs.python.org/3/whatsnew/3.11.html"
+      "anio": "s. f.",
+      "html": "Python Software Foundation. (s. f.). \u003cem>What’s new in Python 3.11\u003c/em>. Python Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/whatsnew/3.11.html\">https://docs.python.org/3/whatsnew/3.11.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.). What’s new in Python 3.11. Python Documentation. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/whatsnew/3.11.html"
     }
   }
 }

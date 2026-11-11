@@ -110,9 +110,9 @@ python3 scripts/fuentes/pruebas_fuentes.py     # 24 pruebas: base limpia y negat
 - **`montar.py`** conserva la isla del capítulo y quita la de la demo.
 - `apa-es.csl` es una copia exacta del de LPF.
 
-## Pendiente
+## Estado
 
-- `_fuentes/referencias.json` es **de prueba** (las dos obras del piloto, con metadatos
-  copiados de sus páginas oficiales). Se sustituye con la primera exportación real; las
-  claves `psf2026whatsnew311` y `bucher2020pep634` tienen que existir en Zotero con esa
-  «Clave de cita», o cambiarse en `heredado/1_Python_para_APIS_IA.html`.
+`_fuentes/referencias.json` es la exportación real de «Docencia › 28549 Python para APIs e
+IA» (70 entradas, 2026-11-11). El piloto —sección 2 del capítulo 1— cita `pep0634` y
+`python-doc-whatsnew311`; sus dos notas de afirmación las guarda la sesión maestra en
+`Vault/Afirmaciones/`.
