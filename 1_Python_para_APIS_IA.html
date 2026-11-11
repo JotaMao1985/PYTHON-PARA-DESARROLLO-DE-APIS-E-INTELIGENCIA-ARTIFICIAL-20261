@@ -14,7 +14,13 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Si cdn.tailwindcss.com no responde (un bloqueador o un DNS que no lo
+         resuelve, como en un iPhone el 2026-11-03), sin Tailwind el capítulo se
+         desarma: la barra lateral no se esconde y nada tiene su sitio. Entonces
+         se carga la copia que se publica junto a los capítulos, la misma versión.
+         document.write la carga aquí mismo, antes de tailwind.config. -->
+    <script>window.tailwind || document.write('<script src="_vendor/tailwind-3.4.17.js"><\/script>')</script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 
@@ -71,6 +77,13 @@
                     colors: {
                         primary: '#3D008D',
                         secondary: '#ED1E79',
+                        // El rosa institucional como TEXTO no llega a 4,5:1: da
+                        // 3,96 sobre el fondo de página y 3,37 sobre el degradado
+                        // de la barra. Estos dos tonos son el mismo rosa movido
+                        // lo justo para pasar, y no tocan la marca: `secondary`
+                        // sigue mandando en degradados, bordes e iconos.
+                        'secondary-texto': '#D81B6A',
+                        'secondary-claro': '#F871A4',
                         navy: '#001A4D',
                         gold: '#FDB913',
                         teal: '#0E7490',
@@ -96,7 +109,7 @@
         }
 
         .lp-gradient {
-            background: linear-gradient(140deg, #3D008D 0%, #ED1E79 100%);
+            background: linear-gradient(140deg, #3D008D 0%, #D81B6A 100%);
         }
 
         .lp-header {
@@ -107,7 +120,10 @@
             background: white;
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
+            /* Solo lo que cambia al pasar el cursor. Con `all`, el padding que
+               el Tailwind del CDN genera tras el primer render entraba animado
+               desde 0, y la tarjeta se medía más angosta de lo que es. */
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
 
         .lp-card:hover {
@@ -189,19 +205,28 @@
             height: 420px;
         }
 
+        /* `not-prose` es del plugin Typography de Tailwind, que no se carga:
+           aquí solo lo respetan los títulos y las tablas, que es donde
+           `.prose-lp` pisaba lo que el componente pedía (el `th` con
+           `text-right` salía a la izquierda, el `h4` con `text-primary` salía
+           navy; L4). Los párrafos, las listas y las negritas lo siguen
+           ignorando a propósito: los componentes que declaran `not-prose`
+           —`Motivacion` y `CalloutPro`, entre otros— se ajustaron con esos
+           márgenes y viñetas, y quitárselos cambiaba cientos de medidas en
+           los cinco capítulos, viñetas incluidas. Medido el 2026-10-27. */
         .prose-lp p {
             margin-bottom: 1rem;
             line-height: 1.75;
         }
 
-        .prose-lp h3 {
-            color: #ED1E79;
+        .prose-lp h3:not(.not-prose *) {
+            color: #D81B6A;
             font-weight: 600;
             font-size: 1.2rem;
             margin: 1.8rem 0 0.6rem;
         }
 
-        .prose-lp h4 {
+        .prose-lp h4:not(.not-prose *) {
             color: #001A4D;
             font-weight: 600;
             font-size: 1.05rem;
@@ -229,14 +254,14 @@
             color: #0F172A;
         }
 
-        .prose-lp table {
+        .prose-lp table:not(.not-prose *) {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
             margin: 1rem 0;
         }
 
-        .prose-lp th {
+        .prose-lp th:not(.not-prose *) {
             background: #F5F0FA;
             color: #001A4D;
             text-align: left;
@@ -244,7 +269,7 @@
             border: 1px solid #E2E8F0;
         }
 
-        .prose-lp td {
+        .prose-lp td:not(.not-prose *) {
             padding: 0.6rem 0.8rem;
             border: 1px solid #E2E8F0;
             vertical-align: top;
@@ -394,7 +419,7 @@
             padding: 0.45rem 1.1rem;
             border-radius: 0.5rem 0.5rem 0 0;
             background: #E2E8F0;
-            color: #64748B;
+            color: #475569;
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
@@ -407,7 +432,7 @@
         }
 
         .lp-tab.activa {
-            background: linear-gradient(135deg, #3D008D 0%, #ED1E79 100%);
+            background: linear-gradient(135deg, #3D008D 0%, #D81B6A 100%);
             color: #fff;
         }
 
@@ -548,7 +573,7 @@
                         </span>
                         <div>
                             <div className="text-white font-bold text-base leading-tight">{titulo}</div>
-                            {subtitulo && <div className="text-white/80 text-xs">{subtitulo}</div>}
+                            {subtitulo && <div className="text-white text-xs">{subtitulo}</div>}
                         </div>
                     </div>
                     <div className="px-5 py-4 text-[0.95rem] text-gray-700 leading-relaxed" style={{ background: t.bg }}>
@@ -571,20 +596,43 @@
             </div>
         );
 
-        const Pipeline = ({ steps }) => (
-            <div className="flex items-stretch flex-wrap gap-2 my-6 justify-between">
-                {steps.map((s, i) => (
-                    <React.Fragment key={i}>
-                        <div className="flex-1 min-w-[140px] bg-white border border-gray-200 rounded-xl px-3 py-3 text-center text-sm shadow-sm" style={{ borderTop: '4px solid #3D008D' }}>
-                            <span className="inline-block w-6 h-6 leading-6 rounded-full text-white font-bold text-xs mb-1" style={{ background: '#3D008D' }}>{s.num}</span>
-                            <span className="block font-semibold text-navy mb-1">{s.title}</span>
-                            <span className="text-gray-600">{s.desc}</span>
+        // La flecha va DENTRO del mismo ítem que su etapa, así que nunca abre
+        // una fila; y se oculta (sin dejar de ocupar su sitio, para no mover el
+        // reparto) cuando la etapa siguiente cae en otra fila. Antes la flecha
+        // era un ítem suelto y, al partirse la fila, quedaba sola (L6).
+        const Pipeline = ({ steps }) => {
+            const ref = useRef(null);
+            const [corta, setCorta] = useState([]);
+            useEffect(() => {
+                const cont = ref.current;
+                if (!cont || !window.ResizeObserver) return;
+                const medir = () => {
+                    const tops = [...cont.children].map(c => c.offsetTop);
+                    setCorta(tops.map((t, i) => i < tops.length - 1 && tops[i + 1] !== t));
+                };
+                const ro = new ResizeObserver(medir);
+                ro.observe(cont);
+                medir();
+                return () => ro.disconnect();
+            }, [steps.length]);
+            return (
+                <div ref={ref} className="flex items-stretch flex-wrap gap-2 my-6 justify-between">
+                    {steps.map((s, i) => (
+                        <div key={i} className="flex-1 min-w-[140px] flex items-stretch gap-2">
+                            <div className="flex-1 bg-white border border-gray-200 rounded-xl px-3 py-3 text-center text-sm shadow-sm" style={{ borderTop: '4px solid #3D008D' }}>
+                                <span className="inline-block w-6 h-6 leading-6 rounded-full text-white font-bold text-xs mb-1" style={{ background: '#3D008D' }}>{s.num}</span>
+                                <span className="block font-semibold text-navy mb-1">{s.title}</span>
+                                <span className="text-gray-600">{s.desc}</span>
+                            </div>
+                            {i < steps.length - 1 && (
+                                <div aria-hidden="true" className="self-center text-secondary font-bold text-xl hidden md:block"
+                                    style={{ visibility: corta[i] ? 'hidden' : 'visible' }}>→</div>
+                            )}
                         </div>
-                        {i < steps.length - 1 && <div className="self-center text-secondary font-bold text-xl hidden md:block">→</div>}
-                    </React.Fragment>
-                ))}
-            </div>
-        );
+                    ))}
+                </div>
+            );
+        };
 
         const Tabs = ({ tabs }) => {
             const [active, setActive] = useState(0);
@@ -672,7 +720,7 @@
                         <i className="fas fa-circle-question text-secondary mt-1"></i>
                         <span>{pregunta}</span>
                     </div>
-                    {multiple && <p className="text-xs text-gray-400 mb-2 ml-6">Selección múltiple</p>}
+                    {multiple && <p className="text-xs text-gray-500 mb-2 ml-6">Selección múltiple</p>}
                     <div className="space-y-2 mt-3">
                         {opciones.map((o, i) => {
                             const isSel = sel.includes(i);
@@ -685,7 +733,7 @@
                             return (
                                 <button key={i} onClick={() => toggle(i)} disabled={checked}
                                     className={`w-full text-left px-4 py-2.5 rounded-lg border text-[0.92rem] flex items-center gap-3 transition-all ${cls}`}>
-                                    <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isSel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
+                                    <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isSel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-600'}`}>
                                         {String.fromCharCode(97 + i)}
                                     </span>
                                     <span className="flex-1 text-gray-700">{o.texto}</span>
@@ -708,11 +756,19 @@
                             </span>
                         )}
                     </div>
+                    {/* Antes solo se mostraba la justificación de la correcta, y la
+                        que un autor escribía para un distractor no la leía nadie
+                        (H9 del capítulo 4). Ahora va primero la de cada opción
+                        mal elegida y después la de las correctas, todas. */}
                     {checked && (
                         <div className="mt-3 text-[0.9rem] text-gray-700 bg-bg rounded-lg p-3 border-l-4 animate-fade-in" style={{ borderColor: '#ED1E79' }}>
+                            {sel.filter(i => !opciones[i].correcta && opciones[i].justificacion).sort((x, y) => x - y).map(i => (
+                                <p key={i} style={{ margin: '0 0 0.5rem' }}>
+                                    <strong>Usted eligió la {String.fromCharCode(97 + i)}: </strong>{opciones[i].justificacion}
+                                </p>
+                            ))}
                             <strong>Explicación: </strong>
-                            {opciones.find(o => o.correcta)?.justificacion ||
-                                opciones.filter(o => o.correcta).map(o => o.justificacion).filter(Boolean).join(' ')}
+                            {opciones.filter(o => o.correcta).map(o => o.justificacion).filter(Boolean).join(' ')}
                         </div>
                     )}
                 </div>
@@ -761,7 +817,7 @@
                         <div key={qi} className="mb-5">
                             <div className="font-semibold text-navy text-[0.95rem] mb-2">
                                 {qi + 1}. {q.pregunta}
-                                {q.multiple && <span className="ml-2 text-xs text-gray-400 font-normal">(selección múltiple)</span>}
+                                {q.multiple && <span className="ml-2 text-xs text-gray-500 font-normal">(selección múltiple)</span>}
                             </div>
                             <div className="space-y-1.5">
                                 {q.opciones.map((o, oi) => {
@@ -775,7 +831,7 @@
                                     return (
                                         <button key={oi} onClick={() => toggle(qi, oi, q.multiple)} disabled={enviado}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.9rem] flex items-center gap-2.5 transition-all ${cls}`}>
-                                            <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
+                                            <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-600'}`}>
                                                 {String.fromCharCode(97 + oi)}
                                             </span>
                                             <span className="flex-1 text-gray-700">{o.texto}</span>
@@ -831,12 +887,25 @@
             }, deps);
         };
 
-        const ChartFrame = ({ id, height = 'chart-h-360', caption }) => (
+        // `descripcion` es lo que oye un lector de pantalla: el gráfico de Plotly
+        // no tiene texto alternativo propio. Sin ella se usa el pie (L6). Es
+        // `figure` y no `img` porque `img` les quitaría a los botones de Plotly
+        // que hubiera dentro su lugar en el árbol de accesibilidad.
+        //
+        // `fuente` dice de dónde salen los datos, debajo del pie: una clave
+        // (`fuente="clave"`), o las propiedades de `Fuente` —`{ k, loc }`,
+        // `{ propia: true }`, `{ ilustrativo: true }`—. `Fuente` se define más
+        // abajo, en `lp-core-extra.jsx`; aquí solo se nombra al pintar.
+        const ChartFrame = ({ id, height = 'chart-h-360', caption, descripcion, fuente }) => (
             <>
                 <div className="bg-white border border-gray-200 rounded-xl p-2 shadow-sm my-3">
-                    <div id={id} className={height} style={{ width: '100%' }}></div>
+                    <div id={id} className={height} style={{ width: '100%' }}
+                        {...((descripcion || caption) ? { role: 'figure', 'aria-label': descripcion || caption } : {})}></div>
                 </div>
-                {caption && <p className="text-xs text-gray-500 italic text-center mb-4">{caption}</p>}
+                {caption && <p className="text-xs text-gray-500 italic text-center mb-4"
+                    {...(fuente ? { style: { marginBottom: '0.2rem' } } : {})}>{caption}</p>}
+                {fuente && (React.isValidElement(fuente) ? fuente
+                    : typeof fuente === 'string' ? <Fuente k={fuente} /> : <Fuente {...fuente} />)}
             </>
         );
 
@@ -986,12 +1055,15 @@
            avisar de nada. `ensamblar.py` lo comprueba para que ese fallo salte
            al ensamblar y no en el aula.
         ============================================================ */
-        if (window.Prism && !Prism.languages.pseudo) {
+        // Sin cdnjs (sin red, o bloqueado), `window.Prism` es solo el `{ manual: true }`
+        // del `<head>`, sin gramáticas: el código sale sin color y el capítulo carga igual.
+        const hayPrism = !!(window.Prism && Prism.languages);
+        if (hayPrism && !Prism.languages.pseudo) {
             Prism.languages.pseudo = {
                 // `comment` va primero: si no, el operador `/` se comería el `//`.
                 'comment': { pattern: /\/\/.*/, greedy: true },
                 'string': { pattern: /"(?:[^"\\\n]|\\.)*"/, greedy: true },
-                'keyword': /\b(?:FinSi|FinMientras|FinPara|FinSegun|FinFuncion|FinProcedimiento|FinRepita|Inicio|Fin|Si|Entonces|SinoSi|Sino|Segun|Caso|DeOtroModo|Mientras|Hacer|Para|Repita|Hasta|Con|Paso|Leer|Escribir|Funcion|Procedimiento|Retornar|Llamar)\b/,
+                'keyword': /\b(?:FinSi|FinMientras|FinPara|FinSegun|FinFuncion|FinProcedimiento|FinRepita|Inicio|Fin|Si|Entonces|SinoSi|Sino|Segun|Caso|DeOtroModo|Mientras|Hacer|Para|Repita|Hasta|Con|Paso|Leer|Escribir|Funcion|Procedimiento|Retornar|Llamar|Salir)\b/,
                 'builtin': /\b(?:Entero|Real|Cadena|Caracter|Logico|Arreglo|Matriz|Constante|Verdadero|Falso)\b/,
                 'function': /\b(?:Y|O|NO|MOD|DIV|abs|raiz|redondear|potencia|longitud)\b/,
                 'number': /\b\d+(?:\.\d+)?\b/,
@@ -1027,7 +1099,7 @@
 
         const resaltar = (codigo, lang) => {
             const nombre = GRAMATICA[lang];
-            const gram = (nombre && window.Prism) ? Prism.languages[nombre] : null;
+            const gram = (nombre && hayPrism) ? Prism.languages[nombre] : null;
             const html = gram ? Prism.highlight(codigo, gram, nombre) : escaparHtml(codigo);
             return marcarSalida(html, lang);
         };
@@ -1132,10 +1204,23 @@
         ============================================================ */
         const CODETABS_KEY = 'lpf_lenguaje_preferido';
 
+        /* `localStorage` puede no estar: en una ventana privada, con el
+           almacenamiento bloqueado por política o en una URL `data:`, leerlo
+           lanza un `SecurityError`. Sin `try`, esa excepción dentro de un
+           inicializador de `useState` desmonta el árbol y el capítulo queda en
+           blanco (H16 del capítulo 5). Sin almacenamiento todo funciona igual:
+           solo se olvidan la lección y el lenguaje al cerrar la pestaña. */
+        const leerGuardado = (clave) => {
+            try { return window.localStorage.getItem(clave); } catch (e) { return null; }
+        };
+        const guardar = (clave, valor) => {
+            try { window.localStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento */ }
+        };
+
         const CodeTabs = ({ bloques, titulo, defecto = 'pseudo', nota, plegable }) => {
             const disponibles = LANG_ORDEN.filter(l => bloques && bloques[l]);
             const elegirInicial = () => {
-                const guardado = localStorage.getItem(CODETABS_KEY);
+                const guardado = leerGuardado(CODETABS_KEY);
                 if (guardado && bloques[guardado]) return guardado;
                 if (bloques[defecto]) return defecto;
                 return disponibles[0];
@@ -1147,7 +1232,7 @@
             // demás instancias: son independientes a propósito.
             const cambiar = (l) => {
                 setLang(l);
-                localStorage.setItem(CODETABS_KEY, l);
+                guardar(CODETABS_KEY, l);
             };
 
             if (!disponibles.length) return null;
@@ -1173,7 +1258,7 @@
                                 </button>
                             );
                         })}
-                        <span className="ml-auto text-[0.65rem] text-gray-400 pr-2 pb-1.5 hidden md:block">
+                        <span className="ml-auto text-[0.65rem] text-gray-500 pr-2 pb-1.5 hidden md:block">
                             <i className="fas fa-bookmark mr-1"></i>solo este bloque · se recuerda su preferencia
                         </span>
                     </div>
@@ -1209,7 +1294,7 @@
         const useLenguajeActivo = (disponibles, defecto = 'pseudo') => {
             const clave = disponibles.join('|');
             const elegir = () => {
-                const g = localStorage.getItem(CODETABS_KEY);
+                const g = leerGuardado(CODETABS_KEY);
                 if (g && disponibles.includes(g)) return g;
                 if (disponibles.includes(defecto)) return defecto;
                 return disponibles[0];
@@ -1220,7 +1305,7 @@
             // cambiador para pasárselo a su <SelectorLenguaje>.
             const cambiar = (l) => {
                 setLang(l);
-                localStorage.setItem(CODETABS_KEY, l);
+                guardar(CODETABS_KEY, l);
             };
             return [lang, cambiar];
         };
@@ -1266,7 +1351,7 @@
                                 <i className={`fas ${icon} text-sm`}></i>
                             </span>
                             <div className="flex-1 min-w-0">
-                                <div className="text-[0.65rem] uppercase tracking-widest font-bold mb-1.5" style={{ color: 'rgba(61,0,141,0.62)' }}>
+                                <div className="text-[0.65rem] uppercase tracking-widest font-bold mb-1.5" style={{ color: '#3D008D' }}>
                                     {etiqueta}
                                 </div>
                                 <div className="text-[0.96rem] text-gray-700 leading-relaxed">{children}</div>
@@ -1301,9 +1386,29 @@
             E8: { etiqueta: 'E8 · Criterio', color: '#B45309' },
         };
 
+        // Los componentes que se autoetiquetan (E1, E3, E4, E5, E6) se anotan en
+        // `AUTOETIQUETADOS` al final de esta librería. Envueltos en un
+        // <Ejercicio>, la etiqueta salía dos veces —la del envoltorio y la
+        // suya—; ahora el envoltorio no pinta la suya y le pasa su tipo por
+        // contexto, y el componente lo muestra en su sitio de siempre. Manda el
+        // tipo del envoltorio, que es el que cuenta `verificar.py`.
+        const TipoDeEjercicio = React.createContext(null);
+        const AUTOETIQUETADOS = new Set();
+
+        const EtiquetaTipo = ({ texto, className, style }) => {
+            const externo = React.useContext(TipoDeEjercicio);
+            return externo
+                ? <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white rounded px-2 py-0.5" style={{ background: externo.color }}>{externo.etiqueta}</span>
+                : <span className={className} style={style}>{texto}</span>;
+        };
+
         const Ejercicio = ({ tipo, children }) => {
             const t = TIPOS_EJERCICIO[tipo];
             if (!t) return children;
+            const hijos = React.Children.toArray(children);
+            if (hijos.length === 1 && AUTOETIQUETADOS.has(hijos[0].type)) {
+                return <TipoDeEjercicio.Provider value={t}>{children}</TipoDeEjercicio.Provider>;
+            }
             // La etiqueta se ancla SOBRE el borde superior de la tarjeta, no
             // dentro: si se superpone al contenido, un enunciado de dos líneas
             // le pasa por debajo y queda ilegible.
@@ -1324,28 +1429,52 @@
            Comparación tolerante: espacios, mayúsculas, coma/punto decimal
            y marcas de "sin valor" (—, -, vacío) se normalizan.
         ============================================================ */
-        const normalizarCelda = (v) => {
+        // Sin tildes, sin espacios, sin `$` ni `COP`. Las tildes se van porque
+        // «sí» y «si» son la misma respuesta: sin plegarlas, quien escribía la
+        // forma correcta en español veía su celda marcada mal (P2 del
+        // capítulo 4). La ñ se queda: solo se quitan el agudo, el grave y la
+        // diéresis.
+        const limpiarCelda = (v) => {
             let s = String(v === null || v === undefined ? '' : v).trim().toLowerCase();
+            s = s.normalize('NFD').replace(/[\u0300\u0301\u0308]/g, '').normalize('NFC');
             s = s.replace(/\s+/g, '');
-            if (s === '' || s === '-' || s === '—' || s === '–' || s === 'vacio' || s === 'vacío' || s === 'nada' || s === 'null') return '∅';
-            s = s.replace(/\$/g, '').replace(/\bcop\b/g, '');
+            if (s === '' || s === '-' || s === '—' || s === '–' || s === 'vacio' || s === 'nada' || s === 'null') return '∅';
+            return s.replace(/\$/g, '').replace(/\bcop\b/g, '');
+        };
+
+        const normalizarCelda = (v) => {
+            let s = limpiarCelda(v);
             if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
             else s = s.replace(',', '.');
             return s;
         };
 
+        // Lo que el estudiante pudo querer decir con un número. La lectura de
+        // siempre va primero; se añaden dos que la ambigüedad del separador
+        // impedía: «30,000» y «1,350,000», que es como imprime Python con
+        // `f"{x:,}"` y se leían como 30 y 1,35 (L3), y «1.250» como uno coma
+        // veinticinco. Solo se aplican a la respuesta, nunca a la clave: la
+        // clave tiene una sola lectura, y así ninguna respuesta mala pasa por
+        // ambigua.
+        const lecturasNumericas = (v) => {
+            const s = limpiarCelda(v);
+            const out = [parseFloat(normalizarCelda(v))];
+            if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) out.push(parseFloat(s.replace(/,/g, '')));
+            if (/^-?\d{1,3}\.\d{3}$/.test(s)) out.push(parseFloat(s));
+            return out.filter(Number.isFinite);
+        };
+
+        // `a` es la respuesta y `b` la clave.
         const celdasIguales = (a, b) => {
             const na = normalizarCelda(a), nb = normalizarCelda(b);
             if (na === nb) return true;
-            const fa = parseFloat(na), fb = parseFloat(nb);
-            if (Number.isFinite(fa) && Number.isFinite(fb)) {
-                const tol = Math.max(1e-6, Math.abs(fb) * 1e-6);
-                return Math.abs(fa - fb) <= tol;
-            }
-            return false;
+            const fb = parseFloat(nb);
+            if (!Number.isFinite(fb)) return false;
+            const tol = Math.max(1e-6, Math.abs(fb) * 1e-6);
+            return lecturasNumericas(a).some(fa => Math.abs(fa - fb) <= tol);
         };
 
-        const TablaTraza = ({ titulo = 'Prueba de escritorio', enunciado, codigo, lang = 'pseudo', columnas, filas, ocultas = [], pista }) => {
+        const TablaTraza = ({ titulo = 'Prueba de escritorio', enunciado, codigo, lang = 'pseudo', columnas, filas, ocultas = [], pista, exigeRespuesta = false }) => {
             // `codigo` y la columna `instruccion` de cada fila admiten un objeto
             // {pseudo, python, r, vba}. Los VALORES de las variables no: son los
             // mismos en los cuatro lenguajes, que es justamente lo que el
@@ -1364,7 +1493,19 @@
             useTypeset(ref, [comprobado, revelado]);
 
             const escribir = (k, v) => { if (!comprobado) setValores(p => ({ ...p, [k]: v })); };
-            const esCorrecta = (i, clave) => celdasIguales(valores[`${i}|${clave}`], filas[i][clave]);
+            // `normalizarCelda` manda '' y '—' al mismo token, así que una celda sin
+            // tocar acierta sola siempre que la respuesta correcta sea «—». En una
+            // traza donde la mayoría de las celdas ocultas valen «—» —que es lo
+            // normal: las variables nacen sin valor— la tabla enviada en blanco
+            // aprueba. Con `exigeRespuesta` hay que escribir la raya para que cuente.
+            // Es opcional porque solo vale en los capítulos cuyo enunciado la pide.
+            const enBlanco = (k) => valores[k] === undefined || String(valores[k]).trim() === '';
+            const esCorrecta = (i, clave) => {
+                const k = `${i}|${clave}`;
+                if (exigeRespuesta && enBlanco(k)) return false;
+                return celdasIguales(valores[k], filas[i][clave]);
+            };
+            const sinResponder = editables.filter(enBlanco).length;
             const aciertos = editables.filter(k => { const [i, c] = k.split('|'); return esCorrecta(Number(i), c); }).length;
             const total = editables.length;
             const pct = total ? Math.round((aciertos / total) * 100) : 0;
@@ -1375,7 +1516,7 @@
                     <div className="flex items-center gap-2 mb-2">
                         <span className="lp-gradient text-white p-2 rounded-lg"><i className="fas fa-table-list"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5">E1 · Traza</span>
+                        <EtiquetaTipo texto="E1 · Traza" className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5" />
                     </div>
                     {enunciado && <div className="text-[0.95rem] text-gray-700 mb-3">{enunciado}</div>}
                     <SelectorLenguaje disponibles={disponibles} activo={langActivo} onCambiar={cambiarLang} />
@@ -1447,6 +1588,11 @@
                                 <span className="text-sm font-bold" style={{ color }}>
                                     {aciertos} / {total} celdas correctas ({pct} %)
                                 </span>
+                                {exigeRespuesta && sinResponder > 0 && (
+                                    <span className="text-xs font-semibold text-[#B45309]">
+                                        {sinResponder} sin responder — una celda en blanco no cuenta
+                                    </span>
+                                )}
                             </>}
                         {pista && !revelado && (
                             <button onClick={() => setRevelado(true)} className="text-xs font-semibold text-gray-500 hover:text-primary underline">
@@ -1463,11 +1609,13 @@
 
         /* ============================================================
            E3 · DETECTA Y DIAGNOSTICA EL ERROR
-           Dos respuestas obligatorias: UBICAR la línea y CLASIFICAR el
-           tipo de error. La retroalimentación distingue el caso
-           "ubicó bien pero clasificó mal", que es el más informativo.
+           Tres respuestas obligatorias: UBICAR la línea, CLASIFICAR el
+           tipo de error y ANTICIPAR su consecuencia, que es lo que la
+           taxonomía E3 pide y lo que el `impacto` solo mostraba. La
+           retroalimentación nombra los pasos que fallan: «ubicó bien
+           pero clasificó mal» es el caso más informativo.
         ============================================================ */
-        const DetectaError = ({ titulo = 'Detecte y diagnostique el error', enunciado, lineas, lang = 'pseudo', lineaCorrecta, tipos, tipoCorrecto, explicacion, impacto }) => {
+        const DetectaError = ({ titulo = 'Detecte y diagnostique el error', enunciado, lineas, lang = 'pseudo', lineaCorrecta, tipos, tipoCorrecto, consecuencias, consecuenciaCorrecta, explicacion, impacto }) => {
             // OJO: `lineaCorrecta` también admite {pseudo, python, r, vba}. El
             // mismo fallo NO está en la misma línea en los cuatro lenguajes
             // (VBA añade Sub/Dim, Python no lleva declaraciones...). Darlo por
@@ -1490,33 +1638,81 @@
 
             const [linea, setLinea] = useState(null);
             const [tipo, setTipo] = useState(null);
+            const [consecuencia, setConsecuencia] = useState(null);
             const [comprobado, setComprobado] = useState(false);
             const ref = useRef(null);
             useTypeset(ref, [comprobado]);
 
-            // Al cambiar de lenguaje la selección previa deja de tener sentido.
+            // Al cambiar de lenguaje la selección de la línea deja de tener
+            // sentido; el tipo y la consecuencia son los mismos en los cuatro.
             useEffect(() => { setLinea(null); setComprobado(false); }, [langActivo]);
 
+            // Sin `consecuencias` el ejercicio se queda en dos pasos en vez de
+            // romperse: un `.map` sobre `undefined` dejaría el capítulo en
+            // blanco. Que todo E3 las traiga lo exige la regla 24 de verificar.py.
+            const conConsecuencia = Array.isArray(consecuencias) && consecuencias.length > 0;
+            const pasos = conConsecuencia ? 3 : 2;
             const lineaOk = linea === correctaAct;
             const tipoOk = tipo === tipoCorrecto;
-            // El botón exige las DOS respuestas. Un botón deshabilitado que no
+            const consecuenciaOk = !conConsecuencia || consecuencia === consecuenciaCorrecta;
+            // El botón exige TODAS las respuestas. Un botón deshabilitado que no
             // dice por qué se lee como roto: quien completó el Paso 1 pulsa y
             // no pasa nada. Se rotula el progreso —igual que `Emparejamiento`,
-            // que muestra «Comprobar (2/4)»— y se nombra el paso que falta.
-            const hechos = (linea !== null ? 1 : 0) + (tipo !== null ? 1 : 0);
-            const listo = hechos === 2;
-            const queFalta = linea === null && tipo === null
-                ? 'Señale la línea (Paso 1) y clasifique el error (Paso 2) para poder comprobar.'
-                : linea === null ? 'Falta el Paso 1: señale la línea que contiene el error.'
-                    : tipo === null ? 'Falta el Paso 2: clasifique el tipo de error.'
-                        : null;
+            // que muestra «Comprobar (2/4)»— y se nombran los pasos que faltan.
+            const pendientes = [
+                linea === null && 'señale la línea (Paso 1)',
+                tipo === null && 'clasifique el error (Paso 2)',
+                conConsecuencia && consecuencia === null && 'anticipe la consecuencia (Paso 3)',
+            ].filter(Boolean);
+            const hechos = pasos - pendientes.length;
+            const listo = pendientes.length === 0;
+            const unir = (partes) => partes.length < 2 ? partes.join('')
+                : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
+            const queFalta = listo ? null
+                : pendientes.length === 1 ? `Falta un paso: ${pendientes[0]}.`
+                    : `Para poder comprobar: ${unir(pendientes)}.`;
+            const fallados = [
+                !lineaOk && 'la línea',
+                !tipoOk && 'el tipo de error',
+                !consecuenciaOk && 'la consecuencia',
+            ].filter(Boolean);
+            const veredicto = fallados.length === 0 ? '¡Diagnóstico correcto!'
+                : fallados.length === pasos ? `No acertó ningún paso: revise ${unir(fallados)}.`
+                    : `Revise ${unir(fallados)}: lo demás está bien.`;
+            const reintentar = () => { setComprobado(false); setLinea(null); setTipo(null); setConsecuencia(null); };
+
+            // Los pasos 2 y 3 son la misma pieza: opciones con letra que se
+            // colorean al comprobar.
+            const opcionesDe = (lista, elegida, elegir, correcta) => (
+                <div className="space-y-1.5 mb-3">
+                    {lista.map((t, i) => {
+                        const sel = elegida === i;
+                        let cls = 'border-gray-200 bg-white hover:border-primary/40';
+                        if (comprobado) {
+                            if (i === correcta) cls = 'border-green-500 bg-green-50';
+                            else if (sel) cls = 'border-red-400 bg-red-50';
+                            else cls = 'border-gray-200 bg-white opacity-70';
+                        } else if (sel) cls = 'border-secondary bg-amber-50';
+                        return (
+                            <button key={i} onClick={() => !comprobado && elegir(i)} disabled={comprobado} aria-pressed={sel}
+                                className={`w-full text-left px-3 py-2 rounded-lg border text-[0.9rem] flex items-center gap-2.5 transition-all ${cls}`}>
+                                <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-600'}`}>
+                                    {String.fromCharCode(97 + i)}
+                                </span>
+                                <span className="flex-1 text-gray-700">{t}</span>
+                                {comprobado && i === correcta && <i className="fas fa-check text-green-600 text-xs"></i>}
+                            </button>
+                        );
+                    })}
+                </div>
+            );
 
             return (
                 <div ref={ref} className="my-6 rounded-2xl border-2 p-5 shadow-sm" style={{ borderColor: '#FCA5A5', background: '#FFFBFB' }}>
                     <div className="flex items-center gap-2 mb-2">
                         <span className="text-white p-2 rounded-lg" style={{ background: 'linear-gradient(135deg,#B91C1C 0%,#F59E0B 100%)' }}><i className="fas fa-bug"></i></span>
                         <h4 className="text-base font-bold text-navy" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-red-700/80 rounded px-2 py-0.5">E3 · Diagnóstico</span>
+                        <EtiquetaTipo texto="E3 · Diagnóstico" className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-red-700/80 rounded px-2 py-0.5" />
                     </div>
                     {enunciadoAct && <div className="text-[0.95rem] text-gray-700 mb-3">{enunciadoAct}</div>}
 
@@ -1535,7 +1731,7 @@
                                 <button key={i} onClick={() => !comprobado && setLinea(n)} disabled={comprobado}
                                     aria-label={`Línea ${n}`} aria-pressed={sel}
                                     className={`w-full text-left flex items-start gap-3 px-3 py-1 font-mono text-[0.82rem] transition-colors ${cls}`}>
-                                    <span className="text-gray-600 select-none w-6 text-right flex-shrink-0">{n}</span>
+                                    <span className="text-gray-400 select-none w-6 text-right flex-shrink-0">{n}</span>
                                     <span className="text-gray-100 whitespace-pre overflow-x-auto"
                                         dangerouslySetInnerHTML={{ __html: resaltar(l, langActivo) }} />
                                     {comprobado && n === correctaAct && <i className="fas fa-arrow-left text-green-400 ml-auto flex-shrink-0 mt-0.5"></i>}
@@ -1545,35 +1741,20 @@
                     </div>
 
                     <p className="text-xs font-semibold text-gray-600 mb-1"><span className="text-red-700">Paso 2.</span> Clasifique el tipo de error:</p>
-                    <div className="space-y-1.5 mb-3">
-                        {tipos.map((t, i) => {
-                            const sel = tipo === i;
-                            let cls = 'border-gray-200 bg-white hover:border-primary/40';
-                            if (comprobado) {
-                                if (i === tipoCorrecto) cls = 'border-green-500 bg-green-50';
-                                else if (sel) cls = 'border-red-400 bg-red-50';
-                                else cls = 'border-gray-200 bg-white opacity-70';
-                            } else if (sel) cls = 'border-secondary bg-amber-50';
-                            return (
-                                <button key={i} onClick={() => !comprobado && setTipo(i)} disabled={comprobado}
-                                    className={`w-full text-left px-3 py-2 rounded-lg border text-[0.9rem] flex items-center gap-2.5 transition-all ${cls}`}>
-                                    <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${sel ? 'lp-gradient text-white' : 'bg-gray-100 text-gray-500'}`}>
-                                        {String.fromCharCode(97 + i)}
-                                    </span>
-                                    <span className="flex-1 text-gray-700">{t}</span>
-                                    {comprobado && i === tipoCorrecto && <i className="fas fa-check text-green-600 text-xs"></i>}
-                                </button>
-                            );
-                        })}
-                    </div>
+                    {opcionesDe(tipos, tipo, setTipo, tipoCorrecto)}
+
+                    {conConsecuencia && <>
+                        <p className="text-xs font-semibold text-gray-600 mb-1"><span className="text-red-700">Paso 3.</span> Anticipe la consecuencia:</p>
+                        {opcionesDe(consecuencias, consecuencia, setConsecuencia, consecuenciaCorrecta)}
+                    </>}
 
                     <div className="flex items-center gap-3 flex-wrap">
                         {!comprobado
                             ? <button onClick={() => listo && setComprobado(true)} disabled={!listo}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full text-white lp-gradient disabled:opacity-40">
-                                <i className="fas fa-magnifying-glass mr-1"></i>Comprobar diagnóstico ({hechos}/2)
+                                <i className="fas fa-magnifying-glass mr-1"></i>Comprobar diagnóstico ({hechos}/{pasos})
                             </button>
-                            : <button onClick={() => { setComprobado(false); setLinea(null); setTipo(null); }}
+                            : <button onClick={reintentar}
                                 className="text-sm font-bold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary/5">
                                 <i className="fas fa-rotate-right mr-1"></i>Reintentar
                             </button>}
@@ -1583,12 +1764,9 @@
                             </span>
                         )}
                         {comprobado && (
-                            <span className={`text-sm font-bold ${lineaOk && tipoOk ? 'text-green-600' : 'text-red-500'}`}>
-                                <i className={`fas ${lineaOk && tipoOk ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
-                                {lineaOk && tipoOk ? '¡Diagnóstico correcto!'
-                                    : lineaOk ? 'Ubicó bien la línea, pero el tipo de error no es ese.'
-                                        : tipoOk ? 'Clasificó bien el tipo, pero el error está en otra línea.'
-                                            : 'Ni la línea ni el tipo son correctos.'}
+                            <span className={`text-sm font-bold ${fallados.length === 0 ? 'text-green-600' : 'text-red-500'}`}>
+                                <i className={`fas ${fallados.length === 0 ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1`}></i>
+                                {veredicto}
                             </span>
                         )}
                     </div>
@@ -1625,13 +1803,13 @@
                     <div className="flex items-center gap-2 mb-2">
                         <span className="text-white p-2 rounded-lg" style={{ background: 'linear-gradient(135deg,#0E7490,#3D008D)' }}><i className="fas fa-code-compare"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white rounded px-2 py-0.5" style={{ background: '#0E7490' }}>E4 · Equivalencia</span>
+                        <EtiquetaTipo texto="E4 · Equivalencia" className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white rounded px-2 py-0.5" style={{ background: '#0E7490' }} />
                     </div>
                     {enunciado && <div className="text-[0.95rem] text-gray-700 mb-3">{enunciado}</div>}
                     <SelectorLenguaje disponibles={disponibles} activo={langActivo} onCambiar={cambiarLang} />
                     <div className="flex flex-wrap gap-4">
                         {panel(a, '#3D008D')}
-                        {panel(b, '#ED1E79')}
+                        {panel(b, '#D81B6A')}
                     </div>
                     {pregunta && <MCQ pregunta={pregunta} opciones={opciones} multiple={multiple} />}
                 </div>
@@ -1645,11 +1823,34 @@
            El desorden es DETERMINISTA: no puede recalcularse en cada
            render ni cambiar entre visitas.
         ============================================================ */
-        const mezclaPorDefecto = (n) => {
-            const out = [];
-            let i = 0, j = n - 1;
-            while (i <= j) { out.push(j); if (i !== j) out.push(i); i++; j--; }
-            return out;
+        // Una permutación pseudoaleatoria sembrada con el texto de los pasos:
+        // cada ejercicio, y cada lenguaje, tiene la suya, y no cambia entre
+        // visitas. La anterior era `[n−1, 0, n−2, 1, …]` en todos, y quien notaba
+        // el patrón resolvía los ocho del curso sin leer el código (L1). De 200
+        // candidatas se queda con la primera que no deja ningún paso en su sitio,
+        // ni dos seguidos en orden, ni tres a saltos iguales (como 1, 3, 5, que
+        // es otro patrón); con tres pasos no existe, y se queda con la que menos
+        // tiene.
+        const mezclaPorDefecto = (pasos) => {
+            const n = pasos.length;
+            let h = 2166136261;                        // FNV-1a del texto
+            for (const c of pasos.join('\n')) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+            let t = h >>> 0;
+            const azar = () => {                       // mulberry32
+                t = (t + 0x6D2B79F5) | 0;
+                let r = Math.imul(t ^ (t >>> 15), 1 | t);
+                r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+                return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+            };
+            let mejor = [...Array(n).keys()], defectos = Infinity;
+            for (let intento = 0; intento < 200 && defectos > 0; intento++) {
+                const q = [...Array(n).keys()];
+                for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; }
+                const d = q.filter((v, k) => v === k || (k > 0 && v === q[k - 1] + 1)
+                    || (k > 1 && v - q[k - 1] === q[k - 1] - q[k - 2])).length;
+                if (d < defectos) { mejor = q; defectos = d; }
+            }
+            return mejor;
         };
 
         const OrdenaPasos = ({ titulo = 'Ordene los pasos del algoritmo', enunciado, pasos, lang = 'pseudo', mezcla, pista }) => {
@@ -1658,7 +1859,7 @@
             const [langActivo, cambiarLang] = useLenguajeActivo(langs, lang);
             const pasosAct = porLenguaje(pasos, langActivo);
 
-            const orden = (mezcla && mezcla.length === pasosAct.length) ? mezcla : mezclaPorDefecto(pasosAct.length);
+            const orden = (mezcla && mezcla.length === pasosAct.length) ? mezcla : mezclaPorDefecto(pasosAct);
             const [secuencia, setSecuencia] = useState([]);
             const [comprobado, setComprobado] = useState(false);
             useEffect(() => { setSecuencia([]); setComprobado(false); }, [langActivo]);
@@ -1667,7 +1868,8 @@
             const agregar = (i) => { if (!comprobado) setSecuencia(s => [...s, i]); };
             const quitar = (pos) => { if (!comprobado) setSecuencia(s => s.filter((_, k) => k !== pos)); };
             const completo = secuencia.length === pasosAct.length;
-            const posOk = (pos) => secuencia[pos] === pos;
+            // Por texto, no por índice: dos pasos iguales intercambiados dan el mismo programa.
+            const posOk = (pos) => pasosAct[secuencia[pos]] === pasosAct[pos];
             const aciertos = secuencia.filter((_, pos) => posOk(pos)).length;
             const todoOk = completo && aciertos === pasosAct.length;
 
@@ -1676,7 +1878,7 @@
                     <div className="flex items-center gap-2 mb-2">
                         <span className="lp-gradient text-white p-2 rounded-lg"><i className="fas fa-list-ol"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5">E5 · Secuencia</span>
+                        <EtiquetaTipo texto="E5 · Secuencia" className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5" />
                     </div>
                     {enunciado && <div className="text-[0.95rem] text-gray-700 mb-3">{enunciado}</div>}
 
@@ -1691,10 +1893,10 @@
                                     <button key={i} onClick={() => agregar(i)} disabled={comprobado}
                                         className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 hover:border-secondary hover:bg-amber-50 text-[0.88rem] text-gray-700 font-mono transition-all flex items-center gap-2">
                                         <i className="fas fa-plus text-secondary text-xs flex-shrink-0"></i>
-                                        <span className="flex-1">{pasosAct[i]}</span>
+                                        <span className="flex-1 whitespace-pre-wrap">{pasosAct[i]}</span>
                                     </button>
                                 ))}
-                                {!disponibles.length && <p className="text-xs text-gray-400 italic text-center py-3" style={{ margin: 0 }}>Todos los pasos están en la secuencia</p>}
+                                {!disponibles.length && <p className="text-xs text-gray-500 italic text-center py-3" style={{ margin: 0 }}>Todos los pasos están en la secuencia</p>}
                             </div>
                         </div>
 
@@ -1710,14 +1912,14 @@
                                         <button key={pos} onClick={() => quitar(pos)} disabled={comprobado}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.88rem] text-gray-700 font-mono transition-all flex items-center gap-2 ${cls}`}>
                                             <span className="flex-shrink-0 w-5 h-5 rounded-full lp-gradient text-white flex items-center justify-center text-[0.7rem] font-bold">{pos + 1}</span>
-                                            <span className="flex-1">{pasosAct[i]}</span>
+                                            <span className="flex-1 whitespace-pre-wrap">{pasosAct[i]}</span>
                                             {comprobado
                                                 ? <i className={`fas ${posOk(pos) ? 'fa-check text-green-600' : 'fa-xmark text-red-500'} text-xs flex-shrink-0`}></i>
                                                 : <i className="fas fa-xmark text-gray-300 text-xs flex-shrink-0"></i>}
                                         </button>
                                     );
                                 })}
-                                {!secuencia.length && <p className="text-xs text-gray-400 italic text-center py-3" style={{ margin: 0 }}>Haga clic en los pasos de la izquierda, en el orden correcto</p>}
+                                {!secuencia.length && <p className="text-xs text-gray-500 italic text-center py-3" style={{ margin: 0 }}>Haga clic en los pasos de la izquierda, en el orden correcto</p>}
                             </div>
                         </div>
                     </div>
@@ -1743,7 +1945,7 @@
                         <div className="mt-3 animate-fade-in">
                             <Box type="tip" label="Orden correcto">
                                 <ol className="text-sm" style={{ listStyle: 'decimal', paddingLeft: '1.4rem', margin: 0 }}>
-                                    {pasosAct.map((p, i) => <li key={i} className="font-mono text-[0.85rem]">{p}</li>)}
+                                    {pasosAct.map((p, i) => <li key={i} className="font-mono text-[0.85rem] whitespace-pre-wrap">{p}</li>)}
                                 </ol>
                             </Box>
                         </div>
@@ -1757,7 +1959,7 @@
            E6 · EMPAREJAMIENTO ENTRE REPRESENTACIONES
            solucion[i] = índice en `derecha` que corresponde a izquierda[i]
         ============================================================ */
-        const PALETA_PARES = ['#3D008D', '#ED1E79', '#0E7490', '#B91C1C', '#15803D', '#B45309', '#001A4D', '#7C3AED'];
+        const PALETA_PARES = ['#3D008D', '#D81B6A', '#0E7490', '#B91C1C', '#15803D', '#B45309', '#001A4D', '#7C3AED'];
 
         const Emparejamiento = ({ titulo = 'Empareje cada elemento con su correspondencia', enunciado, izquierda, derecha, solucion, lang = 'pseudo', etiquetaIzq = 'Concepto', etiquetaDer = 'Corresponde a' }) => {
             // El lado izquierdo suele ser codigo y por tanto cambia con el
@@ -1800,7 +2002,7 @@
                     <div className="flex items-center gap-2 mb-2">
                         <span className="lp-gradient text-white p-2 rounded-lg"><i className="fas fa-link"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5">E6 · Emparejar</span>
+                        <EtiquetaTipo texto="E6 · Emparejar" className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-primary/80 rounded px-2 py-0.5" />
                     </div>
                     {enunciado && <div className="text-[0.95rem] text-gray-700 mb-2">{enunciado}</div>}
                     <SelectorLenguaje disponibles={langs} activo={langActivo} onCambiar={cambiarLang} />
@@ -1823,9 +2025,9 @@
                                         <button key={i} onClick={() => clicIzq(i)} disabled={comprobado}
                                             aria-pressed={selIzq === i}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.88rem] text-gray-700 transition-all flex items-start gap-2 ${cls}`}>
-                                            <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[0.7rem] font-bold text-white mt-0.5"
+                                            <span className={'flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[0.7rem] font-bold mt-0.5 ' + (color ? 'text-white' : 'text-navy')}
                                                 style={{ background: color || '#CBD5E1' }}>
-                                                {emparejado ? pares[i] + 1 : i + 1}
+                                                {emparejado ? String.fromCharCode(65 + pares[i]) : i + 1}
                                             </span>
                                             <span className="flex-1">{t}</span>
                                             {comprobado && emparejado && <i className={`fas ${parOk(i) ? 'fa-check text-green-600' : 'fa-xmark text-red-500'} text-xs mt-1`}></i>}
@@ -1850,7 +2052,7 @@
                                     return (
                                         <button key={j} onClick={() => clicDer(j)} disabled={comprobado}
                                             className={`w-full text-left px-3 py-2 rounded-lg border text-[0.88rem] text-gray-700 transition-all flex items-start gap-2 ${cls}`}>
-                                            <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[0.7rem] font-bold text-white mt-0.5"
+                                            <span className={'flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[0.7rem] font-bold mt-0.5 ' + (color ? 'text-white' : 'text-navy')}
                                                 style={{ background: color || '#CBD5E1' }}>
                                                 {String.fromCharCode(65 + j)}
                                             </span>
@@ -1947,12 +2149,19 @@
                 return Number.isFinite(v) ? v : null;
             };
 
-            // Estado acumulado tras cada paso, y qué claves cambió cada uno.
+            // Estado acumulado tras cada paso, y qué claves cambió cada uno. Una
+            // variable `efimera` no se arrastra: vale solo en el paso que la
+            // escribe. Es para lo que no es una variable del programa sino algo
+            // que se evalúa, como una condición: arrastrada, la columna
+            // «saldo > 0» seguía diciendo «Verdadero» con el saldo ya en
+            // −200 000 (L5).
+            const efimeras = new Set(variables.filter(v => v.efimera).map(v => v.clave));
             const acumulado = [];
             const cambiadas = [];
             let estado = {};
             pasos.forEach(p => {
-                estado = { ...estado, ...(p.estado || {}) };
+                const arrastrado = Object.fromEntries(Object.entries(estado).filter(([k]) => !efimeras.has(k)));
+                estado = { ...arrastrado, ...(p.estado || {}) };
                 acumulado.push(estado);
                 cambiadas.push(Object.keys(p.estado || {}));
             });
@@ -1983,7 +2192,7 @@
                     <div className="flex items-center gap-2 mb-2">
                         <span className="lp-gradient text-white p-2 rounded-lg"><i className="fas fa-shoe-prints"></i></span>
                         <h4 className="text-base font-bold text-primary" style={{ margin: 0 }}>{titulo}</h4>
-                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-teal/80 rounded px-2 py-0.5">Traza guiada</span>
+                        <span className="ml-auto text-[0.65rem] uppercase tracking-wider font-bold text-white bg-teal rounded px-2 py-0.5">Traza guiada</span>
                     </div>
                     {enunciado && <div className="text-[0.95rem] text-gray-700 mb-3">{enunciado}</div>}
 
@@ -2015,7 +2224,7 @@
                                             : hecha ? 'bg-white/[0.04]' : '';
                                         return (
                                             <div key={i} className={`flex items-start gap-3 px-3 py-1 font-mono text-[0.82rem] transition-colors ${cls}`}>
-                                                <span className="select-none w-6 text-right flex-shrink-0 text-gray-600">{n}</span>
+                                                <span className="select-none w-6 text-right flex-shrink-0 text-gray-400">{n}</span>
                                                 <span className={`select-none w-3 flex-shrink-0 ${activa ? 'text-amber-400' : 'text-gray-700'}`}>
                                                     {activa ? '▶' : hecha ? '·' : ' '}
                                                 </span>
@@ -2043,7 +2252,7 @@
                             </button>
                             <span className="ml-auto text-xs text-gray-500">
                                 Paso <strong className="text-primary">{hechos}</strong> de {total}
-                                <span className="hidden sm:inline text-gray-400"> · flechas ← →</span>
+                                <span className="hidden sm:inline text-gray-500"> · flechas ← →</span>
                             </span>
                         </div>
 
@@ -2059,7 +2268,7 @@
                                     className={`w-6 h-6 rounded text-[0.68rem] font-bold border transition-colors ${hechos === i + 1
                                         ? 'lp-gradient text-white border-transparent'
                                         : i < hechos ? 'bg-primary/10 text-primary border-primary/20'
-                                            : 'bg-white text-gray-400 border-gray-200 hover:border-primary/40'}`}>
+                                            : 'bg-white text-gray-500 border-gray-200 hover:border-primary/40'}`}>
                                     {i + 1}
                                 </button>
                             ))}
@@ -2069,7 +2278,7 @@
                             style={{ background: 'rgba(14,116,144,0.06)', borderLeft: '3px solid #0E7490' }}>
                             {actual
                                 ? <><strong className="text-teal">Paso {hechos}.</strong> {actual.nota}</>
-                                : <span className="text-gray-500">Aún no se ha ejecutado ninguna instrucción: ninguna variable tiene valor. Pulse <strong>Siguiente</strong>.</span>}
+                                : <span className="text-gray-600">Aún no se ha ejecutado ninguna instrucción: ninguna variable tiene valor. Pulse <strong>Siguiente</strong>.</span>}
                         </p>
 
                         <div className="overflow-x-auto mt-3">
@@ -2090,7 +2299,7 @@
                                     {hechos === 0 && (
                                         <tr>
                                             <td colSpan={2 + variables.length + (conSalida ? 1 : 0)}
-                                                className="px-3 py-3 border border-gray-200 text-gray-400 text-center italic">
+                                                className="px-3 py-3 border border-gray-200 text-gray-500 text-center italic">
                                                 La tabla se llena a medida que avanza la traza.
                                             </td>
                                         </tr>
@@ -2104,7 +2313,7 @@
                                                 const val = acumulado[i][v.clave];
                                                 return (
                                                     <td key={v.clave}
-                                                        className={`px-3 py-1.5 border border-gray-200 font-mono text-[0.82rem] ${cambio ? 'font-bold text-secondary bg-secondary/5' : 'text-gray-700'}`}>
+                                                        className={`px-3 py-1.5 border border-gray-200 font-mono text-[0.82rem] ${cambio ? 'font-bold text-secondary-texto bg-secondary/5' : 'text-gray-700'}`}>
                                                         {val === undefined ? <span className="text-gray-300">—</span> : val}
                                                     </td>
                                                 );
@@ -2127,6 +2336,287 @@
                 </div>
             );
         };
+
+        [TablaTraza, DetectaError, Comparador, OrdenaPasos, Emparejamiento].forEach(c => AUTOETIQUETADOS.add(c));
+
+        /* ============================================================
+           FUENTES — citas, lista de referencias y procedencia de los datos
+
+           Nada de esto se teclea: las entradas salen de Zotero
+           (`exportar_zotero.py` → `_fuentes/referencias.json`) y llegan al
+           capítulo ya formateadas en APA 7, en una isla de JSON que estampa
+           `estampar_referencias.py` después del script, entre los centinelas
+           LP-REFS. Aquí solo se leen.
+
+             <Cita k="clave" />                    (Autor, 2024)
+             <Cita k="clave" loc="p. 12" />        (Autor, 2024, p. 12)
+             <Cita k="clave" narrativa />          Autor (2024)
+             <Cita k="a; b" pre="véase" />         (véase Autor, 2019; Otro, 2024)
+             <Referencias />                       la lista, al final de la última lección
+             <Fuente k="clave" />                  Fuente: Autor (2024).
+             <Fuente propia />                     Fuente: elaboración propia.
+             <Fuente ilustrativo />                Datos ilustrativos…
+             <Ilustrativo>…</Ilustrativo>          nota: estas cifras no describen un producto real
+
+           El `App` pinta una sola lección a la vez, así que un `href="#ref-…"`
+           no alcanza una lista que está en otra lección. La cita lanza el
+           evento `lp:ir-a`, que el `App` escucha: cambia de lección y lleva al
+           ancla. `LP_NAV` guarda de dónde se salió, para poder volver.
+
+           Una clave que no está en la isla se pinta como un chip rojo y escribe
+           en `console.error`: así la ve quien lee y la ve `sonda_navegador.mjs`,
+           que falla con cualquier error de consola.
+        ============================================================ */
+        const LP_NAV = { leccion: 0, retorno: null };
+        const LP_REFS = { leido: false, bloque: null };
+
+        const referenciasDelCapitulo = () => {
+            if (!LP_REFS.leido) {
+                LP_REFS.leido = true;
+                const isla = document.getElementById('lp-referencias');
+                if (isla) {
+                    try { LP_REFS.bloque = JSON.parse(isla.textContent); }
+                    catch (e) { console.error('[LP-REFS] la isla de referencias no es JSON válido:', e.message); }
+                }
+            }
+            return LP_REFS.bloque;
+        };
+
+        const entradaDe = (clave) => {
+            const bloque = referenciasDelCapitulo();
+            return (bloque && bloque.entradas && bloque.entradas[clave]) || null;
+        };
+
+        /* El HTML de una entrada trae solo `em`, `i`, `sup`, `sub` y `a[href]`:
+           lo garantiza el estampador y lo vuelve a exigir este lector, que no
+           usa `dangerouslySetInnerHTML`. Cualquier otra cosa que apareciera en
+           la isla se pinta como texto, no como etiqueta. */
+        const ENTIDADES_HTML = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&#39;': "'" };
+        const quitarEntidades = (s) => s.replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, m => ENTIDADES_HTML[m]);
+
+        const pintarEntrada = (html) => {
+            const raiz = { hijos: [] };
+            const pila = [raiz];
+            const etiqueta = /<(\/?)(em|i|sup|sub|a)(?:\s+href="(https?:\/\/[^"<>\s]+)")?>/g;
+            const texto = (t) => { if (t) pila[pila.length - 1].hijos.push(quitarEntidades(t)); };
+            let ultimo = 0, m;
+            while ((m = etiqueta.exec(html || '')) !== null) {
+                texto(html.slice(ultimo, m.index));
+                ultimo = etiqueta.lastIndex;
+                if (!m[1]) {
+                    const nodo = { tag: m[2], href: m[3] ? quitarEntidades(m[3]) : null, hijos: [] };
+                    pila[pila.length - 1].hijos.push(nodo);
+                    pila.push(nodo);
+                } else if (pila.length > 1 && pila[pila.length - 1].tag === m[2]) {
+                    pila.pop();
+                }
+            }
+            texto((html || '').slice(ultimo));
+            const aReact = (n, i) => {
+                if (typeof n === 'string') return n;
+                const hijos = n.hijos.map(aReact);
+                if (n.tag !== 'a') return React.createElement(n.tag, { key: i }, hijos);
+                if (!n.href) return <span key={i}>{hijos}</span>;
+                // `overflowWrap`: una URL es una sola palabra de 60 caracteres,
+                // y a 375 px se sale de la pantalla si no se la deja partir.
+                return <a key={i} href={n.href} target="_blank" rel="noopener noreferrer"
+                    className="text-primary underline" style={{ overflowWrap: 'anywhere' }}>{hijos}</a>;
+            };
+            return raiz.hijos.map(aReact);
+        };
+
+        /* Lleva al ancla de un `lp:ir-a`: un `id` (`ancla`) o la cita número
+           `cita` de la lección. Las citas se cuentan y no se numeran con un id
+           porque la lección se desmonta al salir de ella: un id generado al
+           montar sería otro a la vuelta.
+
+           Mueve el contenedor que hace scroll en vez de llamar a
+           `scrollIntoView`, que además de ese movería los que tienen
+           `overflow: hidden` —el marco del `App`—, y sin animación: el panel de
+           vista previa no corre `requestAnimationFrame`. */
+        const irAlAncla = (detalle, destacar = true) => {
+            const d = detalle || {};
+            const el = d.ancla ? document.getElementById(d.ancla)
+                : Number.isInteger(d.cita) ? document.querySelectorAll('a[data-cita]')[d.cita] : null;
+            if (!el) return false;
+            let cont = el.parentElement;
+            while (cont && !(/(auto|scroll)/.test(getComputedStyle(cont).overflowY) && cont.scrollHeight > cont.clientHeight)) {
+                cont = cont.parentElement;
+            }
+            if (cont) {
+                const r = el.getBoundingClientRect(), c = cont.getBoundingClientRect();
+                if (r.top < c.top + 8 || r.bottom > c.bottom - 8) cont.scrollTop += r.top - c.top - cont.clientHeight / 3;
+            } else {
+                el.scrollIntoView({ block: 'center' });
+            }
+            if (destacar) {
+                try { el.focus({ preventScroll: true }); } catch (e) { /* sin foco no pasa nada */ }
+                try {
+                    el.animate([{ backgroundColor: 'rgba(61,0,141,0.20)' }, { backgroundColor: 'rgba(61,0,141,0)' }],
+                        { duration: 1600, easing: 'ease-out' });
+                } catch (e) { /* sin Web Animations se queda sin el destello */ }
+            }
+            return true;
+        };
+
+        const ChipSinFuente = ({ children }) => (
+            <span data-cita-rota="" className="inline-block rounded px-1.5 text-[0.85em] font-semibold"
+                style={{ color: '#B91C1C', background: '#FEF2F2', border: '1px solid #FCA5A5' }}>{children}</span>
+        );
+
+        const Cita = ({ k, loc, narrativa = false, pre }) => {
+            const claves = String(k === undefined || k === null ? '' : k).split(';').map(c => c.trim()).filter(Boolean);
+            const faltan = claves.filter(c => !entradaDe(c));
+            const fallo = !claves.length ? 'no trae ninguna clave en `k`'
+                : faltan.length ? `la clave «${faltan.join('; ')}» no está en la isla de referencias del capítulo`
+                    : (loc && claves.length > 1) ? 'lleva `loc` y varias claves: no se sabe a cuál pertenece'
+                        : null;
+            useEffect(() => {
+                if (fallo) console.error(`[Cita] <Cita k="${k === undefined ? '' : k}">: ${fallo}. Revise la clave y ejecute estampar_referencias.py.`);
+            }, [fallo]);
+            if (fallo) return <ChipSinFuente>[¿cita «{faltan.length ? faltan.join('; ') : claves.join('; ')}»?]</ChipSinFuente>;
+
+            const irALista = (clave) => (e) => {
+                e.preventDefault();
+                const citas = Array.from(document.querySelectorAll('a[data-cita]'));
+                LP_NAV.retorno = { leccion: LP_NAV.leccion, cita: citas.indexOf(e.currentTarget), clave };
+                window.dispatchEvent(new CustomEvent('lp:ir-a', { detail: { leccion: 'ultima', ancla: `ref-${clave}` } }));
+            };
+            const enlace = (clave, contenido) => (
+                <a key={clave} href={`#ref-${clave}`} role="doc-biblioref" data-cita={clave}
+                    title={entradaDe(clave).plano} onClick={irALista(clave)}
+                    className="text-primary underline decoration-dotted underline-offset-2 hover:decoration-solid rounded-sm">
+                    {contenido}
+                </a>
+            );
+            // Dos obras seguidas del mismo autor comparten el nombre, como en
+            // la APA: «(Entidad, 2024a, 2024b)» y no «(Entidad, 2024a; Entidad, 2024b)».
+            const grupos = [];
+            claves.forEach(clave => {
+                const e = entradaDe(clave);
+                const ultimo = grupos[grupos.length - 1];
+                if (ultimo && ultimo.autor === e.autor) ultimo.obras.push({ clave, anio: e.anio });
+                else grupos.push({ autor: e.autor, obras: [{ clave, anio: e.anio }] });
+            });
+            const entre = (piezas, sep, ultimoSep = sep) => piezas.reduce((acc, p, i) =>
+                i === 0 ? [p] : [...acc, <React.Fragment key={`s${i}`}>{i === piezas.length - 1 ? ultimoSep : sep}</React.Fragment>, p], []);
+            const lugar = loc ? <>, {loc}</> : null;
+
+            if (narrativa) {
+                // Como pandoc: en la cita narrativa el nombre es prosa y el enlace es el año.
+                const piezas = grupos.map((g, i) => (
+                    <React.Fragment key={i}>
+                        {pintarEntrada(g.autor)} ({entre(g.obras.map(o => enlace(o.clave, pintarEntrada(o.anio))), ', ')}{lugar})
+                    </React.Fragment>
+                ));
+                return <span className="lp-cita">{pre ? <>{pre} </> : null}{entre(piezas, ', ', ' y ')}</span>;
+            }
+            const piezas = grupos.map((g, i) => (
+                <React.Fragment key={i}>
+                    {entre(g.obras.map((o, j) => enlace(o.clave,
+                        j === 0 ? <>{pintarEntrada(g.autor)}, {pintarEntrada(o.anio)}</> : pintarEntrada(o.anio))), ', ')}
+                </React.Fragment>
+            ));
+            return <span className="lp-cita">({pre ? <>{pre} </> : null}{entre(piezas, '; ')}{lugar})</span>;
+        };
+
+        const Referencias = ({ titulo = 'Referencias' }) => {
+            const bloque = referenciasDelCapitulo();
+            const orden = (bloque && Array.isArray(bloque.orden)) ? bloque.orden.filter(c => bloque.entradas && bloque.entradas[c]) : [];
+            const [destino, setDestino] = useState(() => (LP_NAV.retorno ? LP_NAV.retorno.clave : null));
+            const [retorno, setRetorno] = useState(() => LP_NAV.retorno);
+
+            useEffect(() => {
+                if (!orden.length) console.error('[Referencias] <Referencias /> no tiene nada que listar: el capítulo no trae isla de referencias. Ejecute estampar_referencias.py.');
+                // La lista ya estaba montada cuando se pulsó la cita (la cita
+                // está en esta misma lección): se entera por el evento.
+                const alIr = (e) => {
+                    const ancla = (e.detail && e.detail.ancla) || '';
+                    if (!ancla.startsWith('ref-')) return;
+                    setDestino(ancla.slice(4));
+                    setRetorno(LP_NAV.retorno);
+                };
+                window.addEventListener('lp:ir-a', alIr);
+                // Al salir de la lección se olvida el regreso: un «Volver al
+                // texto» que llevara a una cita de hace tres lecciones confunde.
+                return () => { window.removeEventListener('lp:ir-a', alIr); LP_NAV.retorno = null; };
+            }, []);
+
+            const volver = () => {
+                const r = retorno;
+                setRetorno(null); setDestino(null); LP_NAV.retorno = null;
+                if (r) window.dispatchEvent(new CustomEvent('lp:ir-a', { detail: { leccion: r.leccion, cita: r.cita } }));
+            };
+
+            if (!orden.length) return <p><ChipSinFuente>[¿referencias?]</ChipSinFuente></p>;
+            return (
+                <section role="doc-bibliography" aria-label={titulo} className="my-6">
+                    <h3>{titulo}</h3>
+                    <ul className="text-[0.92rem] text-gray-700" style={{ listStyle: 'none', paddingLeft: 0, margin: 0 }}>
+                        {orden.map(clave => {
+                            const aqui = destino === clave;
+                            return (
+                                // Sangría francesa: la primera línea sale al margen y las
+                                // demás entran 1,5 rem, que a 375 px aún deja 44 caracteres.
+                                <li key={clave} id={`ref-${clave}`} role="doc-biblioentry" tabIndex={-1}
+                                    className="rounded-md outline-none"
+                                    style={{
+                                        paddingLeft: '2rem', textIndent: '-1.5rem', paddingRight: '0.5rem',
+                                        paddingTop: '0.3rem', paddingBottom: '0.3rem', marginBottom: '0.3rem', lineHeight: 1.6,
+                                        overflowWrap: 'anywhere',
+                                        borderLeft: `3px solid ${aqui ? '#ED1E79' : 'transparent'}`,
+                                        background: aqui ? '#F5F0FA' : 'transparent',
+                                    }}>
+                                    {pintarEntrada(bloque.entradas[clave].html)}
+                                    {aqui && retorno && (
+                                        <span className="block mt-1.5" style={{ textIndent: 0 }}>
+                                            <button type="button" onClick={volver}
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white lp-gradient hover:opacity-90">
+                                                <i className="fas fa-arrow-turn-up fa-flip-horizontal" aria-hidden="true"></i>Volver al texto
+                                            </button>
+                                        </span>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            );
+        };
+
+        /* De dónde sale lo que muestra una figura o una tabla. Exactamente una
+           modalidad: una fuente citada (`k`), elaboración propia (`propia`) o
+           datos que no son de nadie (`ilustrativo`). Con ninguna o con dos, la
+           procedencia es justo lo que no se sabe, y se pinta como error. Los
+           hijos completan la frase: «Fuente: adaptado de Autor (2024).» */
+        const Fuente = ({ k, loc, propia, ilustrativo, children }) => {
+            const conClave = k !== undefined && k !== null && String(k).trim() !== '';
+            const modalidades = [conClave, !!propia, !!ilustrativo].filter(Boolean).length;
+            useEffect(() => {
+                if (modalidades !== 1) console.error(`[Fuente] <Fuente> necesita exactamente una modalidad —k, propia o ilustrativo— y trae ${modalidades}.`);
+            }, [modalidades]);
+            if (modalidades !== 1) return <p className="text-center"><ChipSinFuente>[¿fuente?]</ChipSinFuente></p>;
+            return (
+                <p className="text-xs text-gray-500 text-center" data-fuente={conClave ? 'cita' : propia ? 'propia' : 'ilustrativo'}
+                    {...(ilustrativo ? { 'data-ilustrativo': '' } : {})}>
+                    {conClave && <><span className="font-semibold">Fuente:</span> {children ? <>{children} </> : null}<Cita k={k} loc={loc} narrativa />.</>}
+                    {propia && <><span className="font-semibold">Fuente:</span> elaboración propia{children ? <> {children}</> : null}.</>}
+                    {ilustrativo && <><span className="font-semibold">Datos ilustrativos:</span> se eligieron para que la cuenta se pueda seguir, no describen un producto ni una entidad reales.{children ? <> {children}</> : null}</>}
+                </p>
+            );
+        };
+
+        /* Nota que declara ilustrativas las cifras de un pasaje. Lleva
+           `data-ilustrativo` para que se pueda contar qué cifras del capítulo
+           se declararon así y cuáles tienen fuente. */
+        const Ilustrativo = ({ children }) => (
+            <div data-ilustrativo="" className="rounded-xl px-5 py-4 my-4 border-l-4" style={{ borderColor: '#0E7490', background: '#F0F9FB' }}>
+                <span className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-wider font-bold rounded mb-2 px-2 py-0.5 text-white" style={{ background: '#0E7490' }}>
+                    <i className="fas fa-flask"></i>Datos ilustrativos
+                </span>
+                <div className="text-gray-700 leading-relaxed text-[0.95rem]">{children}</div>
+            </div>
+        );
         /* === LP-CORE FIN === */
 
         /* ============================================================
@@ -2165,7 +2655,7 @@
            irían— en vez de anunciar un hilo que ese capítulo no sigue.
         ============================================================ */
         /* === GRÁFICAS INICIO — generadas por scripts/migracion/graficas.py === */
-        const GraficaM1 = ({ caption }) => {
+        const GraficaM1 = ({ caption, descripcion }) => {
             usePlotly('chart-m1',
                 () => [
                     {
@@ -2206,10 +2696,10 @@
                         b: 50
                     }
                 }), []);
-            return <ChartFrame id="chart-m1" height="chart-h-360" caption={caption} />;
+            return <ChartFrame id="chart-m1" height="chart-h-360" caption={caption} descripcion={descripcion} />;
         };
 
-        const GraficaSynth = ({ caption }) => {
+        const GraficaSynth = ({ caption, descripcion }) => {
             usePlotly('chart-synth',
                 () => [
                     {
@@ -2263,7 +2753,7 @@
                         b: 50
                     }
                 }), []);
-            return <ChartFrame id="chart-synth" height="chart-h-360" caption={caption} />;
+            return <ChartFrame id="chart-synth" height="chart-h-360" caption={caption} descripcion={descripcion} />;
         };
         /* === GRÁFICAS FIN === */
 
@@ -2290,7 +2780,7 @@
             <div className="prose-lp">
                 <h3>Pattern Matching & Rendimiento</h3>
 
-                <p>En estadística, a menudo clasificamos observaciones basándonos en múltiples condiciones complejas. Python 3.11 introduce <code>match/case</code> (estructural pattern matching), que es mucho más que un 'switch' de otros lenguajes. Imagínalo como una función <code>filter()</code> supervitaminada que entiende la estructura de tus datos.</p>
+                <p>En estadística, a menudo clasificamos observaciones basándonos en múltiples condiciones complejas. Python 3.10 introdujo <code>match/case</code> (estructural pattern matching) <Cita k='bucher2020pep634' loc='encabezado'/>, que es mucho más que un 'switch' de otros lenguajes. Imagínalo como una función <code>filter()</code> supervitaminada que entiende la estructura de tus datos.</p>
                 <p><strong>¿Por qué Python 3.11 y no una versión más reciente?</strong> Aunque existen Python 3.12 y 3.13, <strong>3.11 representa el equilibrio óptimo</strong> entre rendimiento, estabilidad y compatibilidad de ecosistema. Las librerías científicas críticas (NumPy, Pandas, Scipy, Statsmodels) tienen soporte completo y probado en 3.11, mientras que versiones más nuevas pueden presentar incompatibilidades con extensiones C o binarios precompilados que aún no han sido actualizados.</p>
 
                 <Box type="tip" label="Analogía">
@@ -2301,7 +2791,8 @@
                 <p>Seguir usando cadenas interminables de <code>if-elif-else</code> para validar la estructura de diccionarios JSON o DataFrames, lo que hace el código ilegible y propenso a errores lógicos. Otro error es usar la última versión de Python sin verificar compatibilidad con el stack científico del proyecto.</p>
                 </Box>
 
-                <GraficaM1 caption="Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10." />
+                <GraficaM1 descripcion="Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10."
+                    caption={<>Tiempo de ejecución relativo, normalizado a Python 3.9 (menor es mejor). Son órdenes de magnitud, no una medición propia: la documentación oficial de CPython —«What's New In Python 3.11», sección Faster CPython— declara entre un 10 % y un 60 % de mejora frente a 3.10 según la carga, y ~1,25× de media en el conjunto de referencia pyperformance <Cita k='psf2026whatsnew311' loc='sección «Faster CPython»'/>. Fíjate en la forma: el salto grande está entre 3.10 y 3.11, no entre 3.9 y 3.10.</>} />
 
                 <CodeBlock title="Clasificación de Outliers con Pattern Matching" lang="python" code={`from typing import Literal, Union
 import pandas as pd
@@ -2865,6 +3356,8 @@ echo "✅ Proyecto listo para trabajar"`} />
 
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<><CodeBlock lang="text" code={`✅ Proyecto listo para trabajar\\n📁 Estructura: datos/ scripts/ outputs/ figuras/\\n🐍 Entorno: env/ activado\\n📋 Git: Repositorio inicializado`} /></>) }]} />
 
+                <Referencias />
+
                 <h4>Para seguir leyendo</h4>
 
                 <ul><li><a href="https://realpython.com/python-virtual-environments-a-primer/" target="_blank" rel="noopener noreferrer">Real Python - Virtual Environments</a> — Guía completa de entornos virtuales en Python.</li><li><a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener noreferrer">Git - Pro Git Book (Español)</a> — Libro oficial de Git, gratuito y en español.</li><li><a href="https://www.datacamp.com/tutorial/docker-for-data-science-introduction" target="_blank" rel="noopener noreferrer">Docker para Data Science (DataCamp)</a> — Tutorial completo de Docker para proyectos de datos.</li><li><a href="https://scipy-lectures.org/" target="_blank" rel="noopener noreferrer">Scipy Lecture Notes</a> — Tutoriales del stack científico Python (NumPy, Pandas, Scipy).</li><li><a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener noreferrer">The Missing Semester (MIT)</a> — Curso de MIT sobre herramientas esenciales: Git, Shell, etc.</li></ul>
@@ -2887,7 +3380,7 @@ echo "✅ Proyecto listo para trabajar"`} />
         ============================================================ */
         const App = () => {
             const [activeLessonIndex, setActiveLessonIndex] = useState(() => {
-                const saved = parseInt(localStorage.getItem(CONFIG.storageKey), 10);
+                const saved = parseInt(leerGuardado(CONFIG.storageKey), 10);
                 return Number.isInteger(saved) && saved >= 0 ? saved : 0;
             });
             // La barra es hermana flex del contenido: no lo superpone, lo
@@ -2902,12 +3395,43 @@ echo "✅ Proyecto listo para trabajar"`} />
             const ActiveComponent = activeLesson.component;
             const progreso = Math.round(((safeIndex + 1) / curriculum.length) * 100);
 
+            // Una cita de la lección 2 enlaza con la lista de referencias, que
+            // está en la última: como solo se pinta una lección, un `href="#…"`
+            // no la alcanza. `Cita` y `Referencias` lanzan `lp:ir-a` con la
+            // lección (`'ultima'` o su número) y el ancla; aquí se cambia de
+            // lección y, ya pintada, se lleva al ancla en vez de al principio.
+            const anclaPendiente = useRef(null);
+
             useEffect(() => {
-                localStorage.setItem(CONFIG.storageKey, String(safeIndex));
+                LP_NAV.leccion = safeIndex;
+                guardar(CONFIG.storageKey, String(safeIndex));
                 typesetMath();
+                const pendiente = anclaPendiente.current;
+                anclaPendiente.current = null;
+                if (pendiente && irAlAncla(pendiente)) {
+                    // MathJax y Plotly terminan de pintar después y mueven lo que
+                    // hay debajo: se vuelve a situar una vez, ya sin el destello.
+                    const t = setTimeout(() => irAlAncla(pendiente, false), 450);
+                    return () => clearTimeout(t);
+                }
                 const cont = document.getElementById('contenido-scroll');
                 if (cont) cont.scrollTo({ top: 0, behavior: 'smooth' });
             }, [safeIndex]);
+
+            useEffect(() => {
+                const alIr = (e) => {
+                    const d = (e && e.detail) || {};
+                    const ultima = curriculum.length - 1;
+                    const destino = d.leccion === 'ultima' ? ultima
+                        : Number.isInteger(d.leccion) ? Math.max(0, Math.min(d.leccion, ultima))
+                            : LP_NAV.leccion;
+                    if (destino === LP_NAV.leccion) { irAlAncla(d); return; }
+                    anclaPendiente.current = d;
+                    setActiveLessonIndex(destino);
+                };
+                window.addEventListener('lp:ir-a', alIr);
+                return () => window.removeEventListener('lp:ir-a', alIr);
+            }, []);
 
             const irA = (idx) => {
                 setActiveLessonIndex(idx);
@@ -2937,7 +3461,7 @@ echo "✅ Proyecto listo para trabajar"`} />
                                 {CONFIG.asignatura}
                             </h1>
                             <p className="text-xs text-white/60 mt-1">
-                                Capítulo {CONFIG.numero} · <span className="text-secondary font-semibold">{CONFIG.titulo}</span>
+                                Capítulo {CONFIG.numero} · <span className="text-secondary-claro font-semibold">{CONFIG.titulo}</span>
                             </p>
                         </div>
 
@@ -2951,7 +3475,7 @@ echo "✅ Proyecto listo para trabajar"`} />
                             ))}
                         </nav>
 
-                        <div className="p-4 text-[10px] text-white/40 border-t border-white/10">
+                        <div className="p-4 text-[10px] text-white/70 border-t border-white/10">
                             <p>{CONFIG.ra} · {CONFIG.horas} horas</p>
                             <p>{CONFIG.stack}</p>
                         </div>
@@ -2964,9 +3488,14 @@ echo "✅ Proyecto listo para trabajar"`} />
 
                         <div id="contenido-scroll" className="flex-1 overflow-y-auto p-6 lg:p-12">
                             <div className="max-w-4xl mx-auto w-full">
-                                <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
-                                    <span className="text-xs font-bold tracking-wider text-secondary uppercase">
-                                        Lección {safeIndex + 1} de {curriculum.length} · {progreso} %
+                                {/* Por debajo de `lg` el botón del menú, fijo arriba a la
+                                    izquierda, caía encima de esta fila y tapaba «Lección N
+                                    de M» y, en el teléfono, «Anterior» (medido de 320 a
+                                    900 px el 2026-11-03). La sangría la deja a su derecha;
+                                    desde `lg` el relleno del contenido ya basta. */}
+                                <div className="mb-6 pl-10 lg:pl-0 flex items-center justify-between flex-wrap gap-3">
+                                    <span className="text-xs font-bold tracking-wider text-secondary-texto uppercase">
+                                        Lección {safeIndex + 1} de {curriculum.length} · {progreso} %
                                     </span>
                                     <div className="flex gap-2">
                                         <button disabled={safeIndex === 0} onClick={() => setActiveLessonIndex(c => c - 1)}
@@ -2984,7 +3513,7 @@ echo "✅ Proyecto listo para trabajar"`} />
 
                                 {safeIndex === 0 && (
                                     <div className="mb-8 text-center bg-white p-7 rounded-2xl shadow-sm border border-gray-100">
-                                        <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-2">
+                                        <p className="text-xs uppercase tracking-widest text-secondary-texto font-bold mb-2">
                                             Capítulo {CONFIG.numero} · {CONFIG.horas} horas · {CONFIG.ra}
                                         </p>
                                         <h1 className="text-2xl font-bold text-primary mb-2">{CONFIG.titulo}</h1>
@@ -3021,7 +3550,7 @@ echo "✅ Proyecto listo para trabajar"`} />
                                         <p className="text-white font-medium text-sm">
                                             <strong>Capítulo {CONFIG.numero} · {CONFIG.titulo}</strong>
                                         </p>
-                                        <p className="text-xs mt-1 text-white/80 italic">
+                                        <p className="text-xs mt-1 text-white italic">
                                             {CONFIG.lema}
                                         </p>
                                         <p className="text-xs mt-2 text-white/70">
@@ -3045,6 +3574,33 @@ echo "✅ Proyecto listo para trabajar"`} />
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+    <!-- === LP-REFS INICIO — no editar a mano: se genera con estampar_referencias.py === -->
+    <script type="application/json" id="lp-referencias">
+{
+  "v": 1,
+  "huella": "2b0b21e134be1b37fc5b8b0eb469dba778fd262f8a84cb3b049492e9592f06f2",
+  "sello": "37cedf46f505abcfa1ce8c23b460f492b071fafb2a9707b12ba6c2947db1f94f",
+  "orden": [
+    "bucher2020pep634",
+    "psf2026whatsnew311"
+  ],
+  "entradas": {
+    "bucher2020pep634": {
+      "autor": "Bucher y van Rossum",
+      "anio": "2020",
+      "html": "Bucher, B., y van Rossum, G. (2020, septiembre 12). \u003cem>PEP 634 – Structural Pattern Matching: Specification\u003c/em>. Python Enhancement Proposals. \u003ca href=\"https://peps.python.org/pep-0634/\">https://peps.python.org/pep-0634/\u003c/a>",
+      "plano": "Bucher, B., y van Rossum, G. (2020, septiembre 12). PEP 634 – Structural Pattern Matching: Specification. Python Enhancement Proposals. https://peps.python.org/pep-0634/"
+    },
+    "psf2026whatsnew311": {
+      "autor": "Python Software Foundation",
+      "anio": "2026",
+      "html": "Python Software Foundation. (2026, noviembre 11). \u003cem>What’s New In Python 3.11\u003c/em>. Python 3.15.2 Documentation. \u003ca href=\"https://docs.python.org/3/whatsnew/3.11.html\">https://docs.python.org/3/whatsnew/3.11.html\u003c/a>",
+      "plano": "Python Software Foundation. (2026, noviembre 11). What’s New In Python 3.11. Python 3.15.2 Documentation. https://docs.python.org/3/whatsnew/3.11.html"
+    }
+  }
+}
+    </script>
+    <!-- === LP-REFS FIN === -->
 </body>
 
 </html>

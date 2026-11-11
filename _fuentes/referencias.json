@@ -1,0 +1,69 @@
+[
+  {
+    "id": "bucher2020pep634",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Bucher",
+        "given": "Brandt"
+      },
+      {
+        "family": "van Rossum",
+        "given": "Guido"
+      }
+    ],
+    "title": "PEP 634 – Structural Pattern Matching: Specification",
+    "container-title": "Python Enhancement Proposals",
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          9,
+          12
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://peps.python.org/pep-0634/",
+    "language": "en"
+  },
+  {
+    "id": "psf2026whatsnew311",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "What’s New In Python 3.11",
+    "container-title": "Python 3.15.2 documentation",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/whatsnew/3.11.html",
+    "language": "en"
+  }
+]

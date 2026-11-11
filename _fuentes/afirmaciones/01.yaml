@@ -1,0 +1,25 @@
+# Registro público de las afirmaciones citadas del capítulo 01.
+# Lo genera registrar_afirmaciones.py desde las notas del vault: no se edita a mano.
+# No lleva el extracto de la fuente, solo su sha256.
+- id: "c01-s2-a01"
+  seccion: "2. Python moderno: pattern matching y rendimiento"
+  ancla: "Python 3.10 introdujo <code>match/case</code> (estructural pattern matching)"
+  clave: "bucher2020pep634"
+  loc: "encabezado"
+  tema: "lenguaje"
+  leido:
+    fecha: "2026-11-11"
+    medio: "acceso-abierto"
+    por: "Claude (sesión F3)"
+  extracto_sha256: "414f43d230a17fda7b5ce7aab51c8acf962cc1117f2f2db2e8d0a6b062a7acc8"
+- id: "c01-s2-a02"
+  seccion: "2. Python moderno: pattern matching y rendimiento"
+  ancla: "y ~1,25× de media en el conjunto de referencia pyperformance"
+  clave: "psf2026whatsnew311"
+  loc: "sección «Faster CPython»"
+  tema: "lenguaje"
+  leido:
+    fecha: "2026-11-11"
+    medio: "acceso-abierto"
+    por: "Claude (sesión F3)"
+  extracto_sha256: "4e964cce943087ceb330e07b36f1fa39ba5c987cf4920f75ae7749392a7f3cda"
