@@ -18,6 +18,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://alembic.sqlalchemy.org"
   },
@@ -74,6 +83,75 @@
     "language": "en"
   },
   {
+    "id": "conda-doc-environments",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Anaconda",
+        "given": "Inc."
+      }
+    ],
+    "title": "Managing environments",
+    "container-title": "<span class=\"nocase\">conda</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-overview",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "What is Docker?",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/get-started/docker-overview/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-pull",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "<span class=\"nocase\">docker image pull</span>",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/reference/cli/docker/image/pull/",
+    "language": "en"
+  },
+  {
     "id": "docker-doc-python",
     "type": "webpage",
     "author": [
@@ -93,6 +171,52 @@
       ]
     },
     "URL": "https://docs.docker.com/guides/python/",
+    "language": "en"
+  },
+  {
+    "id": "docker-hub-python",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "<span class=\"nocase\">python</span>",
+    "container-title": "Docker Hub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://hub.docker.com/_/python",
+    "language": "en"
+  },
+  {
+    "id": "docker-what-container",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "What is a container?",
+    "container-title": "Docker",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://www.docker.com/resources/what-container/",
     "language": "en"
   },
   {
@@ -255,6 +379,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://github.com/fastapi/fastapi"
   },
@@ -410,6 +543,38 @@
     "language": "en"
   },
   {
+    "id": "friedman2019newyear",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Friedman",
+        "given": "Nat"
+      }
+    ],
+    "title": "New year, new GitHub: Announcing unlimited free private repos and unified Enterprise offering",
+    "container-title": "The GitHub Blog",
+    "issued": {
+      "date-parts": [
+        [
+          "2019",
+          1,
+          7
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://github.blog/news-insights/product-news/new-year-new-github/",
+    "language": "en"
+  },
+  {
     "id": "gelman2006multilevel",
     "type": "article-journal",
     "author": [
@@ -459,6 +624,72 @@
     "DOI": "10.1017/CBO9780511790942",
     "ISBN": "978-0-521-68689-1",
     "URL": "https://doi.org/10.1017/CBO9780511790942",
+    "language": "en"
+  },
+  {
+    "id": "geopandas-install",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GeoPandas developers"
+      }
+    ],
+    "title": "Installation",
+    "container-title": "GeoPandas documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://geopandas.org/en/stable/getting_started/install.html",
+    "language": "en"
+  },
+  {
+    "id": "git-doc-init",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Git"
+      }
+    ],
+    "title": "<span class=\"nocase\">git-init</span> documentation",
+    "container-title": "Git",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://git-scm.com/docs/git-init",
+    "language": "en"
+  },
+  {
+    "id": "github-pricing",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "GitHub plans and pricing",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://github.com/pricing",
     "language": "en"
   },
   {
@@ -637,6 +868,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://github.com/encode/httpx"
   },
@@ -683,6 +923,15 @@
       "date-parts": [
         [
           "2023"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
         ]
       ]
     },
@@ -761,9 +1010,100 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "edition": "3",
     "ISBN": "978-1-0981-0403-0",
     "URL": "https://wesmckinney.com/book/",
+    "language": "en"
+  },
+  {
+    "id": "mueller-spec0",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Mueller",
+        "given": "Andreas C."
+      },
+      {
+        "family": "Sipőcz",
+        "given": "Brigitta"
+      },
+      {
+        "family": "Millman",
+        "given": "Jarrod"
+      },
+      {
+        "family": "Munk",
+        "given": "Madicken"
+      },
+      {
+        "family": "Haberland",
+        "given": "Matt"
+      },
+      {
+        "family": "Bussonnier",
+        "given": "Matthias"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Barnowski",
+        "given": "Ross"
+      },
+      {
+        "family": "Walt",
+        "given": "Stéfan",
+        "non-dropping-particle": "van der"
+      },
+      {
+        "family": "Caswell",
+        "given": "Thomas A."
+      }
+    ],
+    "title": "SPEC 0 — Minimum supported dependencies",
+    "container-title": "Scientific Python",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://scientific-python.org/specs/spec-0000/",
+    "language": "en"
+  },
+  {
+    "id": "mypy-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Jukka Lehtosalo and mypy contributors"
+      }
+    ],
+    "title": "<span class=\"nocase\">mypy</span> 2.4.1 documentation",
+    "container-title": "<span class=\"nocase\">mypy</span>",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://mypy.readthedocs.io/en/stable/",
     "language": "en"
   },
   {
@@ -929,6 +1269,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "volume": "12",
     "issue": "85",
     "page": "2825-2830",
@@ -973,6 +1322,49 @@
     },
     "number": "PEP 8",
     "URL": "https://peps.python.org/pep-0008/",
+    "language": "en"
+  },
+  {
+    "id": "pep0318",
+    "type": "report",
+    "author": [
+      {
+        "family": "Smith",
+        "given": "Kevin D."
+      },
+      {
+        "family": "Jewett",
+        "given": "Jim J."
+      },
+      {
+        "family": "Montanaro",
+        "given": "Skip"
+      },
+      {
+        "family": "Baxter",
+        "given": "Anthony"
+      }
+    ],
+    "title": "Decorators for functions and methods",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2003"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 318",
+    "URL": "https://peps.python.org/pep-0318/",
     "language": "en"
   },
   {
@@ -1079,6 +1471,72 @@
     },
     "number": "PEP 557",
     "URL": "https://peps.python.org/pep-0557/",
+    "language": "en"
+  },
+  {
+    "id": "pep0585",
+    "type": "report",
+    "author": [
+      {
+        "family": "Langa",
+        "given": "Łukasz"
+      }
+    ],
+    "title": "Type hinting generics in standard collections",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2019"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 585",
+    "URL": "https://peps.python.org/pep-0585/",
+    "language": "en"
+  },
+  {
+    "id": "pep0604",
+    "type": "report",
+    "author": [
+      {
+        "family": "Prados",
+        "given": "Philippe"
+      },
+      {
+        "family": "Moss",
+        "given": "Maggie"
+      }
+    ],
+    "title": "Allow writing union types as X | Y",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2019"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 604",
+    "URL": "https://peps.python.org/pep-0604/",
     "language": "en"
   },
   {
@@ -1266,6 +1724,38 @@
     "language": "en"
   },
   {
+    "id": "pep0745",
+    "type": "report",
+    "author": [
+      {
+        "family": "Kemenade",
+        "given": "Hugo",
+        "non-dropping-particle": "van"
+      }
+    ],
+    "title": "Python 3.14 release schedule",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2024"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "number": "PEP 745",
+    "URL": "https://peps.python.org/pep-0745/",
+    "language": "en"
+  },
+  {
     "id": "pep3333",
     "type": "report",
     "author": [
@@ -1294,6 +1784,50 @@
     },
     "number": "PEP 3333",
     "URL": "https://peps.python.org/pep-3333/",
+    "language": "en"
+  },
+  {
+    "id": "pip-doc-freeze",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pip developers"
+      }
+    ],
+    "title": "<span class=\"nocase\">pip freeze</span>",
+    "container-title": "<span class=\"nocase\">pip</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pip.pypa.io/en/stable/cli/pip_freeze/",
+    "language": "en"
+  },
+  {
+    "id": "pip-doc-repeatable",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pip developers"
+      }
+    ],
+    "title": "Repeatable installs",
+    "container-title": "<span class=\"nocase\">pip</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
     "language": "en"
   },
   {
@@ -1469,6 +2003,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://github.com/pydantic/pydantic-settings"
   },
@@ -1491,8 +2034,39 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://github.com/pydantic/pydantic"
+  },
+  {
+    "id": "pypa-guide-pip-venv",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Packaging Authority"
+      }
+    ],
+    "title": "Install packages in a virtual environment using pip and venv",
+    "container-title": "Python Packaging User Guide",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/",
+    "language": "en"
   },
   {
     "id": "pytest-doc",
@@ -1535,6 +2109,15 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://docs.pytest.org/en/latest/"
   },
@@ -1558,6 +2141,94 @@
       ]
     },
     "URL": "https://devguide.python.org/versions/",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-compound",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Compound statements",
+    "container-title": "The Python language reference",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/reference/compound_stmts.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-functools",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "functools — Higher-order functions and operations on callable objects",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/library/functools.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-glossary",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Glossary",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/glossary.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-tutorial-venv",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Virtual environments and packages",
+    "container-title": "The Python tutorial",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/tutorial/venv.html",
     "language": "en"
   },
   {
@@ -1649,6 +2320,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-whatsnew314",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "What's new in Python 3.14",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3/whatsnew/3.14.html",
+    "language": "en"
+  },
+  {
     "id": "python311",
     "type": "software",
     "author": [
@@ -1666,8 +2359,69 @@
         ]
       ]
     },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
     "genre": "Computer software",
     "URL": "https://www.python.org/downloads/release/python-3119/"
+  },
+  {
+    "id": "python314",
+    "type": "software",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Python",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          10,
+          25
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "genre": "Computer software",
+    "URL": "https://www.python.org/downloads/release/python-31410/"
+  },
+  {
+    "id": "pytorch-install",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The Linux Foundation"
+      }
+    ],
+    "title": "Get started locally",
+    "container-title": "PyTorch",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pytorch.org/get-started/locally/",
+    "language": "en"
   },
   {
     "id": "rasch2011twosample",
@@ -1734,6 +2488,28 @@
     "language": "en"
   },
   {
+    "id": "render-doc-python",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Setting your Python version",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/python-version",
+    "language": "en"
+  },
+  {
     "id": "rochon2012test",
     "type": "article-journal",
     "author": [
@@ -1764,6 +2540,38 @@
     "page": "81",
     "DOI": "10.1186/1471-2288-12-81",
     "URL": "https://doi.org/10.1186/1471-2288-12-81",
+    "language": "en"
+  },
+  {
+    "id": "rodriguezguerra2023conda",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Rodríguez-Guerra",
+        "given": "Jaime"
+      }
+    ],
+    "title": "Conda 23.10.0: <span class=\"nocase\">libmamba</span> is now the default solver",
+    "container-title": "<span class=\"nocase\">conda.org</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2023",
+          11,
+          6
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://conda.org/blog/2023-11-06-conda-23-10-0-release/",
     "language": "en"
   },
   {
@@ -1824,6 +2632,72 @@
     "language": "en"
   },
   {
+    "id": "scipy-doc-mannwhitneyu",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The SciPy community"
+      }
+    ],
+    "title": "<span class=\"nocase\">scipy.stats.mannwhitneyu</span>",
+    "container-title": "SciPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html",
+    "language": "en"
+  },
+  {
+    "id": "scipy-doc-shapiro",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The SciPy community"
+      }
+    ],
+    "title": "<span class=\"nocase\">scipy.stats.shapiro</span>",
+    "container-title": "SciPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.shapiro.html",
+    "language": "en"
+  },
+  {
+    "id": "scipy-doc-wilcoxon",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The SciPy community"
+      }
+    ],
+    "title": "<span class=\"nocase\">scipy.stats.wilcoxon</span>",
+    "container-title": "SciPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html",
+    "language": "en"
+  },
+  {
     "id": "sqlalchemy-doc-quickstart",
     "type": "webpage",
     "author": [
@@ -1861,6 +2735,15 @@
           "2026",
           11,
           4
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
         ]
       ]
     },
@@ -1908,6 +2791,15 @@
           "2026",
           9,
           25
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
         ]
       ]
     },

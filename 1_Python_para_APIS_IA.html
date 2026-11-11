@@ -2810,7 +2810,7 @@
             const hoy = x(2026.86);
             return (
                 <figure className="my-8">
-                    <svg viewBox="0 0 660 215" className="w-full h-auto" role="img"
+                    <div className="overflow-x-auto"><svg viewBox="0 0 660 215" className="w-full h-auto" style={{ minWidth: 560 }} role="img"
                         aria-label="Ciclo de vida de Python 3.11 a 3.15: cada versión se soporta unos cinco años; el 11 de noviembre de 2026, 3.11 a 3.13 solo reciben parches de seguridad y 3.14 y 3.15 reciben corrección de errores.">
                         {ramas.map((r, i) => {
                             const y = 22 + i * 32;
@@ -2830,7 +2830,7 @@
                         {[2022, 2024, 2026, 2028, 2030, 2032].map(a => (
                             <text key={a} x={x(a)} y="203" fontSize="11" textAnchor="middle" fill="#4b5563">{a}</text>
                         ))}
-                    </svg>
+                    </svg></div>
                     <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 1. Las versiones de Python con soporte el 11 de noviembre de 2026. Cada barra va del primer lanzamiento al fin de vida; el color dice qué recibe hoy esa versión.</figcaption>
                     <Fuente propia>con datos de <Cita k='python-devguide-versions' loc='«Supported versions»' narrativa /></Fuente>
                 </figure>
@@ -2847,7 +2847,7 @@
             ];
             return (
                 <figure className="my-8">
-                    <svg viewBox="0 0 640 250" className="w-full h-auto" role="img"
+                    <div className="overflow-x-auto"><svg viewBox="0 0 640 250" className="w-full h-auto" style={{ minWidth: 540 }} role="img"
                         aria-label="Cinco capas, de arriba abajo: tu código, los paquetes, el intérprete, las bibliotecas del sistema y el núcleo. Un entorno virtual fija solo los paquetes; una imagen de contenedor fija de los paquetes a las bibliotecas del sistema; el núcleo lo pone siempre la máquina anfitriona.">
                         {capas.map((k, i) => (
                             <g key={k.t}>
@@ -2862,7 +2862,7 @@
                         <text x="420" y="176" fontSize="12" fill="#B45309" fontWeight="700">de contenedor</text>
                         <text x="420" y="226" fontSize="11" fill="#374151">el núcleo lo pone la máquina</text>
                         <text x="420" y="240" fontSize="11" fill="#374151">anfitriona</text>
-                    </svg>
+                    </svg></div>
                     <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. Qué capa fija cada herramienta. El entorno virtual usa un intérprete que ya está instalado; la imagen lo trae dentro.</figcaption>
                     <Fuente propia>con base en <Cita k='python-doc-tutorial-venv' loc='§12.1' narrativa /> y <Cita k='docker-what-container' loc='«What is a container?»' narrativa /></Fuente>
                 </figure>
@@ -2871,7 +2871,7 @@
 
         const FiguraGit = () => (
             <figure className="my-8">
-                <svg viewBox="0 0 680 150" className="w-full h-auto" role="img"
+                <div className="overflow-x-auto"><svg viewBox="0 0 680 150" className="w-full h-auto" style={{ minWidth: 560 }} role="img"
                     aria-label="Cuatro cajas en fila: directorio de trabajo, área de preparación, repositorio local y repositorio remoto en GitHub. Las flechas son git add, git commit y git push.">
                     <defs>
                         <marker id="flecha-git" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
@@ -2897,7 +2897,7 @@
                         </g>
                     ))}
                     <text x="340" y="132" fontSize="11" textAnchor="middle" fill="#4b5563">Las tres primeras viven en tu máquina; la cuarta es una copia que sirve de respaldo.</text>
-                </svg>
+                </svg></div>
                 <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. Las tres zonas de un proyecto Git y el remoto. Cada comando mueve cambios una zona a la derecha.</figcaption>
                 <Fuente propia>con base en <Cita k='chacon2014progit' loc='§1.3' narrativa /></Fuente>
             </figure>
@@ -2905,7 +2905,7 @@
 
         const FiguraDecorador = () => (
             <figure className="my-8">
-                <svg viewBox="0 0 660 190" className="w-full h-auto" role="img"
+                <div className="overflow-x-auto"><svg viewBox="0 0 660 190" className="w-full h-auto" style={{ minWidth: 560 }} role="img"
                     aria-label="Antes de decorar, el nombre media apunta a la función original. Después, media apunta al envoltorio, que valida la entrada y luego llama a la función original.">
                     <defs>
                         <marker id="flecha-dec" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
@@ -2929,7 +2929,7 @@
                     <rect x="432" y="120" width="170" height="34" rx="6" fill="#EDE9FE" stroke="#3D008D" />
                     <text x="517" y="142" fontSize="12" textAnchor="middle">función original</text>
                     <text x="267" y="178" fontSize="11" textAnchor="middle" fill="#B91C1C">si no pasa: ValueError</text>
-                </svg>
+                </svg></div>
                 <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 4. Decorar es reasignar un nombre: <code>media = validar_entrada(n_minimo=2)(media)</code>. Quien llama a <code>media</code> llama, sin saberlo, al envoltorio.</figcaption>
                 <Fuente propia>con base en <Cita k='python-doc-glossary' loc='«decorator»' narrativa /></Fuente>
             </figure>
@@ -2990,11 +2990,11 @@
                 </Box>
 
                 <h3>Anotaciones de tipo: lo que dicen y lo que no hacen</h3>
-                <p>Desde ahora vas a escribir funciones así: <code>def promedio(valores: list[float]) -&gt; float</code>. Lo que va después de los dos puntos y de la flecha son <strong>anotaciones de tipo</strong>. Dicen qué espera la función y qué devuelve, y se escriben con los tipos de siempre: <code>list[float]</code> en lugar de <code>List[float]</code> desde la 3.9 <Cita k='pep0585' loc='«Abstract»' />, e <code>int | None</code> en lugar de <code>Optional[int]</code> desde la 3.10 <Cita k='pep0604' loc='«Proposal»' />.</p>
+                <p>Desde ahora vas a escribir funciones así: <code>def promedio(valores: list[float]) -&gt; float</code>. Lo que va después de los dos puntos y de la flecha son <strong>anotaciones de tipo</strong>: declaran el tipo de los argumentos y del valor que devuelve la función <Cita k='pep0484' loc='«Abstract»' />. Se escriben con los tipos de siempre: <code>list[float]</code> en lugar de <code>List[float]</code> desde la 3.9 <Cita k='pep0585' loc='«Abstract»' />, e <code>int | str</code> en lugar de <code>Union[int, str]</code> desde la 3.10 <Cita k='pep0604' loc='«Proposal»' />.</p>
                 <p>La sorpresa del primer día es que <strong>Python no las comprueba al ejecutar</strong>: las guarda, pero no hace ninguna verificación de tipos en tiempo de ejecución <Cita k='pep0484' loc='«Abstract»' />. Mira:</p>
                 <CodeBlock title="promedio.py" lang="python" code={CODIGO_TIPOS} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={`5.0`} />) }]} />
-                <p>La función pedía una lista de <code>float</code> y recibió una tupla de enteros, y corrió sin quejarse. Quien sí lo detecta es un <strong>verificador estático</strong> como mypy, que lee el archivo sin ejecutarlo <Cita k='mypy-doc' loc='portada' />:</p>
+                <p>La función pedía una lista de <code>float</code> y recibió una tupla de enteros, y corrió sin quejarse. Un <strong>verificador de tipos estático</strong> como mypy, que trabaja aparte del intérprete <Cita k='mypy-doc' loc='portada' />, sí lo señala:</p>
                 <CodeBlock lang="shell" code={`$ mypy promedio.py
 promedio.py:5: error: Argument 1 to "promedio" has incompatible type "tuple[int, int, int]"; expected "list[float]"  [arg-type]
 Found 1 error in 1 file (checked 1 source file)`} />
@@ -3004,15 +3004,15 @@ Found 1 error in 1 file (checked 1 source file)`} />
                 <p>Python 3.10 introdujo <code>match</code>/<code>case</code>, la coincidencia de patrones estructurales <Cita k='pep0634' loc='encabezado' />. No es un <code>switch</code> de otros lenguajes: compara un valor con <em>formas</em> —un diccionario con tales claves, una lista de tal largo— y, si encaja, saca sus partes a variables. Es lo que necesitas cuando un dato llega de una API y no sabes si viene completo.</p>
                 <CodeBlock title="clasificar.py" lang="python" code={CODIGO_MATCH} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_MATCH} />) }]} />
-                <p>Lee los cuatro casos de arriba abajo, porque el orden importa: gana el primero que encaje. Un patrón de diccionario encaja si <strong>todas las claves que nombra</strong> están en el dato y sus valores encajan a su vez <Cita k='python-doc-compound' loc='§8.6.4.9, «Mapping Patterns»' />; las claves que el patrón no nombra no importan. La lista del último registro no es un diccionario, así que solo la atrapa el <code>case _</code>.</p>
+                <p>Lee los cuatro casos de arriba abajo, porque el orden importa: gana el primero que encaje. Un patrón de mapeo (como un diccionario) encaja si <strong>todas las claves que nombra</strong> están en el dato y sus valores encajan a su vez <Cita k='python-doc-compound' loc='§8.6.4.9, «Mapping Patterns»' />. La lista del último registro no es un diccionario, así que solo la atrapa el <code>case _</code>.</p>
 
                 <h3>Ejercicios</h3>
                 <Ejercicio tipo="E2"><MCQ
                     pregunta={<>¿Qué devuelve <code>clasificar_registro({'{'}"ticker": "AAPL", "precio": 0{'}'})</code>?</>}
                     opciones={[
                         { texto: '"válido: AAPL a 0"', correcta: false },
-                        { texto: '"precio no válido"', correcta: true, justificacion: 'El primer caso tiene la forma correcta, pero su guarda (if precio > 0) es falsa con 0, así que no gana. El segundo pide un ticker de texto y una clave precio con cualquier valor: encaja.' },
                         { texto: '"falta el precio"', correcta: false },
+                        { texto: '"precio no válido"', correcta: true, justificacion: 'El primer caso tiene la forma correcta, pero su guarda (if precio > 0) es falsa con 0, así que no gana. El segundo pide un ticker de texto y una clave precio con cualquier valor: encaja.' },
                         { texto: 'Un error, porque 0 no es un float', correcta: false },
                     ]}
                 /></Ejercicio>
@@ -3057,7 +3057,7 @@ Found 1 error in 1 file (checked 1 source file)`} />
         const EntornosSection = () => (
             <div className="prose-lp">
                 <h3>Qué es un entorno virtual</h3>
-                <p>Dos proyectos tuyos pueden necesitar versiones distintas de la misma librería. La solución es un <strong>entorno virtual</strong>: un directorio con su propia instalación de Python para una versión concreta y sus propios paquetes; cada proyecto usa el suyo <Cita k='python-doc-tutorial-venv' loc='§12.1' />. Python trae la herramienta para crearlos, el módulo <code>venv</code> <Cita k='python-doc-tutorial-venv' loc='§12.2' />.</p>
+                <p>Dos proyectos tuyos pueden necesitar versiones distintas de la misma librería. La solución es un <strong>entorno virtual</strong>: un directorio con su propia instalación de Python para una versión concreta y sus propios paquetes; aplicaciones distintas pueden usar entornos distintos <Cita k='python-doc-tutorial-venv' loc='§12.1' />. La herramienta para crearlos es el módulo <code>venv</code> <Cita k='python-doc-tutorial-venv' loc='§12.2' />.</p>
 
                 <FiguraCapas />
 
@@ -3078,7 +3078,7 @@ pip install numpy==2.5.4 scipy==1.18.1`} />) },
                 <p>Medido el 2026-11-11 en macOS con Python 3.14.4, un entorno recién creado ocupa 13 MB; con Python 3.11, 21 MB. La cifra cambia con la versión y el sistema, así que no la tomes como regla.</p>
 
                 <h3>requirements.txt: lo que escribes y lo que congelas</h3>
-                <p>Hay dos maneras de escribir la lista, y conviene distinguirlas. <code>pip freeze</code> escribe <strong>todo</strong> lo que hay instalado en el entorno, en formato de requisitos <Cita k='pip-doc-freeze' loc='«Description»' />. En un entorno donde instalaste tres paquetes (numpy, scipy y mypy) salen ocho líneas, porque aparecen también las dependencias de las dependencias:</p>
+                <p>Hay dos maneras de escribir la lista, y conviene distinguirlas. <code>pip freeze</code> escribe los paquetes instalados, en formato de requisitos <Cita k='pip-doc-freeze' loc='«Description»' />. En un entorno donde instalaste tres paquetes (numpy, scipy y mypy) salen ocho líneas, porque aparecen también las dependencias de las dependencias:</p>
                 <CodeBlock lang="text" title="pip freeze (salida real, 2026-11-11)" code={`ast_serialize==0.13.1
 librt==0.16.0
 mypy==2.4.1
@@ -3099,7 +3099,7 @@ typing_extensions==4.16.0`} />
                     </tbody>
                 </table>
                 <Fuente propia />
-                <p>En este curso usamos <strong>venv</strong>, porque es lo que usa el despliegue. conda tiene su lugar, y algunas creencias sobre él envejecieron: desde la versión 23.10 su resolvedor por defecto es libmamba, construido sobre un resolvedor mucho más rápido <Cita k='rodriguezguerra2023conda' loc='primer párrafo' />. Y librerías que antes «pedían» conda hoy publican paquetes binarios para pip: GeoPandas, por ejemplo, se instala con pip porque sus dependencias principales traen ruedas para Mac, Linux y Windows <Cita k='geopandas-install' loc='«Installing with pip»' />.</p>
+                <p>En este curso usamos <strong>venv</strong>, porque es lo que usa el despliegue. conda tiene su lugar, y algunas creencias sobre él envejecieron: desde la versión 23.10 su resolvedor por defecto es libmamba, construido sobre un resolvedor mucho más rápido <Cita k='rodriguezguerra2023conda' loc='primer párrafo' />. Y algunas librerías que antes «pedían» conda hoy se instalan bien con pip. GeoPandas, por ejemplo, también puede instalarse con pip, y sus dependencias principales (shapely, pyproj, pyogrio) traen ruedas binarias para Mac, Linux y Windows <Cita k='geopandas-install' loc='«Installing with pip»' />.</p>
 
                 <OrdenaPasos
                     titulo="Ordena el arranque de un proyecto"
@@ -3126,7 +3126,7 @@ typing_extensions==4.16.0`} />
                     <p className="mb-0">Esta sección da solo el criterio para saber cuándo un entorno no basta. Construir imágenes, escribir un Dockerfile y desplegarlas es materia de la semana 11.</p>
                 </Box>
                 <p>Vuelve a la figura 2. Un entorno virtual fija los paquetes; todo lo que hay debajo —el intérprete, las bibliotecas del sistema— lo pone tu máquina. Un <strong>contenedor</strong> sube la línea: su imagen trae el sistema de archivos con las bibliotecas, el intérprete y los paquetes. Lo que no trae es el núcleo: los contenedores de una máquina comparten el núcleo del sistema operativo anfitrión y corren como procesos aislados <Cita k='docker-what-container' loc='«What is a container?»' />. Por eso un contenedor no es una máquina virtual: virtualiza el sistema operativo, no el hardware <Cita k='docker-what-container' loc='«Comparing Containers and Virtual Machines»' />.</p>
-                <p>Dos detalles separan «uso Docker» de «mi análisis es reproducible». El primero: una etiqueta como <code>python:3.14.10-slim-bookworm</code> es un nombre que su dueño puede volver a apuntar a otra imagen; el identificador que no cambia es el <em>digest</em>, y por él también se puede descargar una imagen <Cita k='docker-doc-pull' loc='«Pull an image by digest (immutable identifier)»' />. El segundo: la imagen oficial de Python publica esa etiqueta, que es la que usará el curso en la semana 11 <Cita k='docker-hub-python' loc='etiquetas 3.14' />.</p>
+                <p>Dos detalles separan «uso Docker» de «mi análisis es reproducible». El primero: además de su etiqueta (como <code>python:3.14.10-slim-bookworm</code>), una imagen tiene un <em>digest</em>, un identificador inmutable por el que también se puede descargar <Cita k='docker-doc-pull' loc='«Pull an image by digest (immutable identifier)»' />. Fijar una imagen por su digest es la forma más estricta de pedir siempre la misma. El segundo: la imagen oficial de Python publica esa etiqueta, que es la que usará el curso en la semana 11 <Cita k='docker-hub-python' loc='etiquetas 3.14' />.</p>
 
                 <Ejercicio tipo="E8"><Reto
                     titulo="¿Entorno o contenedor?"
@@ -3144,7 +3144,7 @@ typing_extensions==4.16.0`} />
         const GitSection = () => (
             <div className="prose-lp">
                 <h3>Git no es GitHub</h3>
-                <p><strong>Git</strong> es un programa que instalas en tu máquina y que guarda la historia de tu proyecto; casi todas sus operaciones son locales y no necesitan red <Cita k='chacon2014progit' loc='§1.3' />. <strong>GitHub</strong> es un servicio que guarda una copia de ese repositorio en la nube, para respaldarlo o compartirlo. Este curso usa Git como lo usa <strong>un solo desarrollador</strong>: tu historia, tus commits, y GitHub como copia de respaldo y como la dirección desde la que se despliega tu proyecto en la semana 12. Los repositorios privados son gratuitos en GitHub desde 2019 <Cita k='friedman2019newyear' loc='primer párrafo' />.</p>
+                <p><strong>Git</strong> es el programa de control de versiones que instalas en tu máquina. La mayoría de sus operaciones solo necesitan archivos y recursos locales; en general no requieren información de otra máquina de la red <Cita k='chacon2014progit' loc='§1.3' />. <strong>GitHub</strong> es un servicio que guarda una copia de ese repositorio en la nube, para respaldarlo o compartirlo. Este curso usa Git como lo usa <strong>un solo desarrollador</strong>: tu historia, tus commits, y GitHub como copia de respaldo y como la dirección desde la que se despliega tu proyecto en la semana 12. En 2019 GitHub anunció que su plan gratuito incluía repositorios privados ilimitados <Cita k='friedman2019newyear' loc='primer párrafo' />, y su plan gratuito los sigue incluyendo <Cita k='github-pricing' loc='plan «Free»' />.</p>
 
                 <h3>Las tres zonas</h3>
                 <p>Un archivo de un proyecto Git está en uno de tres estados: modificado, preparado o confirmado. De ahí salen las tres zonas de un proyecto: el directorio de trabajo, el área de preparación y el repositorio <Cita k='chacon2014progit' loc='§1.3' />.</p>
@@ -3202,7 +3202,7 @@ $ git commit -m "Estructura inicial del proyecto"
         const DecoradoresSection = () => (
             <div className="prose-lp">
                 <h3>Qué es un decorador</h3>
-                <p>Un decorador es una función que recibe una función y devuelve otra, y que se aplica con la sintaxis <code>@</code>; esa sintaxis es solo una forma abreviada de reasignar el nombre <Cita k='python-doc-glossary' loc='«decorator»' />. Escribir <code>@d</code> encima de <code>def f</code> equivale a escribir <code>f = d(f)</code> después de definirla <Cita k='pep0318' loc='«Current Syntax»' />.</p>
+                <p>Un decorador es una función que recibe una función y devuelve otra, y que suele aplicarse con la sintaxis <code>@</code>; esa sintaxis es solo azúcar sintáctico para reasignar el nombre <Cita k='python-doc-glossary' loc='«decorator»' />. Escribir <code>@d</code> encima de <code>def f</code> equivale a escribir <code>f = d(f)</code> después de definirla, con una diferencia: el nombre <code>f</code> nunca llega a apuntar a la función sin decorar <Cita k='pep0318' loc='«Current Syntax»' />.</p>
                 <p>Lo importante es <em>cuándo</em> se ejecuta cada cosa. El cuerpo del decorador corre una vez, al definir la función; el envoltorio corre cada vez que alguien la llama.</p>
                 <TablaTraza
                     titulo="Traza: ¿en qué orden se imprime?"
@@ -3233,20 +3233,20 @@ $ git commit -m "Estructura inicial del proyecto"
                 <p>La segunda línea de la salida es obra de <code>functools.wraps</code>: copia el nombre y la documentación de la función original al envoltorio <Cita k='python-doc-functools' loc='«functools.wraps»' />. Sin él, <code>media.__name__</code> diría <code>envoltorio</code> y los mensajes de error apuntarían a la función equivocada.</p>
 
                 <h3>Lo que un decorador no debe decidir</h3>
-                <p>Validar la <em>entrada</em> es una cosa; decidir el <em>método estadístico</em> es otra. Una idea que circula es un decorador que corre Shapiro-Wilk y, si rechaza normalidad, bloquea la prueba t. Parece prudente y no lo es. Un estudio de simulación encontró que la prueba previa de normalidad altera seriamente el error tipo I condicional de la prueba que viene después <Cita k='rochon2012test' loc='«Results»' />, y concluyó que, desde un punto de vista formal, es incorrecta y debería evitarse <Cita k='rochon2012test' loc='«Conclusions»' />. Los mismos autores añaden que, en la práctica y en los casos que estudiaron, el daño fue pequeño <Cita k='rochon2012test' loc='«Conclusions»' />. Su estudio comparaba dos muestras; aquí lo comprobamos con una:</p>
+                <p>Validar la <em>entrada</em> es una cosa; decidir el <em>método estadístico</em> es otra. Una idea que circula es un decorador que corre Shapiro-Wilk y, si rechaza normalidad, bloquea la prueba t. Parece prudente y no lo es. Un estudio encontró que la prueba previa de normalidad alteró seriamente el error tipo I condicional del análisis posterior, tanto en pruebas paramétricas como no paramétricas <Cita k='rochon2012test' loc='«Results»' />, y concluyó que, desde un punto de vista formal, es incorrecta y debería evitarse <Cita k='rochon2012test' loc='«Conclusions»' />. Los mismos autores añaden que, en la práctica y en los casos que estudiaron, el daño no pareció grande <Cita k='rochon2012test' loc='«Conclusions»' />. Su estudio comparaba dos muestras; aquí lo comprobamos con una:</p>
                 <CodeBlock title="simulacion_guardian.py" lang="python" code={CODIGO_SIMULACION} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_SIMULACION} />) }]} />
                 <Box type="info" label="Cómo leer la salida">
-                    <p className="mb-0">Los datos son exponenciales y la hipótesis nula es cierta, así que una prueba bien calibrada rechazaría cerca del 5 %. Con n = 100 la t rechaza el 6,0 % —el teorema central del límite la sostiene— y el «guardián» la bloquea siempre. Con n = 20 deja pasar las muestras que parecen normales, y en ellas la t rechaza el 14,5 %. Si con tu diseño y tu tamaño de muestra la t no es defendible, para una sola muestra frente a un valor la prueba de rangos con signo de Wilcoxon se aplica a las diferencias con ese valor <Cita k='scipy-doc-wilcoxon' loc='parámetro «x»' />. Mann-Whitney no sirve aquí: compara dos muestras independientes <Cita k='scipy-doc-mannwhitneyu' loc='descripción' />.</p>
+                    <p className="mb-0">Los datos son exponenciales y la hipótesis nula es cierta, así que una prueba bien calibrada rechazaría cerca del 5 %. Con n = 100 la t rechaza el 6,0 % —el teorema central del límite la sostiene— y el «guardián» la bloquea siempre. Con n = 20 deja pasar las muestras que parecen normales, y en ellas la t rechaza el 14,5 %. Si con tu diseño y tu tamaño de muestra la t no es defendible, mira la prueba de Wilcoxon: en SciPy, <code>wilcoxon</code> acepta directamente como <code>x</code> unas diferencias, sin pasar <code>y</code>, y prueba si su distribución es simétrica alrededor de cero <Cita k='scipy-doc-wilcoxon' loc='parámetro «x»' />. Para comparar una muestra con un valor de referencia, esas diferencias son <code>x - valor</code>. Mann-Whitney no sirve aquí: compara dos muestras independientes <Cita k='scipy-doc-mannwhitneyu' loc='descripción' />.</p>
                 </Box>
 
                 <Ejercicio tipo="E7"><MCQ
                     pregunta="Con n = 20, el «guardián» deja pasar el 17 % de las muestras. ¿Qué dice la cifra 0,145 de la simulación?"
                     opciones={[
-                        { texto: 'Que la prueba t falla el 14,5 % de las veces en general.', correcta: false },
-                        { texto: 'Que, entre las muestras que pasaron Shapiro, la t rechazó la hipótesis nula cierta el 14,5 % de las veces.', correcta: true, justificacion: 'Es un error tipo I condicional: se calcula solo sobre las muestras que el guardián dejó pasar. Sin guardián, la t rechaza el 7,9 %. Filtrar por Shapiro no protege: selecciona justo las muestras en las que la t se equivoca más.' },
-                        { texto: 'Que Shapiro rechazó la normalidad en el 14,5 % de las muestras.', correcta: false },
-                        { texto: 'Que el 14,5 % de las muestras no eran exponenciales.', correcta: false },
+                        { texto: 'Que la prueba t, con datos exponenciales, se equivoca en el 14,5 % de todas las muestras simuladas, pasen o no.', correcta: false },
+                        { texto: 'Que Shapiro-Wilk rechazó la normalidad en el 14,5 % de las muestras y el guardián las bloqueó.', correcta: false },
+                        { texto: 'Que, entre las muestras que pasaron Shapiro, la t rechazó la hipótesis nula cierta el 14,5 % de las veces.', correcta: true, justificacion: 'Es un error tipo I condicional: se calcula solo sobre las muestras que el guardián dejó pasar. Sin guardián, la t rechaza el 7,9 %. Filtrar por Shapiro no protege: deja pasar justo muestras en las que la t se equivoca más.' },
+                        { texto: 'Que el 14,5 % de las muestras generadas no venían de una distribución exponencial, por un fallo de la semilla elegida.', correcta: false },
                     ]}
                 /></Ejercicio>
             </div>
@@ -3351,50 +3351,50 @@ pythonpath = ["src"]`} />
                     {
                         pregunta: '¿Por qué el curso fija Python 3.14.10 y no solo «Python 3»?',
                         opciones: [
-                            { texto: 'Porque es la versión más rápida.', correcta: false },
+                            { texto: 'Porque es la versión más rápida de Python y eso acorta el tiempo de los análisis.', correcta: false },
+                            { texto: 'Porque las versiones anteriores de Python ya no se pueden descargar ni instalar.', correcta: false },
+                            { texto: 'Porque la sentencia match solo existe a partir de Python 3.14.', correcta: false },
                             { texto: 'Para que el mismo código se ejecute igual en tu máquina y en el despliegue.', correcta: true },
-                            { texto: 'Porque las anteriores ya no funcionan.', correcta: false },
-                            { texto: 'Porque match solo existe en 3.14.', correcta: false },
                         ],
                         justificacion: 'Fijar la versión es una decisión de reproducibilidad. La 3.14 se elige además por su soporte (fin de vida en 2030), porque la usa Render y porque el ecosistema científico ya dejó atrás la 3.11. match existe desde la 3.10.',
                     },
                     {
                         pregunta: 'Escribes def f(x: int) -> int y llamas f("hola"). ¿Qué pasa al ejecutar?',
                         opciones: [
-                            { texto: 'Python lanza un error de tipo antes de entrar.', correcta: false },
                             { texto: 'Nada distinto: Python no comprueba las anotaciones al ejecutar.', correcta: true },
-                            { texto: 'Python convierte "hola" a entero.', correcta: false },
-                            { texto: 'El archivo no se puede importar.', correcta: false },
+                            { texto: 'Python lanza un error de tipo antes de entrar, porque "hola" no es un int.', correcta: false },
+                            { texto: 'Python convierte "hola" a entero y la función devuelve un número.', correcta: false },
+                            { texto: 'El archivo no se puede importar: la anotación obliga a pasar un entero.', correcta: false },
                         ],
-                        justificacion: 'Las anotaciones se guardan pero no se verifican en tiempo de ejecución (PEP 484). Las comprueba mypy sin ejecutar, o una librería como Pydantic al validar datos.',
+                        justificacion: 'Las anotaciones se guardan pero no se verifican en tiempo de ejecución (sección 2). Las comprueba un verificador como mypy, o una librería como Pydantic al validar datos.',
                     },
                     {
                         pregunta: 'Instalaste tres paquetes y pip freeze lista ocho. ¿Por qué?',
                         opciones: [
-                            { texto: 'Porque pip freeze duplica algunas líneas.', correcta: false },
+                            { texto: 'Porque pip freeze repite cada paquete una vez por cada versión que tuvo.', correcta: false },
+                            { texto: 'Porque incluye los paquetes del Python del sistema, fuera del entorno.', correcta: false },
                             { texto: 'Porque lista también las dependencias de tus paquetes.', correcta: true },
-                            { texto: 'Porque incluye los paquetes del sistema.', correcta: false },
-                            { texto: 'Porque cuenta las versiones anteriores.', correcta: false },
+                            { texto: 'Porque cuenta por separado el paquete, su documentación y sus pruebas.', correcta: false },
                         ],
-                        justificacion: 'pip freeze escribe todo lo instalado en el entorno, incluidas las dependencias de las dependencias. Por eso el curso escribe requirements.txt a mano con lo que usa el proyecto.',
+                        justificacion: 'pip freeze escribe los paquetes instalados en el entorno, y ahí están también las dependencias de las dependencias. Por eso el curso escribe requirements.txt a mano con lo que usa el proyecto.',
                     },
                     {
                         pregunta: 'Borraste un .env con una clave que ya habías subido a un repositorio público. ¿Qué falta?',
                         opciones: [
-                            { texto: 'Nada: al borrarlo desaparece.', correcta: false },
-                            { texto: 'Revocar la clave, porque sigue en la historia.', correcta: true },
-                            { texto: 'Hacer git pull.', correcta: false },
-                            { texto: 'Cambiar el nombre del repositorio.', correcta: false },
+                            { texto: 'Nada más: al borrarlo y hacer un commit nuevo, la clave desaparece.', correcta: false },
+                            { texto: 'Revocar la clave: el archivo sigue en la historia del repositorio.', correcta: true },
+                            { texto: 'Hacer git pull para que el remoto se sincronice con el borrado local.', correcta: false },
+                            { texto: 'Cambiar el nombre del repositorio para que el enlace antiguo deje de servir.', correcta: false },
                         ],
                         justificacion: 'Lo que entra en un commit queda en la historia del repositorio. La única protección real es revocar la clave y, de ahí en adelante, tener .env en el .gitignore.',
                     },
                     {
                         pregunta: 'Un contenedor y un entorno virtual: ¿qué fija el contenedor que el entorno no fija?',
                         opciones: [
-                            { texto: 'El núcleo del sistema operativo.', correcta: false },
                             { texto: 'El intérprete y las bibliotecas del sistema.', correcta: true },
-                            { texto: 'Los datos del análisis.', correcta: false },
-                            { texto: 'Nada: fijan lo mismo.', correcta: false },
+                            { texto: 'El núcleo del sistema operativo, que cada contenedor trae dentro.', correcta: false },
+                            { texto: 'Los datos del análisis, que quedan guardados dentro de la imagen.', correcta: false },
+                            { texto: 'Nada distinto: los dos fijan las mismas capas de la figura 2.', correcta: false },
                         ],
                         justificacion: 'La imagen trae el intérprete, las bibliotecas del sistema y los paquetes. El núcleo lo comparte con la máquina anfitriona; por eso un contenedor no es una máquina virtual.',
                     },
@@ -3631,11 +3631,37 @@ pythonpath = ["src"]`} />
     <script type="application/json" id="lp-referencias">
 {
   "v": 1,
-  "huella": "171286c116e458e10e0dfe4124825278c9f593acd9259bc2cd47b071a9c6778d",
-  "sello": "432427e045fb185631c35e82492982bff68f7d42d0036dac8efb18f3e093909d",
+  "huella": "dade280e6133fe33291e13602e95ad47a3687dc487f646afd6d736a05694a308",
+  "sello": "66f9a5d4d2f73300a73085268be296546c5818107bc1e619da8a37784b333f1d",
   "orden": [
     "pep0634",
-    "python-doc-whatsnew311"
+    "chacon2014progit",
+    "docker-doc-pull",
+    "docker-hub-python",
+    "docker-what-container",
+    "friedman2019newyear",
+    "geopandas-install",
+    "git-doc-init",
+    "github-pricing",
+    "mypy-doc",
+    "pep0585",
+    "mueller-spec0",
+    "pep0604",
+    "python-doc-compound",
+    "python-doc-functools",
+    "python-doc-glossary",
+    "python-devguide-versions",
+    "python-doc-tutorial-venv",
+    "python-doc-whatsnew311",
+    "render-doc-python",
+    "rochon2012test",
+    "rodriguezguerra2023conda",
+    "pep0318",
+    "pip-doc-freeze",
+    "pip-doc-repeatable",
+    "scipy-doc-mannwhitneyu",
+    "scipy-doc-wilcoxon",
+    "pep0484"
   ],
   "entradas": {
     "pep0634": {
@@ -3644,11 +3670,167 @@ pythonpath = ["src"]`} />
       "html": "Bucher, B., y van Rossum, G. (2020). \u003cem>Structural pattern matching: Specification\u003c/em> (PEP 634). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0634/\">https://peps.python.org/pep-0634/\u003c/a>",
       "plano": "Bucher, B., y van Rossum, G. (2020). Structural pattern matching: Specification (PEP 634). Python Software Foundation. https://peps.python.org/pep-0634/"
     },
+    "chacon2014progit": {
+      "autor": "Chacon y Straub",
+      "anio": "2014",
+      "html": "Chacon, S., y Straub, B. (2014). \u003cem>Pro Git\u003c/em> (2.ª ed.). Apress. \u003ca href=\"https://doi.org/10.1007/978-1-4842-0076-6\">https://doi.org/10.1007/978-1-4842-0076-6\u003c/a>",
+      "plano": "Chacon, S., y Straub, B. (2014). Pro Git (2.ª ed.). Apress. https://doi.org/10.1007/978-1-4842-0076-6"
+    },
+    "docker-doc-pull": {
+      "autor": "Docker",
+      "anio": "s. f.-a",
+      "html": "Docker, Inc. (s. f.-a). \u003cem>docker image pull\u003c/em>. Docker Docs. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.docker.com/reference/cli/docker/image/pull/\">https://docs.docker.com/reference/cli/docker/image/pull/\u003c/a>",
+      "plano": "Docker, Inc. (s. f.-a). docker image pull. Docker Docs. Recuperado 11 de noviembre de 2026, de https://docs.docker.com/reference/cli/docker/image/pull/"
+    },
+    "docker-hub-python": {
+      "autor": "Docker",
+      "anio": "s. f.-b",
+      "html": "Docker, Inc. (s. f.-b). \u003cem>python\u003c/em>. Docker Hub. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://hub.docker.com/_/python\">https://hub.docker.com/_/python\u003c/a>",
+      "plano": "Docker, Inc. (s. f.-b). python. Docker Hub. Recuperado 11 de noviembre de 2026, de https://hub.docker.com/_/python"
+    },
+    "docker-what-container": {
+      "autor": "Docker",
+      "anio": "s. f.-c",
+      "html": "Docker, Inc. (s. f.-c). \u003cem>What is a container?\u003c/em> Docker. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://www.docker.com/resources/what-container/\">https://www.docker.com/resources/what-container/\u003c/a>",
+      "plano": "Docker, Inc. (s. f.-c). What is a container? Docker. Recuperado 11 de noviembre de 2026, de https://www.docker.com/resources/what-container/"
+    },
+    "friedman2019newyear": {
+      "autor": "Friedman",
+      "anio": "2019",
+      "html": "Friedman, N. (2019, enero 7). \u003cem>New year, new GitHub: Announcing unlimited free private repos and unified Enterprise offering\u003c/em>. The GitHub Blog. \u003ca href=\"https://github.blog/news-insights/product-news/new-year-new-github/\">https://github.blog/news-insights/product-news/new-year-new-github/\u003c/a>",
+      "plano": "Friedman, N. (2019, enero 7). New year, new GitHub: Announcing unlimited free private repos and unified Enterprise offering. The GitHub Blog. https://github.blog/news-insights/product-news/new-year-new-github/"
+    },
+    "geopandas-install": {
+      "autor": "GeoPandas developers",
+      "anio": "s. f.",
+      "html": "GeoPandas developers. (s. f.). \u003cem>Installation\u003c/em>. GeoPandas Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://geopandas.org/en/stable/getting_started/install.html\">https://geopandas.org/en/stable/getting_started/install.html\u003c/a>",
+      "plano": "GeoPandas developers. (s. f.). Installation. GeoPandas Documentation. Recuperado 11 de noviembre de 2026, de https://geopandas.org/en/stable/getting_started/install.html"
+    },
+    "git-doc-init": {
+      "autor": "Git",
+      "anio": "s. f.",
+      "html": "Git. (s. f.). \u003cem>git-init documentation\u003c/em>. Git. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://git-scm.com/docs/git-init\">https://git-scm.com/docs/git-init\u003c/a>",
+      "plano": "Git. (s. f.). git-init documentation. Git. Recuperado 11 de noviembre de 2026, de https://git-scm.com/docs/git-init"
+    },
+    "github-pricing": {
+      "autor": "GitHub",
+      "anio": "s. f.",
+      "html": "GitHub. (s. f.). \u003cem>GitHub plans and pricing\u003c/em>. GitHub. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://github.com/pricing\">https://github.com/pricing\u003c/a>",
+      "plano": "GitHub. (s. f.). GitHub plans and pricing. GitHub. Recuperado 11 de noviembre de 2026, de https://github.com/pricing"
+    },
+    "mypy-doc": {
+      "autor": "Jukka Lehtosalo and mypy contributors",
+      "anio": "s. f.",
+      "html": "Jukka Lehtosalo and mypy contributors. (s. f.). \u003cem>mypy 2.4.1 documentation\u003c/em>. mypy. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://mypy.readthedocs.io/en/stable/\">https://mypy.readthedocs.io/en/stable/\u003c/a>",
+      "plano": "Jukka Lehtosalo and mypy contributors. (s. f.). mypy 2.4.1 documentation. mypy. Recuperado 11 de noviembre de 2026, de https://mypy.readthedocs.io/en/stable/"
+    },
+    "pep0585": {
+      "autor": "Langa",
+      "anio": "2019",
+      "html": "Langa, Ł. (2019). \u003cem>Type hinting generics in standard collections\u003c/em> (PEP 585). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0585/\">https://peps.python.org/pep-0585/\u003c/a>",
+      "plano": "Langa, Ł. (2019). Type hinting generics in standard collections (PEP 585). Python Software Foundation. https://peps.python.org/pep-0585/"
+    },
+    "mueller-spec0": {
+      "autor": "Mueller et al.",
+      "anio": "s. f.",
+      "html": "Mueller, A. C., Sipőcz, B., Millman, J., Munk, M., Haberland, M., Bussonnier, M., Gommers, R., Barnowski, R., van der Walt, S., y Caswell, T. A. (s. f.). \u003cem>SPEC 0 — Minimum supported dependencies\u003c/em>. Scientific Python. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://scientific-python.org/specs/spec-0000/\">https://scientific-python.org/specs/spec-0000/\u003c/a>",
+      "plano": "Mueller, A. C., Sipőcz, B., Millman, J., Munk, M., Haberland, M., Bussonnier, M., Gommers, R., Barnowski, R., van der Walt, S., y Caswell, T. A. (s. f.). SPEC 0 — Minimum supported dependencies. Scientific Python. Recuperado 11 de noviembre de 2026, de https://scientific-python.org/specs/spec-0000/"
+    },
+    "pep0604": {
+      "autor": "Prados y Moss",
+      "anio": "2019",
+      "html": "Prados, P., y Moss, M. (2019). \u003cem>Allow writing union types as X | Y\u003c/em> (PEP 604). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0604/\">https://peps.python.org/pep-0604/\u003c/a>",
+      "plano": "Prados, P., y Moss, M. (2019). Allow writing union types as X | Y (PEP 604). Python Software Foundation. https://peps.python.org/pep-0604/"
+    },
+    "python-doc-compound": {
+      "autor": "Python Software Foundation",
+      "anio": "s. f.-a",
+      "html": "Python Software Foundation. (s. f.-a). \u003cem>Compound statements\u003c/em>. The Python Language Reference. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/reference/compound_stmts.html\">https://docs.python.org/3/reference/compound_stmts.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-a). Compound statements. The Python Language Reference. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/reference/compound_stmts.html"
+    },
+    "python-doc-functools": {
+      "autor": "Python Software Foundation",
+      "anio": "s. f.-b",
+      "html": "Python Software Foundation. (s. f.-b). \u003cem>functools — Higher-order functions and operations on callable objects\u003c/em>. Python Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/library/functools.html\">https://docs.python.org/3/library/functools.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-b). functools — Higher-order functions and operations on callable objects. Python Documentation. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/library/functools.html"
+    },
+    "python-doc-glossary": {
+      "autor": "Python Software Foundation",
+      "anio": "s. f.-c",
+      "html": "Python Software Foundation. (s. f.-c). \u003cem>Glossary\u003c/em>. Python Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/glossary.html\">https://docs.python.org/3/glossary.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-c). Glossary. Python Documentation. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/glossary.html"
+    },
+    "python-devguide-versions": {
+      "autor": "Python Software Foundation",
+      "anio": "s. f.-d",
+      "html": "Python Software Foundation. (s. f.-d). \u003cem>Status of Python versions\u003c/em>. Python Developer’s Guide. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://devguide.python.org/versions/\">https://devguide.python.org/versions/\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-d). Status of Python versions. Python Developer’s Guide. Recuperado 11 de noviembre de 2026, de https://devguide.python.org/versions/"
+    },
+    "python-doc-tutorial-venv": {
+      "autor": "Python Software Foundation",
+      "anio": "s. f.-e",
+      "html": "Python Software Foundation. (s. f.-e). \u003cem>Virtual environments and packages\u003c/em>. The Python Tutorial. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/tutorial/venv.html\">https://docs.python.org/3/tutorial/venv.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-e). Virtual environments and packages. The Python Tutorial. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/tutorial/venv.html"
+    },
     "python-doc-whatsnew311": {
       "autor": "Python Software Foundation",
+      "anio": "s. f.-f",
+      "html": "Python Software Foundation. (s. f.-f). \u003cem>What’s new in Python 3.11\u003c/em>. Python Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/whatsnew/3.11.html\">https://docs.python.org/3/whatsnew/3.11.html\u003c/a>",
+      "plano": "Python Software Foundation. (s. f.-f). What’s new in Python 3.11. Python Documentation. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/whatsnew/3.11.html"
+    },
+    "render-doc-python": {
+      "autor": "Render",
       "anio": "s. f.",
-      "html": "Python Software Foundation. (s. f.). \u003cem>What’s new in Python 3.11\u003c/em>. Python Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.python.org/3/whatsnew/3.11.html\">https://docs.python.org/3/whatsnew/3.11.html\u003c/a>",
-      "plano": "Python Software Foundation. (s. f.). What’s new in Python 3.11. Python Documentation. Recuperado 11 de noviembre de 2026, de https://docs.python.org/3/whatsnew/3.11.html"
+      "html": "Render. (s. f.). \u003cem>Setting your Python version\u003c/em>. Render Docs. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://render.com/docs/python-version\">https://render.com/docs/python-version\u003c/a>",
+      "plano": "Render. (s. f.). Setting your Python version. Render Docs. Recuperado 11 de noviembre de 2026, de https://render.com/docs/python-version"
+    },
+    "rochon2012test": {
+      "autor": "Rochon et al.",
+      "anio": "2012",
+      "html": "Rochon, J., Gondan, M., y Kieser, M. (2012). To test or not to test: Preliminary assessment of normality when comparing two independent samples. \u003cem>BMC Medical Research Methodology\u003c/em>, \u003cem>12\u003c/em>(1), 81. \u003ca href=\"https://doi.org/10.1186/1471-2288-12-81\">https://doi.org/10.1186/1471-2288-12-81\u003c/a>",
+      "plano": "Rochon, J., Gondan, M., y Kieser, M. (2012). To test or not to test: Preliminary assessment of normality when comparing two independent samples. BMC Medical Research Methodology, 12(1), 81. https://doi.org/10.1186/1471-2288-12-81"
+    },
+    "rodriguezguerra2023conda": {
+      "autor": "Rodríguez-Guerra",
+      "anio": "2023",
+      "html": "Rodríguez-Guerra, J. (2023, noviembre 6). \u003cem>Conda 23.10.0: libmamba is now the default solver\u003c/em>. conda.org. \u003ca href=\"https://conda.org/blog/2023-11-06-conda-23-10-0-release/\">https://conda.org/blog/2023-11-06-conda-23-10-0-release/\u003c/a>",
+      "plano": "Rodríguez-Guerra, J. (2023, noviembre 6). Conda 23.10.0: libmamba is now the default solver. conda.org. https://conda.org/blog/2023-11-06-conda-23-10-0-release/"
+    },
+    "pep0318": {
+      "autor": "Smith et al.",
+      "anio": "2003",
+      "html": "Smith, K. D., Jewett, J. J., Montanaro, S., y Baxter, A. (2003). \u003cem>Decorators for functions and methods\u003c/em> (PEP 318). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0318/\">https://peps.python.org/pep-0318/\u003c/a>",
+      "plano": "Smith, K. D., Jewett, J. J., Montanaro, S., y Baxter, A. (2003). Decorators for functions and methods (PEP 318). Python Software Foundation. https://peps.python.org/pep-0318/"
+    },
+    "pip-doc-freeze": {
+      "autor": "The pip developers",
+      "anio": "s. f.-a",
+      "html": "The pip developers. (s. f.-a). \u003cem>pip freeze\u003c/em>. pip Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://pip.pypa.io/en/stable/cli/pip_freeze/\">https://pip.pypa.io/en/stable/cli/pip_freeze/\u003c/a>",
+      "plano": "The pip developers. (s. f.-a). pip freeze. pip Documentation. Recuperado 11 de noviembre de 2026, de https://pip.pypa.io/en/stable/cli/pip_freeze/"
+    },
+    "pip-doc-repeatable": {
+      "autor": "The pip developers",
+      "anio": "s. f.-b",
+      "html": "The pip developers. (s. f.-b). \u003cem>Repeatable installs\u003c/em>. pip Documentation. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://pip.pypa.io/en/stable/topics/repeatable-installs/\">https://pip.pypa.io/en/stable/topics/repeatable-installs/\u003c/a>",
+      "plano": "The pip developers. (s. f.-b). Repeatable installs. pip Documentation. Recuperado 11 de noviembre de 2026, de https://pip.pypa.io/en/stable/topics/repeatable-installs/"
+    },
+    "scipy-doc-mannwhitneyu": {
+      "autor": "The SciPy community",
+      "anio": "s. f.-a",
+      "html": "The SciPy community. (s. f.-a). \u003cem>scipy.stats.mannwhitneyu\u003c/em>. SciPy Manual. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html\">https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html\u003c/a>",
+      "plano": "The SciPy community. (s. f.-a). scipy.stats.mannwhitneyu. SciPy Manual. Recuperado 11 de noviembre de 2026, de https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html"
+    },
+    "scipy-doc-wilcoxon": {
+      "autor": "The SciPy community",
+      "anio": "s. f.-b",
+      "html": "The SciPy community. (s. f.-b). \u003cem>scipy.stats.wilcoxon\u003c/em>. SciPy Manual. Recuperado 11 de noviembre de 2026, de \u003ca href=\"https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html\">https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html\u003c/a>",
+      "plano": "The SciPy community. (s. f.-b). scipy.stats.wilcoxon. SciPy Manual. Recuperado 11 de noviembre de 2026, de https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html"
+    },
+    "pep0484": {
+      "autor": "van Rossum et al.",
+      "anio": "2014",
+      "html": "van Rossum, G., Lehtosalo, J., y Langa, Ł. (2014). \u003cem>Type hints\u003c/em> (PEP 484). Python Software Foundation. \u003ca href=\"https://peps.python.org/pep-0484/\">https://peps.python.org/pep-0484/\u003c/a>",
+      "plano": "van Rossum, G., Lehtosalo, J., y Langa, Ł. (2014). Type hints (PEP 484). Python Software Foundation. https://peps.python.org/pep-0484/"
     }
   }
 }
