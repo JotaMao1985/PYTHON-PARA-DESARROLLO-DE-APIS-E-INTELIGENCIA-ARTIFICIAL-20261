@@ -59,12 +59,12 @@ Es la «Idea central» de la lección 3. Preguntar: si dos personas lanzan la mi
 
 ## Mismo `requirements.txt`, distinto Python: ¿mismo entorno? {.pregunta tipo=E2}
 
-Usted trabaja con Python 3.11.9; su compañero, con 3.12. Los dos corren `pip install -r requirements.txt`, con todas las versiones fijadas con `==`.
+Usted trabaja con Python 3.14.10; su compañero, con 3.12. Los dos corren `pip install -r requirements.txt`, con todas las versiones fijadas con `==`.
 
 ¿Obtienen el mismo entorno?
 
 ::: respuesta No
-`venv` usa el Python que tenga cada máquina, y `requirements.txt` no dice nada del intérprete ni de las bibliotecas del sistema. La imagen sí: los dos ejecutarían `python:3.11.9-slim-bookworm`.
+`venv` usa el Python que tenga cada máquina, y `requirements.txt` no dice nada del intérprete ni de las bibliotecas del sistema. La imagen sí: los dos ejecutarían `python:3.14.10-slim-bookworm`.
 :::
 
 ???
@@ -169,7 +169,7 @@ Unos 14 minutos: el centro de la exposición. Incluye la lección 7, la imagen b
 ## Siete instrucciones describen la máquina entera {columnas=2:1}
 
 ```dockerfile Dockerfile
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 
 WORKDIR /app
 
@@ -237,12 +237,12 @@ Docker calcula un *hash* de la entrada de cada capa. Si coincide con uno guardad
 ???
 La figura 6.1 de la lección 6 (6.3): `ENV`, `USER`, `EXPOSE` y `CMD` solo anotan metadatos. La capa del contenedor explica por qué lo que se escribe dentro se pierde con `docker rm` (vuelve en el apartado 10.12, con SQLite). La consecuencia del *hash*, el orden de las instrucciones, es la primera buena práctica.
 
-## `python:3.11.9-slim-bookworm` se lee en cuatro partes
+## `python:3.14.10-slim-bookworm` se lee en cuatro partes
 
 | Parte | Qué fija |
 |---|---|
 | `python` | El repositorio oficial, con CPython instalado |
-| `3.11.9` | La versión exacta, mayor, menor **y parche**: la del curso |
+| `3.14.10` | La versión exacta, mayor, menor **y parche**: la del curso |
 | `slim` | Una variante recortada: Python y `pip`, sin extras de Debian |
 | `bookworm` | Debian 12: hoy *oldstable*, con soporte hasta junio de 2028 |
 
@@ -283,11 +283,11 @@ Lección 9, 9.2: cinco ventajas; aquí van las dos que más pesan. Las otras tre
 
 ```dockerfile Dockerfile {resaltar=2,6-7}
 # Etapa 1: builder — todo lo que solo hace falta durante la construcción
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 # ... instalar compiladores, descargar dependencias, compilar wheels ...
 
 # Etapa 2: runtime — la imagen final que se entrega a producción
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 COPY --from=builder /opt/venv /opt/venv
 # ... copiar el código y arrancar la aplicación ...
 ```
@@ -359,13 +359,13 @@ El código de la lección 6 (6.4); es también el ejercicio 11.3. En la segunda 
 
 ```dockerfile {resaltar=5}
 # No recomendado: la versión flota.
-FROM python:3.11-slim
+FROM python:3.14-slim
 
 # Recomendado: versión exacta.
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 
 # Reproducibilidad máxima: hash criptográfico de la imagen.
-FROM python:3.11.9-slim-bookworm@sha256:abc123...def
+FROM python:3.14.10-slim-bookworm@sha256:abc123...def
 ```
 
 Son alternativas: un `Dockerfile` real lleva **una** sola línea `FROM`. Y fijar no es congelar: la base fijada no recibe parches.
@@ -454,7 +454,7 @@ La lección 12 (12.2) separa cuatro prácticas mínimas —no correr como root, 
 ## Este `Dockerfile` construye sin errores. ¿Qué buenas prácticas incumple? {.pregunta tipo=E3}
 
 ```dockerfile
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 WORKDIR /app
 COPY . .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -642,7 +642,7 @@ Apartados 10.7 y 10.8; el `.dockerignore` completo tiene además cachés, claves
 ## Paso 6 · La etapa builder deja las dependencias en `/opt/venv`
 
 ```dockerfile Dockerfile · etapa 1 {resaltar=12-13,16-17}
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -667,7 +667,7 @@ Apartado 10.9, sin los comentarios. `build-essential` solo haría falta si algun
 ## Paso 7 · La etapa runtime copia el entorno, baja privilegios y arranca
 
 ```dockerfile Dockerfile · etapa 2 {resaltar=8,10,12}
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH"
@@ -770,7 +770,7 @@ Apartado 10.12, «De este ejemplo a tu proyecto»: los ajustes que suele exigir 
 
 | Decisión | Buena práctica |
 |---|---|
-| `python:3.11.9-slim-bookworm` | Versión exacta y base ligera |
+| `python:3.14.10-slim-bookworm` | Versión exacta y base ligera |
 | Builder y runtime separados | Sin compiladores ni cabeceras en la imagen final |
 | Entorno virtual en `/opt/venv` | Un solo `COPY --from`, con la misma base y la misma ruta |
 | `appuser` con UID 1001 | Menor privilegio: no puede modificar el código |

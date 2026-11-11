@@ -586,7 +586,7 @@ const sections = [
 <div><strong>Profesor:</strong> Javier Mauricio Sierra</div>
 <div><strong>Equipos:</strong> M&#225;ximo 2 estudiantes</div>
 <div><strong>Plazo:</strong> 20 d&#237;as calendario</div>
-<div><strong>Stack:</strong> Python 3.11.9, FastAPI, SQLAlchemy, Docker</div>
+<div><strong>Stack:</strong> Python 3.14.10, FastAPI, SQLAlchemy, Docker</div>
 <div><strong>Despliegue:</strong> Render / Railway (free tier)</div>
 <div><strong>Frontend:</strong> Streamlit, Shiny, Dash o equivalente</div>
 </div></div></div>
@@ -630,7 +630,7 @@ const sections = [
 <h4 className="font-semibold text-sm text-secondary mt-4 mb-2"><i className="fas fa-server mr-1"></i> Capa 5 &#8212; Infraestructura</h4>
 <ol className="list-decimal pl-5 space-y-1 text-sm mb-4" start="13">
 <li className="text-green-700 font-semibold">&#9733; Implementar suite de tests con <strong>pytest + TestClient</strong> de FastAPI usando fixtures.</li>
-<li className="text-green-700 font-semibold">&#9733; Contenerizar el backend con <strong>Docker multi-stage</strong> sobre <code className="bg-gray-100 px-1 rounded">python:3.11.9-slim-bookworm</code>.</li>
+<li className="text-green-700 font-semibold">&#9733; Contenerizar el backend con <strong>Docker multi-stage</strong> sobre <code className="bg-gray-100 px-1 rounded">python:3.14.10-slim-bookworm</code>.</li>
 <li className="text-green-700 font-semibold">&#9733;&#9733; Desplegar el backend en una PaaS (Render free-tier o equivalente) y configurar CI b&#225;sico con GitHub Actions.</li>
 </ol>
 </div>
@@ -657,7 +657,7 @@ const sections = [
 </tbody></table>
 <h3 className="font-bold text-lg text-primary mb-3">Stack t&#233;cnico esperado</h3>
 <ul className="list-disc pl-5 space-y-2 text-sm">
-<li><strong>Python 3.11.9</strong> en entorno virtual (<code className="bg-gray-100 px-1 rounded">venv</code>) con <code className="bg-gray-100 px-1 rounded">requirements.txt</code> de versiones fijas.</li>
+<li><strong>Python 3.14.10</strong> en entorno virtual (<code className="bg-gray-100 px-1 rounded">venv</code>) con <code className="bg-gray-100 px-1 rounded">requirements.txt</code> de versiones fijas.</li>
 <li><strong>Backend:</strong> FastAPI + Pydantic v2 + SQLAlchemy + uvicorn.</li>
 <li><strong>An&#225;lisis:</strong> pandas, numpy, scipy, statsmodels, arch, scikit-learn.</li>
 <li><strong>Optimizaci&#243;n:</strong> cvxpy o <code className="bg-gray-100 px-1 rounded">scipy.optimize</code> para programaci&#243;n cuadr&#225;tica.</li>
@@ -1462,7 +1462,7 @@ def test_paridad_put_call():
 <div className="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs font-mono mb-4 overflow-x-auto">
 <pre>{`# Dockerfile
 # --- Stage 1: builder (con compiladores) ---
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 WORKDIR /build
 
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential gcc && rm -rf /var/lib/apt/lists/*
@@ -1471,7 +1471,7 @@ COPY backend/requirements.txt .
 RUN pip install --user --no-cache-dir -r requirements.txt
 
 # --- Stage 2: runtime (sin compiladores ni cache) ---
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 WORKDIR /app
 
 COPY --from=builder /root/.local /root/.local
@@ -1527,7 +1527,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11.9'
+          python-version: '3.14.10'
       - name: Install dependencies
         run: pip install -r backend/requirements.txt
       - name: Run tests
@@ -1606,7 +1606,7 @@ jobs:
 
 <p className="mb-2 font-bold text-green-700 text-sm">13. &#9733;&#9733; Docker + deploy PaaS + CI (7%)</p>
 <table className="rtable mb-6"><thead><tr><th>5.0</th><th>4.5&#8211;4.9</th><th>4.0&#8211;4.4</th><th>3.5&#8211;3.9</th><th>Menos de 3.5</th></tr></thead><tbody>
-<tr><td>Dockerfile <strong>multi-stage</strong> con <code>python:3.11.9-slim-bookworm</code>. Imagen final &lt; 200 MB. <code>docker-compose.yml</code> para dev. <strong>Backend deployado en Render</strong> con URL p&#250;blica funcional en README (incluye <code>/docs</code>). GitHub Actions ejecuta <code>pytest</code> en cada push y pasa.</td><td>Multi-stage + deploy + CI. Detalle menor.</td><td>Dockerfile simple (no multi-stage) + deploy + CI b&#225;sico. Imagen pesa de m&#225;s.</td><td>Dockerfile presente y corre localmente. Sin deploy o sin CI.</td><td>Sin Docker o no funciona en otro entorno.</td></tr>
+<tr><td>Dockerfile <strong>multi-stage</strong> con <code>python:3.14.10-slim-bookworm</code>. Imagen final &lt; 200 MB. <code>docker-compose.yml</code> para dev. <strong>Backend deployado en Render</strong> con URL p&#250;blica funcional en README (incluye <code>/docs</code>). GitHub Actions ejecuta <code>pytest</code> en cada push y pasa.</td><td>Multi-stage + deploy + CI. Detalle menor.</td><td>Dockerfile simple (no multi-stage) + deploy + CI b&#225;sico. Imagen pesa de m&#225;s.</td><td>Dockerfile presente y corre localmente. Sin deploy o sin CI.</td><td>Sin Docker o no funciona en otro entorno.</td></tr>
 </tbody></table>
 
 <p className="mb-2 font-bold text-primary text-sm">14. Tablero (frontend) (3%)</p>
@@ -1694,7 +1694,7 @@ jobs:
 </div>
 </div>
 <ul className="list-disc pl-5 space-y-1 text-sm text-gray-600">
-<li><code className="bg-gray-100 px-1 rounded">Dockerfile</code> <strong>multi-stage</strong> con base <code className="bg-gray-100 px-1 rounded">python:3.11.9-slim-bookworm</code>. Imagen final &lt; 200 MB.</li>
+<li><code className="bg-gray-100 px-1 rounded">Dockerfile</code> <strong>multi-stage</strong> con base <code className="bg-gray-100 px-1 rounded">python:3.14.10-slim-bookworm</code>. Imagen final &lt; 200 MB.</li>
 <li><code className="bg-gray-100 px-1 rounded">docker-compose.yml</code> que permita levantar el backend localmente con <code className="bg-gray-100 px-1 rounded">docker compose up</code>.</li>
 <li><strong>URL p&#250;blica del backend deployado</strong> en Render (free tier) accesible al evaluador. La URL debe estar en el README junto con el enlace a <code className="bg-gray-100 px-1 rounded">/docs</code>.</li>
 <li>Workflow de GitHub Actions (<code className="bg-gray-100 px-1 rounded">.github/workflows/ci.yml</code>) que ejecuta <code className="bg-gray-100 px-1 rounded">pytest</code> en cada push.</li>

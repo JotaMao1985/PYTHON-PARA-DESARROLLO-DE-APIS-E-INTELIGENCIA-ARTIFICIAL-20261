@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Material de estudio sobre fundamentos de contenerización con Docker para estudiantes de pregrado en Estadística: contenedores vs VMs, Dockerfile, imagen base python:3.11.9-slim-bookworm, contexto de construcción y multi-stage builds.">
+        content="Material de estudio sobre fundamentos de contenerización con Docker para estudiantes de pregrado en Estadística: contenedores vs VMs, Dockerfile, imagen base python:3.14.10-slim-bookworm, contexto de construcción y multi-stage builds.">
     <title>Semana 11 — Contenedores y Docker · Python para APIs e IA</title>
     <meta name="dc.date" content="2026-II">
     <meta name="course.period" content="2026-II">
     <meta name="course.subject" content="Python para Desarrollo de APIs e Inteligencia Artificial">
     <meta name="course.institution" content="Universidad Santo Tomás · Estadística">
     <meta property="og:title" content="Semana 11 — Contenedores y Docker · Python para APIs e IA">
-    <meta property="og:description" content="Material de estudio sobre fundamentos de contenerización con Docker para estudiantes de pregrado en Estadística: contenedores vs VMs, Dockerfile, imagen base python:3.11.9-slim-bookworm, contexto de construcción y multi-stage builds.">
+    <meta property="og:description" content="Material de estudio sobre fundamentos de contenerización con Docker para estudiantes de pregrado en Estadística: contenedores vs VMs, Dockerfile, imagen base python:3.14.10-slim-bookworm, contexto de construcción y multi-stage builds.">
     <meta property="og:type" content="article">
     <meta name="author" content="Javier Mauricio Sierra">
 
@@ -871,10 +871,10 @@
                 <h1>Contenedores y Docker para APIs Estadísticas</h1>
                 <p class="subtitle">Fundamentos de contenerización aplicados al despliegue de APIs construidas
                     con FastAPI: contenedores frente a máquinas virtuales, anatomía de un Dockerfile, imagen
-                    base <code>python:3.11.9-slim-bookworm</code>, contexto de construcción y multi-stage
+                    base <code>python:3.14.10-slim-bookworm</code>, contexto de construcción y multi-stage
                     builds. Material de estudio autónomo para pregrado en Estadística.</p>
                 <div class="meta">
-                    <span>Python 3.11.9</span>
+                    <span>Python 3.14.10</span>
                     <span>Debian 12 (bookworm)</span>
                     <span>Docker Engine ≥ 24</span>
                     <span>FastAPI ≥ 0.100</span>
@@ -887,7 +887,7 @@
   <h2 id="reparto-titulo-11" style="margin:0 0 .2rem 0;font-size:1rem;font-weight:800;color:#001A4D;">Cómo se usa este material en la sesión</h2>
   <p style="margin:0 0 .9rem 0;font-size:.86rem;color:#475569;">Semana 11 · sesión de 4 h · 60 min de exposición y 180 min de práctica guiada.</p>
   <div style="display:flex;flex-wrap:wrap;gap:1.4rem;">
-    <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#3D008D;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Exposición</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">60 min</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Del entorno virtual al contenedor (lección 3)</li><li style="margin:0 0 .3rem 0;">Contenedores frente a máquinas virtuales (lección 4)</li><li style="margin:0 0 .3rem 0;">Estructura del Dockerfile (lección 6) y la imagen base python:3.11.9-slim-bookworm (lección 7)</li><li style="margin:0 0 .3rem 0;">Construcción multietapa (lección 9)</li></ul></div>
+    <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#3D008D;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Exposición</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">60 min</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Del entorno virtual al contenedor (lección 3)</li><li style="margin:0 0 .3rem 0;">Contenedores frente a máquinas virtuales (lección 4)</li><li style="margin:0 0 .3rem 0;">Estructura del Dockerfile (lección 6) y la imagen base python:3.14.10-slim-bookworm (lección 7)</li><li style="margin:0 0 .3rem 0;">Construcción multietapa (lección 9)</li></ul></div>
     <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#ED1E79;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Práctica guiada</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">180 min</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Escribir el Dockerfile del proyecto (guiado en la lección 10)</li><li style="margin:0 0 .3rem 0;">Construir la imagen y ejecutarla (lecciones 10 y 11)</li><li style="margin:0 0 .3rem 0;">Comprobar que la API se comporta igual dentro del contenedor (apartado 10.11)</li></ul></div>
     <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#0E7490;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Material de consulta</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">fuera de sesión</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Contexto de construcción y <code>.dockerignore</code> (lección 8); optimización del tamaño de la imagen y de la caché de capas (apartados 6.4 y 9.4)</li><li style="margin:0 0 .3rem 0;">Bibliografía y fuentes consultadas (lección 12)</li></ul></div>
   </div><p style="margin:.9rem 0 0 0;padding-top:.7rem;border-top:1px solid #E2E8F0;font-size:.83rem;color:#475569;line-height:1.5;">Aquí se cierra el adelanto que abrió la semana 1: allí bastaba con saber cuándo elegir un contenedor, y esta es la semana en la que se construye. El <code>Dockerfile</code> que salga de aquí es el que se despliega en la 12.</p>
@@ -922,7 +922,7 @@
                             <ul>
                                 <li>distingue contenedores de máquinas virtuales;</li>
                                 <li>redacta un <code>Dockerfile</code> sintáctica y semánticamente correcto
-                                    sobre la imagen base <code>python:3.11.9-slim-bookworm</code>;</li>
+                                    sobre la imagen base <code>python:3.14.10-slim-bookworm</code>;</li>
                                 <li>controla qué archivos se envían al motor de Docker mediante el contexto
                                     de construcción y el archivo <code>.dockerignore</code>;</li>
                                 <li>aplica <em>multi-stage builds</em> para reducir el tamaño y la superficie
@@ -943,7 +943,7 @@
 
                         <h3>2.2 Prerrequisitos</h3>
                         <ul>
-                            <li>Python 3.11.9, entornos virtuales (<code>venv</code>) y <code>requirements.txt</code> (semanas 1 y 2).
+                            <li>Python 3.14.10, entornos virtuales (<code>venv</code>) y <code>requirements.txt</code> (semanas 1 y 2).
                             </li>
                             <li>Pydantic (semanas 4 y 7), ASGI (semana 5), FastAPI (semana 6), <code>Depends</code> y configuración con variables de entorno (semana 8).</li>
                             <li>Pruebas con pytest y reproducibilidad sin Docker (semana 10).</li>
@@ -1334,7 +1334,7 @@ docker run --rm hello-world
                         <h3>6.1 Anatomía mínima</h3>
 
                         <pre><code><span class="cm"># Dockerfile — versión didáctica mínima</span>
-<span class="df-instr">FROM</span> <span class="df-arg">python:3.11.9-slim-bookworm</span>
+<span class="df-instr">FROM</span> <span class="df-arg">python:3.14.10-slim-bookworm</span>
 
 <span class="df-instr">WORKDIR</span> <span class="df-path">/app</span>
 
@@ -1365,7 +1365,7 @@ docker run --rm hello-world
                                     <td><code>FROM</code></td>
                                     <td>Declara la imagen base de la que se parte. Es la primera instrucción
    (solo <code>ARG</code> puede precederla).</td>
-                                    <td><code>FROM python:3.11.9-slim-bookworm</code></td>
+                                    <td><code>FROM python:3.14.10-slim-bookworm</code></td>
                                 </tr>
                                 <tr>
                                     <td><code>WORKDIR</code></td>
@@ -1450,7 +1450,7 @@ docker run --rm hello-world
 
                         <div class="layer-cake" role="img" aria-label="Pila de capas, de abajo arriba: imagen base, WORKDIR, COPY de requirements.txt, RUN pip install, COPY del código, metadatos de EXPOSE y CMD y, encima, la capa de lectura y escritura del contenedor">
                             <div class="layer"><span class="layer-tag">CAPA 1</span> Imagen base
-                                <code>python:3.11.9-slim-bookworm</code></div>
+                                <code>python:3.14.10-slim-bookworm</code></div>
                             <div class="layer"><span class="layer-tag">CAPA 2</span> WORKDIR /app</div>
                             <div class="layer"><span class="layer-tag">CAPA 3</span> COPY requirements.txt .</div>
                             <div class="layer"><span class="layer-tag">CAPA 4</span> RUN pip install --no-cache-dir -r requirements.txt
@@ -1544,11 +1544,11 @@ COPY app/ ./app/</code></pre>
 
                     <!-- ===================== 6. IMAGEN BASE ===================== -->
                     <section id="imagen-base" class="unit">
-                        <h2>6. Imagen base: <code>python:3.11.9-slim-bookworm</code></h2>
+                        <h2>6. Imagen base: <code>python:3.14.10-slim-bookworm</code></h2>
 
                         <p>La elección de la imagen base condiciona el tamaño, la seguridad y la rapidez de
                             construcción de la imagen. La imagen empleada en este curso es
-                            <code>python:3.11.9-slim-bookworm</code>. Conviene desmenuzar su nombre.
+                            <code>python:3.14.10-slim-bookworm</code>. Conviene desmenuzar su nombre.
                         </p>
 
                         <h3>7.1 Lectura de la etiqueta</h3>
@@ -1568,7 +1568,7 @@ COPY app/ ./app/</code></pre>
    de la Python Software Foundation).</td>
                                 </tr>
                                 <tr>
-                                    <td><code>3.11.9</code></td>
+                                    <td><code>3.14.10</code></td>
                                     <td>Versión del intérprete: la misma utilizada en las semanas anteriores
                                         del curso. Fija las tres componentes (mayor, menor y de parche) para
                                         evitar saltos automáticos.</td>
@@ -1605,20 +1605,20 @@ COPY app/ ./app/</code></pre>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><code>python:3.11.9</code> (Debian completa)</td>
+                                    <td><code>python:3.14.10</code> (Debian completa)</td>
                                     <td>≈ 1 GB</td>
                                     <td>Útil cuando se requieren muchas bibliotecas del sistema; ineficiente
                                         en producción.</td>
                                 </tr>
                                 <tr>
-                                    <td><code>python:3.11.9-slim-bookworm</code></td>
+                                    <td><code>python:3.14.10-slim-bookworm</code></td>
                                     <td>≈ 130–150 MB</td>
                                     <td>Punto de partida estándar para APIs Python en producción.
                                         <strong>Elección de este curso.</strong>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><code>python:3.11.9-alpine</code></td>
+                                    <td><code>python:3.14.10-alpine</code></td>
                                     <td>≈ 50 MB</td>
                                     <td>La más pequeña, pero usa <code>musl</code> en lugar de
    <code>glibc</code>: algunas bibliotecas científicas (scikit-learn, PyTorch) no
@@ -1635,7 +1635,7 @@ COPY app/ ./app/</code></pre>
                             <div>
                                 <div id="57e05393-522d-43e4-ae3c-51921b21d0f8" class="plotly-graph-div"
                                     style="height:360px; width:100%;"></div>
-                                <script>                window.PLOTLYENV = window.PLOTLYENV || {}; if (document.getElementById("57e05393-522d-43e4-ae3c-51921b21d0f8")) { Plotly.newPlot("57e05393-522d-43e4-ae3c-51921b21d0f8", [{"hovertemplate": "<b>%{y}</b><br>Tamaño: ≈ %{x} MB<extra></extra>", "marker": {"color": ["#FDB913", "#3D008D", "#001A4D"], "line": {"color": ["#001A4D", "#ED1E79", "#001A4D"], "width": 2}}, "orientation": "h", "text": ["≈ 1 000 MB", "≈ 140 MB", "≈ 50 MB"], "textfont": {"color": "#1E293B", "size": 12}, "textposition": "outside", "x": [1000, 140, 50], "y": ["python:3.11.9<br><span style='font-size:10px;color:#64748B'>(Debian completa)</span>", "python:3.11.9-<br>slim-bookworm<br><span style='font-size:10px;color:#3D008D'><b>Elección del curso</b></span>", "python:3.11.9-<br>alpine<br><span style='font-size:10px;color:#64748B'>(musl)</span>"], "type": "bar", "cliponaxis": false}], {"title": {"font": {"size": 15, "color": "#1E293B"}, "text": "<b>La variante slim pesa ~7× menos<br>que la imagen completa</b>", "x": 0.0, "xanchor": "left"}, "font": {"family": "Montserrat, Helvetica Neue, Arial, sans-serif", "size": 12, "color": "#1E293B"}, "margin": {"l": 10, "r": 80, "t": 90, "b": 60}, "xaxis": {"title": {"font": {"size": 11, "color": "#1E293B"}, "text": "Tamaño descomprimido (MB, linux/amd64)"}, "gridcolor": "#E2E8F0", "zerolinecolor": "#E2E8F0", "showline": true, "linecolor": "#E2E8F0", "range": [0, 1300], "dtick": 500}, "yaxis": {"tickfont": {"size": 11.5}, "autorange": "reversed", "gridcolor": "rgba(0,0,0,0)", "automargin": true}, "paper_bgcolor": "white", "plot_bgcolor": "white", "height": 360, "showlegend": false, "dragmode": false}, { "displayModeBar": false, "responsive": true }) };            </script>
+                                <script>                window.PLOTLYENV = window.PLOTLYENV || {}; if (document.getElementById("57e05393-522d-43e4-ae3c-51921b21d0f8")) { Plotly.newPlot("57e05393-522d-43e4-ae3c-51921b21d0f8", [{"hovertemplate": "<b>%{y}</b><br>Tamaño: ≈ %{x} MB<extra></extra>", "marker": {"color": ["#FDB913", "#3D008D", "#001A4D"], "line": {"color": ["#001A4D", "#ED1E79", "#001A4D"], "width": 2}}, "orientation": "h", "text": ["≈ 1 000 MB", "≈ 140 MB", "≈ 50 MB"], "textfont": {"color": "#1E293B", "size": 12}, "textposition": "outside", "x": [1000, 140, 50], "y": ["python:3.14.10<br><span style='font-size:10px;color:#64748B'>(Debian completa)</span>", "python:3.14.10-<br>slim-bookworm<br><span style='font-size:10px;color:#3D008D'><b>Elección del curso</b></span>", "python:3.14.10-<br>alpine<br><span style='font-size:10px;color:#64748B'>(musl)</span>"], "type": "bar", "cliponaxis": false}], {"title": {"font": {"size": 15, "color": "#1E293B"}, "text": "<b>La variante slim pesa ~7× menos<br>que la imagen completa</b>", "x": 0.0, "xanchor": "left"}, "font": {"family": "Montserrat, Helvetica Neue, Arial, sans-serif", "size": 12, "color": "#1E293B"}, "margin": {"l": 10, "r": 80, "t": 90, "b": 60}, "xaxis": {"title": {"font": {"size": 11, "color": "#1E293B"}, "text": "Tamaño descomprimido (MB, linux/amd64)"}, "gridcolor": "#E2E8F0", "zerolinecolor": "#E2E8F0", "showline": true, "linecolor": "#E2E8F0", "range": [0, 1300], "dtick": 500}, "yaxis": {"tickfont": {"size": 11.5}, "autorange": "reversed", "gridcolor": "rgba(0,0,0,0)", "automargin": true}, "paper_bgcolor": "white", "plot_bgcolor": "white", "height": 360, "showlegend": false, "dragmode": false}, { "displayModeBar": false, "responsive": true }) };            </script>
                             </div>
                         </div>
                         <p class="chart-caption">Figura 7.1 — La variante <code>slim-bookworm</code> ocupa
@@ -1661,7 +1661,7 @@ COPY app/ ./app/</code></pre>
 
                         <p>La variante <em>slim</em> incluye:</p>
                         <ul>
-                            <li>El intérprete CPython 3.11.9 con su biblioteca estándar.</li>
+                            <li>El intérprete CPython 3.14.10 con su biblioteca estándar.</li>
                             <li><code>pip</code>, <code>setuptools</code> y un pequeño conjunto de utilidades
                                 de Debian (<code>apt-get</code>, <code>dpkg</code>).</li>
                             <li>Un puñado de librerías compartidas necesarias para arrancar Python.</li>
@@ -1687,10 +1687,10 @@ COPY app/ ./app/</code></pre>
 
                         <h3>7.4 Fijación explícita de la versión</h3>
 
-                        <p>Existe la tentación de escribir <code>FROM python:3.11-slim</code>. Esto produce
+                        <p>Existe la tentación de escribir <code>FROM python:3.14-slim</code>. Esto produce
                             una imagen reproducible <em>hoy</em>, pero no <em>mañana</em>: la etiqueta flotante
-                            <code>3.11</code> apunta al último parche disponible. Una reconstrucción meses
-                            después puede traer <code>3.11.10</code> o <code>3.11.12</code> y, con ello,
+                            <code>3.14</code> apunta al último parche disponible. Una reconstrucción meses
+                            después puede traer <code>3.14.11</code> o <code>3.14.12</code> y, con ello,
                             cambios sutiles en el intérprete.
                         </p>
 
@@ -1700,16 +1700,16 @@ COPY app/ ./app/</code></pre>
                         <pre><code># Ejemplos alternativos: en un Dockerfile real se escribe UNA sola línea FROM.
 
 # No recomendado: la versión flota.
-FROM python:3.11-slim
+FROM python:3.14-slim
 
 # Recomendado: versión exacta.
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 
 # Reproducibilidad máxima: hash criptográfico de la imagen (el de abajo es ilustrativo).
-# El hash se obtiene con: docker pull python:3.11.9-slim-bookworm
-# y luego: docker inspect python:3.11.9-slim-bookworm --format='{{index .RepoDigests 0}}'
+# El hash se obtiene con: docker pull python:3.14.10-slim-bookworm
+# y luego: docker inspect python:3.14.10-slim-bookworm --format='{{index .RepoDigests 0}}'
 # (el resultado tiene la forma python@sha256:…; se pega tras la etiqueta, como abajo)
-FROM python:3.11.9-slim-bookworm@sha256:abc123...def</code></pre>
+FROM python:3.14.10-slim-bookworm@sha256:abc123...def</code></pre>
 
                         <p>Fijar el hash digest (<code>@sha256:...</code>) es la forma más estricta de
                             reproducibilidad: garantiza que el contenido de la imagen base es bit a bit el
@@ -1747,7 +1747,7 @@ docker build -t regresion-api:0.1.0 .</code></pre>
                         <pre data-lang="text"><code>[+] Building 12.4s (10/10) FINISHED
  =&gt; transferring context: 482.31kB                              0.1s
  =&gt; [internal] load build definition from Dockerfile             0.0s
- =&gt; [1/5] FROM docker.io/library/python:3.11.9-slim-bookworm     2.1s
+ =&gt; [1/5] FROM docker.io/library/python:3.14.10-slim-bookworm     2.1s
  =&gt; [2/5] WORKDIR /app                                            0.0s
  =&gt; [3/5] COPY requirements.txt .                                 0.0s
  =&gt; [4/5] RUN pip install --no-cache-dir -r requirements.txt    8.7s
@@ -1851,7 +1851,7 @@ Dockerfile
                             la imagen, puede prepararse un contexto de prueba:</p>
 
                         <pre data-lang="shell"><code>docker build --no-cache --progress=plain --output type=cacheonly -f - . &lt;&lt;'EOF'
-FROM python:3.11.9-slim-bookworm
+FROM python:3.14.10-slim-bookworm
 COPY . /ctx
 RUN find /ctx -type f | sort
 EOF</code></pre>
@@ -1883,11 +1883,11 @@ EOF</code></pre>
                         <h3>9.1 Esquema general</h3>
 
                         <pre><code><span class="cm"># Etapa 1: builder — todo lo que solo hace falta durante la construcción</span>
-<span class="df-instr">FROM</span> <span class="df-arg">python:3.11.9-slim-bookworm</span> <span class="df-flag">AS</span> <span class="df-arg">builder</span>
+<span class="df-instr">FROM</span> <span class="df-arg">python:3.14.10-slim-bookworm</span> <span class="df-flag">AS</span> <span class="df-arg">builder</span>
 <span class="cm"># ... instalar compiladores, descargar dependencias, compilar wheels ...</span>
 
 <span class="cm"># Etapa 2: runtime — la imagen final que se entrega a producción</span>
-<span class="df-instr">FROM</span> <span class="df-arg">python:3.11.9-slim-bookworm</span> <span class="df-flag">AS</span> <span class="df-arg">runtime</span>
+<span class="df-instr">FROM</span> <span class="df-arg">python:3.14.10-slim-bookworm</span> <span class="df-flag">AS</span> <span class="df-arg">runtime</span>
 <span class="df-instr">COPY</span> <span class="df-flag">--from=builder</span> <span class="df-path">/opt/venv</span> <span class="df-path">/opt/venv</span>
 <span class="cm"># ... copiar el código y arrancar la aplicación ...</span>
 </code></pre>
@@ -1932,7 +1932,7 @@ EOF</code></pre>
 # ============================================================
 # Etapa 1 — builder
 # ============================================================
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -1957,7 +1957,7 @@ RUN pip install -r requirements.txt
 # ============================================================
 # Etapa 2 — runtime
 # ============================================================
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -2000,7 +2000,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Imagen <code>python:3.11.9</code> + dependencias</td>
+                                    <td>Imagen <code>python:3.14.10</code> + dependencias</td>
                                     <td>≈ 1.4 GB</td>
                                     <td>Incluye documentación y herramientas Debian innecesarias.</td>
                                 </tr>
@@ -2038,7 +2038,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
                             <div>
                                 <div id="b796fd1a-b1a4-4e1a-907e-a2c2e5663ffc" class="plotly-graph-div"
                                     style="height:400px; width:100%;"></div>
-                                <script>                window.PLOTLYENV = window.PLOTLYENV || {}; if (document.getElementById("b796fd1a-b1a4-4e1a-907e-a2c2e5663ffc")) { Plotly.newPlot("b796fd1a-b1a4-4e1a-907e-a2c2e5663ffc", [{"type": "bar", "orientation": "h", "x": [1400, 750, 420, 450], "y": ["python:3.11.9<br>+ deps<br><span style='font-size:10px;color:#64748B'>(imagen completa)</span>", "Mono-etapa slim<br><span style='font-size:10px;color:#64748B'>(compilador<br>persistente)</span>", "Mono-etapa slim<br><span style='font-size:10px;color:#64748B'>(solo wheels;<br>referencia)</span>", "Multi-stage slim<br><span style='font-size:10px;color:#3D008D'>(compila y descarta<br>el compilador)</span>"], "text": ["≈ 1 400 MB", "≈ 750 MB", "≈ 420 MB", "≈ 450 MB"], "textposition": "outside", "cliponaxis": false, "textfont": {"color": "#1E293B", "size": 11}, "marker": {"color": ["#FDB913", "#F59E0B", "#94A3B8", "#3D008D"], "line": {"color": ["#001A4D", "#001A4D", "#001A4D", "#001A4D"], "width": 2}}, "hovertemplate": "<b>%{y}</b><br>≈ %{x:,} MB<extra></extra>"}], {"title": {"font": {"size": 15, "color": "#1E293B"}, "text": "<b>Multi-stage: ≈ 450 MB frente<br>a ≈ 750 MB con compilador</b>", "x": 0.0, "xanchor": "left"}, "font": {"family": "Montserrat, Helvetica Neue, Arial, sans-serif", "size": 12, "color": "#1E293B"}, "margin": {"l": 10, "r": 90, "t": 90, "b": 60}, "xaxis": {"title": {"font": {"size": 11, "color": "#1E293B"}, "text": "Tamaño aproximado (MB, linux/amd64)"}, "gridcolor": "#E2E8F0", "zerolinecolor": "#E2E8F0", "showline": true, "linecolor": "#E2E8F0", "range": [0, 1700], "dtick": 750}, "yaxis": {"tickfont": {"size": 11.5}, "autorange": "reversed", "gridcolor": "rgba(0,0,0,0)", "automargin": true}, "paper_bgcolor": "white", "plot_bgcolor": "white", "height": 400, "showlegend": false, "dragmode": false}, { "displayModeBar": false, "responsive": true }) };            </script>
+                                <script>                window.PLOTLYENV = window.PLOTLYENV || {}; if (document.getElementById("b796fd1a-b1a4-4e1a-907e-a2c2e5663ffc")) { Plotly.newPlot("b796fd1a-b1a4-4e1a-907e-a2c2e5663ffc", [{"type": "bar", "orientation": "h", "x": [1400, 750, 420, 450], "y": ["python:3.14.10<br>+ deps<br><span style='font-size:10px;color:#64748B'>(imagen completa)</span>", "Mono-etapa slim<br><span style='font-size:10px;color:#64748B'>(compilador<br>persistente)</span>", "Mono-etapa slim<br><span style='font-size:10px;color:#64748B'>(solo wheels;<br>referencia)</span>", "Multi-stage slim<br><span style='font-size:10px;color:#3D008D'>(compila y descarta<br>el compilador)</span>"], "text": ["≈ 1 400 MB", "≈ 750 MB", "≈ 420 MB", "≈ 450 MB"], "textposition": "outside", "cliponaxis": false, "textfont": {"color": "#1E293B", "size": 11}, "marker": {"color": ["#FDB913", "#F59E0B", "#94A3B8", "#3D008D"], "line": {"color": ["#001A4D", "#001A4D", "#001A4D", "#001A4D"], "width": 2}}, "hovertemplate": "<b>%{y}</b><br>≈ %{x:,} MB<extra></extra>"}], {"title": {"font": {"size": 15, "color": "#1E293B"}, "text": "<b>Multi-stage: ≈ 450 MB frente<br>a ≈ 750 MB con compilador</b>", "x": 0.0, "xanchor": "left"}, "font": {"family": "Montserrat, Helvetica Neue, Arial, sans-serif", "size": 12, "color": "#1E293B"}, "margin": {"l": 10, "r": 90, "t": 90, "b": 60}, "xaxis": {"title": {"font": {"size": 11, "color": "#1E293B"}, "text": "Tamaño aproximado (MB, linux/amd64)"}, "gridcolor": "#E2E8F0", "zerolinecolor": "#E2E8F0", "showline": true, "linecolor": "#E2E8F0", "range": [0, 1700], "dtick": 750}, "yaxis": {"tickfont": {"size": 11.5}, "autorange": "reversed", "gridcolor": "rgba(0,0,0,0)", "automargin": true}, "paper_bgcolor": "white", "plot_bgcolor": "white", "height": 400, "showlegend": false, "dragmode": false}, { "displayModeBar": false, "responsive": true }) };            </script>
                             </div>
                         </div>
                         <p class="chart-caption">Figura 9.1 — Tamaños aproximados (<code>amd64</code>; proyecto con numpy,
@@ -2080,7 +2080,7 @@ docker run --rm -it regresion-api:builder bash</code></pre>
    copiado entre etapas—, que se explican tras el Dockerfile. Se construye una API FastAPI que sirve un modelo de regresión lineal simple
                             entrenado fuera de línea. El paquete final es una imagen Docker construida con
                             multi-stage build, ejecutada por un usuario no privilegiado, basada en
-                            <code>python:3.11.9-slim-bookworm</code>.
+                            <code>python:3.14.10-slim-bookworm</code>.
                         </p>
 
                         <h3>10.1 Estructura del proyecto</h3>
@@ -2359,7 +2359,7 @@ Dockerfile
 # ============================================================
 # Etapa 1 — builder: prepara un entorno virtual con dependencias
 # ============================================================
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -2387,7 +2387,7 @@ RUN pip install -r requirements.txt
 # ============================================================
 # Etapa 2 — runtime: imagen final, solo lo necesario para ejecutar
 # ============================================================
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -2589,7 +2589,7 @@ volumes:
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Imagen base <code>python:3.11.9-slim-bookworm</code></td>
+                                    <td>Imagen base <code>python:3.14.10-slim-bookworm</code></td>
                                     <td>Coincide con el intérprete del curso, es ligera y compatible con las
                                         wheels del ecosistema científico.</td>
                                 </tr>
@@ -2658,17 +2658,17 @@ volumes:
                         <div class="box exercise">
                             <span class="label">Ejercicio 11.2 — Lectura de etiquetas</span>
                             Indíquese qué significa cada componente de la etiqueta
-   <code>python:3.11.9-slim-bookworm</code>, por qué la elección de
-   <code>3.11.9</code> es preferible a <code>3.11</code> en una API estadística y qué fuente
+   <code>python:3.14.10-slim-bookworm</code>, por qué la elección de
+   <code>3.14.10</code> es preferible a <code>3.14</code> en una API estadística y qué fuente
    de variación elimina esa elección y cuál no.
                         </div>
 
                         <div class="box solution">
                             <span class="label">Solución comentada 11.2</span>
-                            <code>python</code> es el repositorio oficial; <code>3.11.9</code> es la versión
+                            <code>python</code> es el repositorio oficial; <code>3.14.10</code> es la versión
                             exacta del intérprete; <code>slim</code> indica una variante reducida de Debian;
                             <code>bookworm</code> es el nombre en clave de Debian 12. Fijar
-   <code>3.11.9</code> evita que la etiqueta flotante <code>3.11</code> apunte
+   <code>3.14.10</code> evita que la etiqueta flotante <code>3.14</code> apunte
    automáticamente a un parche posterior del intérprete. No garantiza por sí solo
    resultados numéricos idénticos: para eso hay que fijar también NumPy y SciPy con
    <code>==</code>, la base por digest y las semillas, y aun así BLAS puede variar con
@@ -2680,7 +2680,7 @@ volumes:
                             El siguiente fragmento se reconstruye lentamente cada vez que cambia un archivo
                             de la carpeta <code>app/</code>. Identifíquese el problema y propóngase una
                             corrección:
-                            <pre><code>FROM python:3.11.9-slim-bookworm
+                            <pre><code>FROM python:3.14.10-slim-bookworm
 WORKDIR /app
 COPY . .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -2693,7 +2693,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
    cambio en <code>app/</code> invalida esa capa y todas las posteriores, y obliga a
    reinstalar todas las dependencias. La corrección consiste en separar la copia de
                             <code>requirements.txt</code> de la del código:
-                            <pre><code>FROM python:3.11.9-slim-bookworm
+                            <pre><code>FROM python:3.14.10-slim-bookworm
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -2775,7 +2775,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
                         <div class="box exercise">
                             <span class="label">Ejercicio 11.7 — Mini-API en un contenedor</span>
                             Redáctese un Dockerfile mono-etapa, basado en
-                            <code>python:3.11.9-slim-bookworm</code>, que empaquete la mini-API FastAPI siguiente, con
+                            <code>python:3.14.10-slim-bookworm</code>, que empaquete la mini-API FastAPI siguiente, con
                             un único endpoint <code>GET /version</code> que devuelve
                             <code>{"version": "0.1.0"}</code>:
                             <pre data-titulo="app/main.py" data-lang="python"><code>from fastapi import FastAPI
@@ -2805,7 +2805,7 @@ uvicorn[standard]==0.30.1</code></pre>
                         <div class="box solution">
                             <span class="label">Solución comentada 11.7</span>
                             <pre><code><span class="cm"># Dockerfile mono-etapa, didáctico</span>
-<span class="df-instr">FROM</span> <span class="df-arg">python:3.11.9-slim-bookworm</span>
+<span class="df-instr">FROM</span> <span class="df-arg">python:3.14.10-slim-bookworm</span>
 
 <span class="df-instr">ENV</span> <span class="df-arg">PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1</span>
@@ -2848,7 +2848,7 @@ uvicorn[standard]==0.30.1</code></pre>
                         <div class="box solution">
                             <span class="label">Solución comentada 11.8</span>
                             <pre data-titulo="Dockerfile" data-lang="dockerfile"><code># --- builder ---
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 ENV PIP_NO_CACHE_DIR=1
 RUN apt-get update \
  &amp;&amp; apt-get install -y --no-install-recommends build-essential \
@@ -2860,7 +2860,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 # --- runtime ---
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH"
@@ -2897,7 +2897,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
                             <li>El <code>Dockerfile</code> describe, instrucción a instrucción, cómo se
                                 reconstruye la imagen. Las instrucciones que añaden contenido producen capas inmutables que Docker reutiliza
    desde la caché mientras sus entradas no cambian.</li>
-                            <li>La imagen base <code>python:3.11.9-slim-bookworm</code> ofrece un balance
+                            <li>La imagen base <code>python:3.14.10-slim-bookworm</code> ofrece un balance
                                 razonable entre tamaño, compatibilidad con el ecosistema científico de
                                 Python y vigencia de soporte.</li>
                             <li>El contexto de construcción es lo que el cliente envía al daemon. Un
@@ -2923,7 +2923,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
                                 secreto hace falta al construir, <code>RUN --mount=type=secret</code>
                                 —nunca <code>ARG</code> ni <code>ENV</code>—.</li>
                             <li><strong>Fijar versiones.</strong> Tanto la imagen base
-                                (<code>3.11.9-slim-bookworm</code>) como las dependencias en
+                                (<code>3.14.10-slim-bookworm</code>) como las dependencias en
                                 <code>requirements.txt</code> con <code>==</code>; idealmente, fijar el
                                 digest <code>@sha256:...</code> de la imagen base.</li>
                             <li><strong>Reducir la superficie de ataque.</strong> Multi-stage para
@@ -3010,7 +3010,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></p
             <footer>
                 <p>Material académico — Programa de Estadística · Semana 11 · Python para APIs.</p>
                 <p class="small">Documento autocontenido. Versión del material: 2026-04 rev. 1 · Compatible con Python
-                    3.11.9, Debian 12 (bookworm), Docker Engine ≥ 24, FastAPI ≥ 0.111, Pydantic ≥ 2.7.</p>
+                    3.14.10, Debian 12 (bookworm), Docker Engine ≥ 24, FastAPI ≥ 0.111, Pydantic ≥ 2.7.</p>
             </footer>
 
         </div><!-- /.app-main -->

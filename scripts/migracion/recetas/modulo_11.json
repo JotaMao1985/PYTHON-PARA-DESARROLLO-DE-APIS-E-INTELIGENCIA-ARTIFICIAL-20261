@@ -14,14 +14,14 @@
     "notaPie": "Material de la Semana 11. Pregrado en Estadística · 2026-II.",
     "horas": 4,
     "ra": "Empaquetar la aplicación y sus dependencias en una imagen reproducible.",
-    "contenidoSyllabus": "Del entorno virtual al contenedor. Contenedores frente a máquinas virtuales. Estructura del Dockerfile. Imagen base python:3.11.9-slim-bookworm. Construcción multietapa.",
+    "contenidoSyllabus": "Del entorno virtual al contenedor. Contenedores frente a máquinas virtuales. Estructura del Dockerfile. Imagen base python:3.14.10-slim-bookworm. Construcción multietapa.",
     "temas": [
       "Docker",
       "Dockerfile",
       "Multi-stage",
-      "python:3.11.9-slim-bookworm"
+      "python:3.14.10-slim-bookworm"
     ],
-    "stack": "Docker · python:3.11.9-slim-bookworm",
+    "stack": "Docker · python:3.14.10-slim-bookworm",
     "storageKey": "usta_2026i_apis_cap11_v2"
   },
   "secciones": [
