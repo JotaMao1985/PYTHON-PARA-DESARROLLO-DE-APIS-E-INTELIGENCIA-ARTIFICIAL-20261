@@ -35,7 +35,7 @@ SALIDA = Path(__file__).resolve().parent / "salida"
 # campo del syllabus sale el tema: ra / teoria / practica / autonomo.
 TEMAS: dict[int, list[tuple[str, str, str]]] = {
     1: [
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
         ("venv", r"\bvenv\b", "ra"),
         ("Git", r"\bgit\b", "ra"),
         ("conda (comparado con venv)", r"\bconda\b", "teoria"),
@@ -63,7 +63,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("métodos especiales (dunder)", r"__init__|__str__|__repr__|m[eé]todo[s]? especial|dunder", "teoria"),
         ("dataclasses", r"dataclass", "ra"),
         ("por qué lo exigen Pydantic/SQLAlchemy/FastAPI", r"pydantic|sqlalchemy|fastapi", "teoria"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     4: [
         ("modelos Pydantic", r"BaseModel|modelo[s]? pydantic", "ra"),
@@ -72,7 +72,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("serialización", r"serializ", "teoria"),
         ("deserialización", r"deserializ|parse|model_validate", "teoria"),
         ("error 422", r"\b422\b", "teoria"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     5: [
         ("servidor web", r"servidor web", "teoria"),
@@ -83,7 +83,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("síncrono vs asíncrono", r"as[ií]ncrono|\basync\b", "teoria"),
         ("ciclo petición-respuesta", r"petici[oó]n[- ]respuesta|request[- ]response", "ra"),
         ("exponer la limpieza como endpoint", r"\bendpoint\b", "practica"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     6: [
         ("FastAPI", r"\bfastapi\b", "ra"),
@@ -94,7 +94,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("Redoc", r"\bredoc\b", "teoria"),
         ("async/await", r"async\s*/\s*await|\bawait\b", "teoria"),
         ("Uvicorn", r"\buvicorn\b", "ra"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     7: [
         ("validadores de campo", r"field_validator|validador de campo", "teoria"),
@@ -103,7 +103,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("error 422", r"\b422\b", "teoria"),
         ("rango estadístico", r"\brango\b", "practica"),
         ("descripciones de campo", r"description\s*=|\bdescripci[oó]n de(?:l)? campo", "autonomo"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     8: [
         ("variables de entorno", r"variable[s]? de entorno|env var", "teoria"),
@@ -112,7 +112,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("carga de configuración", r"configuraci[oó]n|settings", "teoria"),
         ("python-dotenv", r"dotenv", "ra"),
         ("dependencia de parámetros comunes", r"par[aá]metro[s]? com[uú]n", "practica"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     9: [
         ("ORM frente a SQL crudo", r"\bORM\b", "teoria"),
@@ -121,7 +121,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("Alembic / migraciones", r"alembic|migraci[oó]n", "teoria"),
         ("SQLite", r"sqlite", "teoria"),
         ("histórico de predicciones", r"hist[oó]rico", "ra"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     10: [
         ("pirámide de testing", r"pir[aá]mide", "teoria"),
@@ -131,16 +131,16 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("reproducibilidad", r"reproducib", "ra"),
         ("httpx", r"\bhttpx\b", "ra"),
         ("modos de fallo", r"modo[s]? de fallo|caso[s]? de fallo|fallo previsto", "practica"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     11: [
         ("del entorno virtual al contenedor", r"entorno virtual", "teoria"),
         ("contenedores frente a VM", r"m[aá]quina[s]? virtual", "teoria"),
         ("Dockerfile", r"Dockerfile", "teoria"),
-        ("python:3.11.9-slim-bookworm", r"3\.11\.9-slim-bookworm", "teoria"),
+        ("python:3.14.10-slim-bookworm", r"3\.14\.10-slim-bookworm", "teoria"),
         ("construcción multietapa", r"multietapa|multi-stage|multistage", "teoria"),
         ("equivalencia con el entorno local", r"equivalen", "autonomo"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     12: [
         ("plataforma como servicio (PaaS)", r"\bPaaS\b|plataforma como servicio", "teoria"),
@@ -149,7 +149,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("GitHub Actions", r"GitHub Actions", "teoria"),
         ("integración continua", r"integraci[oó]n continua|\bCI\b", "ra"),
         ("logs de producción", r"\blog[s]?\b", "teoria"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
     13: [
         ("entrenar", r"\bentrenar\b|\bentrenamiento\b|\.fit\(", "teoria"),
@@ -161,7 +161,7 @@ TEMAS: dict[int, list[tuple[str, str, str]]] = {
         ("coste de dependencias ML sobre la imagen", r"tama[nñ]o de la imagen|peso de la imagen", "teoria"),
         ("Scikit-Learn", r"scikit|sklearn", "ra"),
         ("consistencia con el entrenamiento", r"consistente|consistencia|skew", "ra"),
-        ("Python 3.11.9", r"3\.11\.9", "ra"),
+        ("Python 3.14.10", r"3\.14\.10", "ra"),
     ],
 }
 

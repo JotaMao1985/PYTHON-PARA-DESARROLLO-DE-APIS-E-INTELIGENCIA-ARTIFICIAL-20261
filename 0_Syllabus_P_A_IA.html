@@ -1951,11 +1951,11 @@
                 n: 1, bloque: 'Fundamentos', tipo: 'sesion', modulo: 1,
                 material: '1_Python_para_APIS_IA.html',
                 titulo: 'Del script al entorno de producción',
-                ra: 'Configurar un entorno de desarrollo aislado y reproducible con Python 3.11.9, venv y Git.',
-                teoria: 'Por qué Python 3.11.9: rendimiento y estabilidad. Entornos virtuales (venv frente a conda). Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de todo lo que viene.',
-                practica: 'Instalar Python 3.11.9, configurar venv, crear el repositorio y escribir un script con type hinting estricto y un decorador propio.',
-                autonomo: 'Seleccionar el dataset del proyecto, limpiarlo con Pandas y modularizar la limpieza en funciones puras en un archivo aparte.',
-                stack: 'Python 3.11.9 · venv · Git · VS Code',
+                ra: 'Configurar un entorno de desarrollo aislado y reproducible con Python 3.14.10, venv y Git.',
+                teoria: 'Por qué el curso fija una versión de Python (3.14.10). Entornos virtuales y dependencias fijadas. Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de lo que viene.',
+                practica: 'Instalar Python 3.14.10, configurar venv, crear el repositorio y escribir un script con type hinting estricto y un decorador propio.',
+                autonomo: 'Dejar listo el repositorio del proyecto: entorno, requirements.txt fijado y un módulo de limpieza en funciones puras, con su decorador de validación y sus pruebas.',
+                stack: 'Python 3.14.10 · venv · Git · VS Code',
             },
             {
                 n: 2, bloque: 'Fundamentos', tipo: 'sesion', modulo: 2,
@@ -1975,7 +1975,7 @@
                 teoria: 'Clases, atributos y métodos aplicados al modelado estadístico. Composición frente a herencia. Métodos especiales. Por qué Pydantic, SQLAlchemy y FastAPI exigen entender esto primero.',
                 practica: 'Convertir el módulo de limpieza de la semana 1 en una clase con estado y responsabilidades explícitas.',
                 autonomo: 'Reescribir el pipeline del proyecto como un conjunto de clases con responsabilidades separadas.',
-                stack: 'Python 3.11.9 · POO · dataclasses',
+                stack: 'Python 3.14.10 · POO · dataclasses',
                 nota: 'Esta semana sustituye a la sesión de Flask que anunciaban versiones anteriores de este syllabus. Flask se conserva como comparación conceptual dentro de la semana 5, no como sesión propia.',
             },
             {
@@ -2053,10 +2053,10 @@
                 material: '11_Python_para_APIS_IA_Contenedores_y_Docker.html',
                 titulo: 'Contenedores y Docker',
                 ra: 'Empaquetar la aplicación y sus dependencias en una imagen reproducible.',
-                teoria: 'Del entorno virtual al contenedor. Contenedores frente a máquinas virtuales. Estructura del Dockerfile. Imagen base python:3.11.9-slim-bookworm. Construcción multietapa.',
+                teoria: 'Del entorno virtual al contenedor. Contenedores frente a máquinas virtuales. Estructura del Dockerfile. Imagen base python:3.14.10-slim-bookworm. Construcción multietapa.',
                 practica: 'Escribir el Dockerfile, construir la imagen y comprobar que la API se comporta igual dentro del contenedor.',
                 autonomo: 'Contenerizar el proyecto y verificar la equivalencia con el entorno local.',
-                stack: 'Docker · python:3.11.9-slim-bookworm',
+                stack: 'Docker · python:3.14.10-slim-bookworm',
             },
             {
                 n: 12, bloque: 'Producción', tipo: 'sesion', modulo: 12,
@@ -2535,7 +2535,7 @@
                 ]} />
 
                 <Box type="warn" label="Stack obligatorio">
-                    Python 3.11.9 · FastAPI · Pydantic v2 · SQLAlchemy con SQLite · Docker · Render de capa gratuita ·
+                    Python 3.14.10 · FastAPI · Pydantic v2 · SQLAlchemy con SQLite · Docker · Render de capa gratuita ·
                     GitHub Actions · Streamlit, Shiny o Dash para el tablero. La especificación viva y completa está en
                     el material del <a href="Proyecto_Integrador_Riesgo_Python_CIII.html" className="text-primary font-semibold hover:text-secondary">taller de proyecto II</a>,
                     que es la fuente de verdad: este syllabus lo resume, no lo reemplaza.
@@ -2739,7 +2739,7 @@
                 <h3 className="text-lg font-bold text-secondary mt-8 mb-3">Bibliografía básica</h3>
                 <ul className="space-y-3">
                     {[
-                        { tipo: 'Libro', color: '#3D008D', url: 'https://www.oreilly.com/library/view/fastapi/9781098135492/', titulo: 'FastAPI: Modern Python Web Development', desc: 'Lubanovic, B. (2024). O’Reilly Media. Cubre la transición de scripts a aplicaciones web, que es exactamente el arco del curso.' },
+                        { tipo: 'Libro', color: '#3D008D', url: 'https://www.oreilly.com/library/view/fastapi/9781098135492/', titulo: 'FastAPI: Modern Python Web Development', desc: 'Lubanovic, B. (2023). O’Reilly Media. Cubre la transición de scripts a aplicaciones web, que es exactamente el arco del curso.' },
                         { tipo: 'Doc', color: '#0E7490', url: 'https://fastapi.tiangolo.com/', titulo: 'Documentación oficial de FastAPI', desc: 'Acceso abierto. Referencia principal del curso; el tutorial oficial cubre las semanas 6 a 8.' },
                         { tipo: 'Doc', color: '#0E7490', url: 'https://docs.pydantic.dev/latest/', titulo: 'Pydantic v2 — documentación oficial', desc: 'Acceso abierto. Referencia de las semanas 4 y 7.' },
                     ].map(r => (
@@ -2762,7 +2762,7 @@
                         { tipo: 'Doc', color: '#0E7490', url: 'https://docs.sqlalchemy.org/en/20/orm/quickstart.html', titulo: 'SQLAlchemy 2.0 — ORM Quick Start', desc: 'Acceso abierto. Referencia de la semana 9.' },
                         { tipo: 'Doc', color: '#0E7490', url: 'https://docs.pytest.org/en/stable/', titulo: 'pytest — documentación oficial', desc: 'Acceso abierto. Referencia de la semana 10.' },
                         { tipo: 'Web', color: '#B45309', url: 'https://realpython.com/fastapi-python-web-apis/', titulo: 'Real Python — FastAPI tutorial', desc: 'Recorrido guiado alternativo, útil como segunda explicación.' },
-                        { tipo: 'Doc', color: '#0E7490', url: 'https://docs.python.org/3/whatsnew/3.11.html', titulo: 'What’s New in Python 3.11', desc: 'Acceso abierto. Justifica la versión fijada del curso.' },
+                        { tipo: 'Doc', color: '#0E7490', url: 'https://devguide.python.org/versions/', titulo: 'Status of Python versions (Python Developer’s Guide)', desc: 'Acceso abierto. El ciclo de soporte de cada versión: por qué el curso fija la 3.14.' },
                     ].map(r => (
                         <li key={r.titulo} className="flex items-start gap-3">
                             <span className="mt-1 text-[0.65rem] font-bold px-2 py-0.5 rounded text-white flex-shrink-0" style={{ background: r.color }}>{r.tipo}</span>

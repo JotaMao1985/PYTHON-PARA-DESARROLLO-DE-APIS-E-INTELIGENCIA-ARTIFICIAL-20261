@@ -471,6 +471,26 @@ estaban publicados sin él— y, en los módulos sin gráficas, el
 `lp-base.html`, pero dejaba el archivo con un centinela de cierre y ninguno de
 apertura. Ahora los centinelas cortan también.
 
+## Dónde está la plantilla, y las citas
+
+`montar.py` busca `lp-base.html` en este orden: la variable `LP_BASE` (si está puesta,
+es la única que se prueba), la ruta de la receta contra este checkout y la misma ruta
+contra la carpeta principal del repositorio. La receta la nombra relativa a la raíz
+(`../../Usta 2026II/…`), que desde un worktree cae dentro de `.claude/`; desde la
+carpeta principal no cambia nada.
+
+```bash
+LP_BASE="/ruta/a/_plantilla/lp-base.html" python3 scripts/migracion/montar.py scripts/migracion/recetas/modulo_1.json
+```
+
+Desde noviembre de 2026 `lp-base.html` trae `Cita`, `Referencias` y `Fuente`, y también
+la isla de referencias de su demo. `montar.py` quita esa isla y **conserva la del
+capítulo** si ya tenía una, para que remontar sin cambios siga sin cambiar el archivo.
+Si las citas cambiaron, después de montar va
+`python3 scripts/fuentes/estampar_referencias.py N`. Cómo se cita en el `courseData`
+—`<Cita k='…' loc='…'/>` en la prosa o en el pie de una gráfica, y `referencias: true`
+en la última lección— está en `scripts/fuentes/README.md`.
+
 ## Lo que no se automatiza, y por qué
 
 `convertir.py` **se niega a adivinar** el lenguaje de un bloque cuando la

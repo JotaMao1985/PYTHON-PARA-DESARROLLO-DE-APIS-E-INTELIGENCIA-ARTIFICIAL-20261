@@ -3064,7 +3064,7 @@
 
                 <table><thead><tr><th>Momento</th><th>Tiempo</th><th>Qué se hace</th></tr></thead><tbody><tr><td>Exposición</td><td>60 min</td><td><ul><li>La pirámide de testing</li><li>pytest y el TestClient de FastAPI</li><li>Fixtures: preparar el estado sin repetirse</li><li>Qué significa que un resultado sea reproducible</li></ul></td></tr><tr><td>Práctica guiada</td><td>180 min</td><td><ul><li>Escribir pruebas para las respuestas correctas</li><li>Escribir una prueba por cada modo de fallo previsto</li><li>Cubrir al menos tres endpoints del proyecto</li><li>Documentar cómo clonar el proyecto y ejecutarlo desde cero</li></ul></td></tr><tr><td>Material de consulta</td><td>fuera de sesión</td><td><ul><li>Cobertura y sus límites</li><li>Bibliografía y fuentes consultadas</li></ul></td></tr></tbody></table>
 
-                <Box type="info" label="Cómo leer este reparto"><p>«Cada modo de fallo previsto» es la parte que se suele saltar y la que la rúbrica mira: una API que sólo tiene pruebas del camino feliz no está probada. Entorno: Python 3.11.9 con pytest, httpx y TestClient.</p></Box>
+                <Box type="info" label="Cómo leer este reparto"><p>«Cada modo de fallo previsto» es la parte que se suele saltar y la que la rúbrica mira: una API que sólo tiene pruebas del camino feliz no está probada. Entorno: Python 3.14.10 con pytest, httpx y TestClient.</p></Box>
             </div>
         );
 
@@ -3750,7 +3750,7 @@ pytest-asyncio>=0.23,<0.25`} />
                                         herramientas adicionales:</p>
 
                                     <CodeBlock lang="shell" code={`# Crear y activar un entorno virtual limpio.
-python3.11 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate         # macOS / Linux
 # .venv\\Scripts\\activate         # Windows
 
@@ -3783,10 +3783,10 @@ pip-sync requirements.txt`} />
 [project]
 name = "encuestas-api"
 version = "1.0.0"
-requires-python = "==3.11.9"`} />
+requires-python = "==3.14.10"`} />
 
                                     <CodeBlock lang="text" code={`# .python-version  (lo lee pyenv para activar el intérprete correcto)
-3.11.9`} />  /* TODO revisar lang */
+3.14.10`} />  /* TODO revisar lang */
 
                                     <p>El test reproducible verifica esta condición al iniciar la suite:</p>
 
