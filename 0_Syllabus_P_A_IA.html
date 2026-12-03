@@ -1952,9 +1952,9 @@
                 material: '1_Python_para_APIS_IA.html',
                 titulo: 'Del script al entorno de producción',
                 ra: 'Configurar un entorno de desarrollo aislado y reproducible con Python 3.14.10, venv y Git.',
-                teoria: 'Por qué Python 3.11.9: rendimiento y estabilidad. Entornos virtuales (venv frente a conda). Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de todo lo que viene.',
+                teoria: 'Por qué el curso fija una versión de Python (3.14.10). Entornos virtuales y dependencias fijadas. Control de versiones para un solo desarrollador. Decoradores, que son la base sintáctica de lo que viene.',
                 practica: 'Instalar Python 3.14.10, configurar venv, crear el repositorio y escribir un script con type hinting estricto y un decorador propio.',
-                autonomo: 'Seleccionar el dataset del proyecto, limpiarlo con Pandas y modularizar la limpieza en funciones puras en un archivo aparte.',
+                autonomo: 'Dejar listo el repositorio del proyecto: entorno, requirements.txt fijado y un módulo de limpieza en funciones puras, con su decorador de validación y sus pruebas.',
                 stack: 'Python 3.14.10 · venv · Git · VS Code',
             },
             {
@@ -2762,7 +2762,7 @@
                         { tipo: 'Doc', color: '#0E7490', url: 'https://docs.sqlalchemy.org/en/20/orm/quickstart.html', titulo: 'SQLAlchemy 2.0 — ORM Quick Start', desc: 'Acceso abierto. Referencia de la semana 9.' },
                         { tipo: 'Doc', color: '#0E7490', url: 'https://docs.pytest.org/en/stable/', titulo: 'pytest — documentación oficial', desc: 'Acceso abierto. Referencia de la semana 10.' },
                         { tipo: 'Web', color: '#B45309', url: 'https://realpython.com/fastapi-python-web-apis/', titulo: 'Real Python — FastAPI tutorial', desc: 'Recorrido guiado alternativo, útil como segunda explicación.' },
-                        { tipo: 'Doc', color: '#0E7490', url: 'https://docs.python.org/3/whatsnew/3.11.html', titulo: 'What’s New in Python 3.11', desc: 'Acceso abierto. Justifica la versión fijada del curso.' },
+                        { tipo: 'Doc', color: '#0E7490', url: 'https://devguide.python.org/versions/', titulo: 'Status of Python versions (Python Developer’s Guide)', desc: 'Acceso abierto. El ciclo de soporte de cada versión: por qué el curso fija la 3.14.' },
                     ].map(r => (
                         <li key={r.titulo} className="flex items-start gap-3">
                             <span className="mt-1 text-[0.65rem] font-bold px-2 py-0.5 rounded text-white flex-shrink-0" style={{ background: r.color }}>{r.tipo}</span>

@@ -2318,13 +2318,13 @@
                             }
                         },
                         orientation: "h",
-                        text: ["≈ 1 000 MB", "≈ 140 MB", "≈ 50 MB"],
+                        text: ["≈ 416 MB", "≈ 45 MB", "≈ 18 MB"],
                         textfont: {
                             color: "#1E293B",
                             size: 12
                         },
                         textposition: "outside",
-                        x: [1000, 140, 50],
+                        x: [416, 45, 18],
                         y: [
                             "python:3.14.10<br><span style='font-size:10px;color:#64748B'>(Debian completa)</span>",
                             "python:3.14.10-<br>slim-bookworm<br><span style='font-size:10px;color:#3D008D'><b>Elección del curso</b></span>",
@@ -2340,7 +2340,7 @@
                             size: 15,
                             color: "#1E293B"
                         },
-                        text: "<b>La variante slim pesa ~7× menos<br>que la imagen completa</b>",
+                        text: "<b>La variante slim pesa ~9× menos<br>que la imagen completa</b>",
                         x: 0.0,
                         xanchor: "left"
                     },
@@ -2361,13 +2361,13 @@
                                 size: 11,
                                 color: "#1E293B"
                             },
-                            text: "Tamaño descomprimido (MB, linux/amd64)"
+                            text: "Descarga comprimida (MB, linux/amd64)"
                         },
                         gridcolor: "#E2E8F0",
                         zerolinecolor: "#E2E8F0",
                         showline: true,
                         linecolor: "#E2E8F0",
-                        range: [0, 1300],
+                        range: [0, 520],
                         dtick: 500
                     },
                     yaxis: {
@@ -3131,26 +3131,26 @@ COPY app/ ./app/`} />
                                             <thead>
                                                 <tr>
                                                     <th>Variante</th>
-                                                    <th>Tamaño aproximado</th>
+                                                    <th>Descarga comprimida (amd64)</th>
                                                     <th>Cuándo se elige</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr>
                                                     <td><code>python:3.14.10</code> (Debian completa)</td>
-                                                    <td>≈ 1 GB</td>
+                                                    <td>≈ 416 MB</td>
                                                     <td>Útil cuando se requieren muchas bibliotecas del sistema; ineficiente
                                                         en producción.</td>
                                                 </tr>
                                                 <tr>
                                                     <td><code>python:3.14.10-slim-bookworm</code></td>
-                                                    <td>≈ 130–150 MB</td>
+                                                    <td>≈ 45 MB</td>
                                                     <td>Punto de partida estándar para APIs Python en producción. <strong>Elección de este curso.</strong>
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td><code>python:3.14.10-alpine</code></td>
-                                                    <td>≈ 50 MB</td>
+                                                    <td>≈ 18 MB</td>
                                                     <td>La más pequeña, pero usa <code>musl</code> en lugar de <code>glibc</code>: algunas bibliotecas científicas (scikit-learn, PyTorch) no
                    publican <em>wheels</em> —paquetes ya compilados que <code>pip</code> instala sin compilar— para <code>musl</code> y obligan a compilar, alargando los
                    tiempos de construcción, y las diferencias de <code>libc</code> pueden causar
@@ -3160,11 +3160,17 @@ COPY app/ ./app/`} />
                                             </tbody>
                                         </table>
 
-                                        <GraficaImagenBase caption="Figura 7.1 — La variante slim-bookworm ocupa una fracción de la imagen completa sin renunciar a la compatibilidad binaria con glibc que exigen las wheels oficiales del ecosistema científico de Python. Tamaños aproximados, descomprimidos, para linux/amd64." />
+                                        <p>Los tamaños de la tabla son los de la descarga comprimida que publica Docker Hub para
+                                            cada etiqueta (consultado el 2026-12-02). Una vez descomprimidas, en disco ocupan
+                                            varias veces más: medidas con <code>docker image ls</code> en un Mac con procesador
+                                            arm64 el 2026-11-11, 1,63 GB la completa, 210 MB la <code>slim-bookworm</code> y
+                                            78 MB la <code>alpine</code>. La proporción entre variantes se mantiene.</p>
 
-                                        <p>Las cifras son tamaños descomprimidos para <code>linux/amd64</code>. Docker Hub anuncia el
-                                            tamaño <em>comprimido</em>, mucho menor (unos 50 MB para <code>slim</code>), y en un Mac con
-                                            procesador Apple la imagen es <code>arm64</code> y algo mayor (unos 170 MB para <code>slim</code>).</p>
+                                        <GraficaImagenBase caption="Figura 7.1 — La variante slim-bookworm ocupa una fracción de la imagen completa sin renunciar a la compatibilidad binaria con glibc que exigen las wheels oficiales del ecosistema científico de Python. Tamaño de descarga comprimido de cada etiqueta para linux/amd64, según Docker Hub (consultado el 2026-12-02)." />
+
+                                        <p>Las cifras de la figura son del tamaño de descarga comprimido para <code>linux/amd64</code>. En un Mac con
+                                            procesador Apple se descarga la variante <code>arm64</code>, de tamaño parecido (≈ 44 MB comprimida
+                                            para <code>slim-bookworm</code>, según Docker Hub el 2026-12-02).</p>
 
                                         <Box type="tip" label="Recomendación">
 

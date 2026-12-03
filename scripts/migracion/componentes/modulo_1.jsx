@@ -301,7 +301,7 @@ const AperturaSection = () => (
                     <li>El reto de la sección 7: el repositorio del proyecto, con su entorno, su <code>requirements.txt</code>, un decorador propio y tres commits</li>
                     <li>Los ejercicios de cada sección</li>
                 </ul></td></tr>
-                <tr><td>Fuera de la sesión</td><td>—</td><td><ul>
+                <tr><td>Material de consulta fuera de sesión</td><td>—</td><td><ul>
                     <li>La sección 4 (cuándo un entorno no basta), que adelanta la semana 11</li>
                     <li>Las lecturas de la síntesis</li>
                 </ul></td></tr>

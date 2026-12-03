@@ -1223,7 +1223,7 @@ print(f"El resultado es: {nuevo_numero}")`,
                             warning: " <strong>Checklist antes de entregar cualquier análisis:</strong><br>☐ ¿El código corre desde cero en un entorno limpio?<br>☐ ¿Existe requirements.txt o environment.yml actualizado?<br>☐ ¿Los datos sensibles están en .gitignore?<br>☐ ¿Hay commits descriptivos (no 'cambios finales')?<br>☐ ¿Se verifican supuestos estadísticos antes de cada test?<br>☐ ¿El repositorio está sincronizado con GitHub?"
                         },
                         comparison: [
-                            { tool: "Python 3.11+", use: "Rendimiento", detail: "Pattern matching, mejor velocidad, mensajes de error claros. Base sólida para análisis modernos.", icon: "🐍" },
+                            { tool: "Python 3.14.10", use: "Versión fijada", detail: "La misma en tu máquina y en el despliegue: el código se ejecuta igual. match desde 3.10, anotaciones de tipo.", icon: "🐍" },
                             { tool: "venv/conda", use: "Aislamiento", detail: "Entornos reproducibles. requirements.txt para compartir. Evita conflictos de dependencias.", icon: "📦" },
                             { tool: "Docker", use: "Reproducibilidad Total", detail: "Empaqueta SO + Python + libs. Ideal para papers y producción.", icon: "🐳" },
                             { tool: "Git + GitHub", use: "Versionado y Respaldo", detail: "Historial de cambios, colaboración, respaldo en nube. Esencial para cualquier proyecto.", icon: "📋" },

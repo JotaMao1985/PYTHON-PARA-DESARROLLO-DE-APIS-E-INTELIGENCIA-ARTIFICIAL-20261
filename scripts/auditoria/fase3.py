@@ -103,13 +103,13 @@ DESCRIPCION_POR_DEFECTO = {
 REPARTO: dict[int, dict] = {
     1: {
         "exposicion": [
-            "Por qué Python 3.11.9: rendimiento y estabilidad",
+            "Por qué el curso fija Python 3.14.10",
             "Entornos virtuales: venv frente a conda",
             "Git para un solo desarrollador",
             "Decoradores como guardianes",
         ],
         "practica": [
-            "Instalar Python 3.11.9 y crear el entorno virtual",
+            "Instalar Python 3.14.10 y crear el entorno virtual",
             "Inicializar el repositorio y hacer el primer commit",
             "Escribir un script con type hinting estricto",
             "Escribir un decorador propio de validación",
