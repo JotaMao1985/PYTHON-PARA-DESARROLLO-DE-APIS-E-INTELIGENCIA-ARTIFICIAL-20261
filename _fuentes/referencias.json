@@ -922,7 +922,8 @@
     "issued": {
       "date-parts": [
         [
-          "2023"
+          "2023",
+          11
         ]
       ]
     },
@@ -1136,6 +1137,37 @@
     "number": "RFC 9457",
     "DOI": "10.17487/RFC9457",
     "URL": "https://doi.org/10.17487/RFC9457",
+    "language": "en"
+  },
+  {
+    "id": "openapi-spec-310",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "OpenAPI Initiative"
+      }
+    ],
+    "title": "OpenAPI Specification v3.1.0",
+    "container-title": "OpenAPI Initiative",
+    "issued": {
+      "date-parts": [
+        [
+          "2021",
+          2,
+          15
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://spec.openapis.org/oas/v3.1.0.html",
     "language": "en"
   },
   {
@@ -2210,6 +2242,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-logging314",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Logging HOWTO",
+    "container-title": "Python 3.14 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/howto/logging.html",
+    "language": "en"
+  },
+  {
     "id": "python-doc-tutorial-venv",
     "type": "webpage",
     "author": [
@@ -2251,6 +2305,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.11/library/typing.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-typing314",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "typing — Support for type hints",
+    "container-title": "Python 3.14 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/typing.html",
     "language": "en"
   },
   {
@@ -2461,7 +2537,8 @@
     "type": "webpage",
     "author": [
       {
-        "literal": "Real Python"
+        "family": "Acsany",
+        "given": "Philipp"
       }
     ],
     "title": "A close look at a FastAPI example application",
