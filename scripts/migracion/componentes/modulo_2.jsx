@@ -411,7 +411,7 @@ const PeticionSection = () => (
         <p>Así llega la primera fila de noviembre de 2026. Pásala, tal cual, por el clasificador de la semana 1:</p>
         <CodeBlock title="supuesto.py" lang="python" code={CODIGO_MATCH_TRM} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_MATCH_TRM} />) }]} />
-        <p>El patrón <code>int() | float()</code> no encaja con una cadena, así que el dato bueno sale como «precio no válido». No es un capricho de esta API: un número en una base de datos puede ser más grande o más preciso de lo que admite un lector de JSON, y por eso muchos formatos, JSON entre ellos, lo envían como cadena <Cita k='socrata-doc-number' loc='«Number Datatype»' />. Convertir ese texto en un número es trabajo tuyo, y es el de la sección 4.</p>
+        <p>El patrón <code>int() | float()</code> no encaja con una cadena, así que el dato bueno sale como «precio no válido». No es un descuido: es una decisión documentada de esta plataforma. Como sus números pueden ser más grandes o más precisos de lo que admite un lector de JSON, varios de sus formatos, JSON entre ellos, los envían como cadena <Cita k='socrata-doc-number' loc='«Number Datatype»' />. Convertir ese texto en un número es trabajo tuyo, y es el de la sección 4.</p>
 
         <h3>La petición, con requests</h3>
         <CodeBlock title="primera_peticion.py" lang="python" code={CODIGO_PRIMERA} />
@@ -419,9 +419,9 @@ const PeticionSection = () => (
         <p>Cuatro detalles de este bloque vuelven en todo el curso:</p>
         <ul>
             <li><strong><code>params</code> arma la URL por ti.</strong> Le das un diccionario y requests lo convierte en la cadena de consulta que va después del <code>?</code> <Cita k='requests-doc-quickstart' loc='«Passing Parameters In URLs»' />. Mira en la salida cómo escapó los espacios, las comillas y el <code>$</code>.</li>
-            <li><strong><code>$where</code> y <code>$order</code></strong> son parámetros de consulta de esta API: <code>$where</code> filtra filas <Cita k='socrata-doc-where' loc='«The WHERE Clause»' />. Sin <code>$limit</code>, devuelve como máximo 1000 filas por petición <Cita k='socrata-doc-limit' loc='«The LIMIT Clause»' />; para series largas hay que paginar.</li>
+            <li><strong><code>$where</code> filtra filas</strong>: es un parámetro de consulta de esta API <Cita k='socrata-doc-where' loc='«The WHERE Clause»' />; <code>$order</code> las ordena, como se ve en la salida. Sin <code>$limit</code>, devuelve como máximo 1000 filas por petición <Cita k='socrata-doc-limit' loc='«The LIMIT Clause»' />; para series largas hay que paginar.</li>
             <li><strong><code>timeout=10</code> no es opcional.</strong> Sin él, un programa puede quedarse esperando indefinidamente a un servidor que no responde <Cita k='requests-doc-quickstart' loc='«Timeouts»' />.</li>
-            <li><strong><code>respuesta.json()</code></strong> convierte el contenido en objetos de Python: aquí, una lista de 17 diccionarios <Cita k='requests-doc-quickstart' loc='«JSON Response Content»' />. Los valores siguen siendo texto.</li>
+            <li><strong><code>respuesta.json()</code></strong> convierte el contenido JSON en objetos de Python <Cita k='requests-doc-quickstart' loc='«JSON Response Content»' />: aquí, una lista de 17 diccionarios. Los valores siguen siendo texto.</li>
         </ul>
 
         <Box type="warn" label="¿Por qué 17 filas y no 30?">
@@ -476,7 +476,7 @@ const ProtocoloSection = () => (
             </tbody>
         </table>
         <Fuente propia>con base en <Cita k='fielding2022semantics' loc='§9.2 y §9.3' narrativa /></Fuente>
-        <p>«Seguro» aquí no quiere decir <em>confidencial</em>. Que GET sea seguro no protege tus datos; lo que los protege en el camino es HTTPS. Lo que sí es cierto es que una URL se comparte, se guarda en historiales y queda en los registros de los servidores, así que no conviene meter en ella nada sensible <Cita k='fielding2022semantics' loc='§17.9' />. Y un GET no debería llevar contenido: si se lo pones, no tiene semántica definida y algunos servidores rechazan la petición <Cita k='fielding2022semantics' loc='§9.3.1' />.</p>
+        <p>«Seguro» aquí no quiere decir <em>confidencial</em>. Que GET sea seguro no protege tus datos; lo que los protege en el camino es HTTPS. Lo que sí es cierto es que una URL se comparte, se guarda en marcadores y queda en los registros de los servidores, así que no conviene meter en ella nada sensible <Cita k='fielding2022semantics' loc='§17.9' />. Y un GET no debería llevar contenido: si se lo pones, no tiene semántica definida y algunos servidores rechazan la petición <Cita k='fielding2022semantics' loc='§9.3.1' />.</p>
 
         <h3>Códigos de estado: lo que te responde</h3>
         <p>Son tres cifras, y la primera dice la clase de respuesta <Cita k='fielding2022semantics' loc='§15' />:</p>
@@ -519,13 +519,14 @@ const ProtocoloSection = () => (
             <p>Esta API no pide credenciales para leer, pero muchas sí. Tres formas que vas a encontrar:</p>
             <ul>
                 <li><strong>Basic</strong>: usuario y contraseña en un encabezado. No es un método seguro de autenticación: la contraseña viaja en claro, así que no debe usarse sin HTTPS <Cita k='reschke2015basic' loc='§4' />.</li>
-                <li><strong>Una clave en un encabezado propio de cada API</strong>, como el <code>X-App-Token</code> de esta <Cita k='socrata-doc-app-tokens' loc='«Using your Application Token»' />. El prefijo <code>X-</code> es una costumbre vieja que la recomendación actual pide no usar en parámetros nuevos <Cita k='saintandre2012deprecating' loc='§3' />.</li>
-                <li><strong>Bearer token</strong>, el de OAuth 2.0: va en un encabezado, nunca en la URL, porque los navegadores y los servidores no protegen bien las URL en historiales y registros <Cita k='jones2012bearer' loc='§5.3' />.</li>
+                <li><strong>Una clave en un encabezado que define cada API</strong>, como el <code>X-App-Token</code> de esta, que sirve sobre todo para atribuir las peticiones y subir el cupo, no necesariamente para autenticar <Cita k='socrata-doc-app-tokens' loc='«Throttling limits» y «Using your Application Token»' />. El prefijo <code>X-</code> es una costumbre vieja que la recomendación actual pide no usar en parámetros nuevos <Cita k='saintandre2012deprecating' loc='§3' />.</li>
+                <li><strong>Bearer token</strong>, el de OAuth 2.0: va en un encabezado (o en el cuerpo del mensaje), no en la URL, porque los navegadores y los servidores pueden no proteger bien las URL en historiales y registros <Cita k='jones2012bearer' loc='§5.3' />.</li>
             </ul>
             <p className="mb-0">Las claves de verdad llegan en la semana 8, con <code>.env</code> y la configuración. La versión más nueva de esta API ya exige un token de aplicación o un usuario en cada consulta <Cita k='socrata-doc-endpoints' loc='«Version 3.0 (Latest)»' />; el curso usa el punto de acceso <code>/resource/</code>, que hoy responde sin él.</p>
         </Box>
 
         <Ejercicio tipo="E8"><MCQ
+            /* fuente-ok: la pregunta remite a RFC 9110 §15.5.2 y §15.5.4; el 403 y el 401 están citados en esta sección */
             pregunta="Tu POST recibió un 403 con el mensaje «authentication_required». Según RFC 9110, ¿qué código describe mejor una petición a la que le faltan credenciales?"
             opciones={[
                 { texto: '403: el servidor entendió la petición y se niega a cumplirla', correcta: false },
@@ -636,14 +637,14 @@ const SerializacionSection = () => (
         <table>
             <thead><tr><th></th><th>JSON</th><th>pickle</th></tr></thead>
             <tbody>
-                <tr><td>Formato</td><td>Texto estándar</td><td>Bytes propios de Python</td></tr>
+                <tr><td>Formato</td><td>Texto</td><td>Bytes propios de Python</td></tr>
                 <tr><td>Quién lo lee</td><td>Cualquier lenguaje</td><td>Solo Python, con los mismos módulos</td></tr>
-                <tr><td>Tipos</td><td>Los seis de JSON; lo demás se convierte a mano</td><td>Casi cualquier objeto de Python</td></tr>
+                <tr><td>Tipos</td><td>Solo los de JSON; lo demás se convierte a mano</td><td>Casi cualquier objeto de Python</td></tr>
                 <tr><td>Abrir uno ajeno</td><td>Sin riesgo de ejecutar código</td><td>Puede ejecutar código arbitrario</td></tr>
                 <tr><td>En este curso</td><td>Toda comunicación entre servicios</td><td>Guardar un modelo propio (semana 13)</td></tr>
             </tbody>
         </table>
-        <Fuente propia>con base en <Cita k='python-doc-json' loc='introducción' narrativa /> y <Cita k='python-doc-pickle' loc='introducción y aviso' narrativa /></Fuente>
+        <Fuente propia>con base en <Cita k='python-doc-pickle' loc='«Comparison with json»' narrativa /> y <Cita k='python-doc-pickle' loc='«What can be pickled and unpickled?»' narrativa />; la última fila es criterio del curso</Fuente>
 
         <TablaTraza
             titulo="Traza: un diccionario de ida y vuelta"
@@ -671,6 +672,7 @@ print(otra == d)`}
         <Ejercicio tipo="E8"><MCQ
             pregunta="Otro equipo, que trabaja en R, necesita la serie limpia de la TRM que calculaste. ¿Cómo se la entregas?"
             opciones={[
+                /* fuente-ok: ISO 8601 es el nombre del formato de fecha que produce date.isoformat(), ejecutado en esta sección */
                 { texto: 'En JSON, con las fechas en ISO 8601', correcta: true, justificacion: 'JSON lo lee cualquier lenguaje y abrirlo no ejecuta código. El costo es decidir cómo viajan las fechas (texto ISO 8601) y documentarlo. Un pickle solo lo lee Python, y abrir uno ajeno es un riesgo.' },
                 { texto: 'En un pickle: guarda las fechas sin trabajo extra', correcta: false },
                 { texto: 'En un pickle con protocolo 5', correcta: false },
@@ -767,6 +769,7 @@ const SintesisSection = () => (
             { num: 1, title: 'Pedir', desc: 'GET con params y timeout' },
             { num: 2, title: 'Comprobar', desc: 'El código de estado, sin esconder errores' },
             { num: 3, title: 'Convertir', desc: 'De texto a float y date, a mano' },
+            /* fuente-ok: ISO 8601, el formato de date.isoformat() de la sección 5 */
             { num: 4, title: 'Guardar', desc: 'JSON con fechas ISO 8601' },
         ]} />
 
@@ -782,6 +785,7 @@ const SintesisSection = () => (
                     { texto: 'Que nunca devuelve un código de error.', correcta: false },
                     { texto: 'Que solo lo pueden usar clientes con credenciales.', correcta: false },
                 ],
+                /* fuente-ok: RFC 9110 §9.2.1 está citado en la sección 3 */
                 justificacion: 'Seguro es una propiedad de la semántica: solo lectura (RFC 9110, §9.2.1). La confidencialidad la da HTTPS, no el método.',
             },
             {
