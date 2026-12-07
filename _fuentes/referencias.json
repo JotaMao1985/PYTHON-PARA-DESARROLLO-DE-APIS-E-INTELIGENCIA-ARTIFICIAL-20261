@@ -55,6 +55,28 @@
     "language": "en"
   },
   {
+    "id": "cc-by-sa-40",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Creative Commons"
+      }
+    ],
+    "title": "Atribución/Reconocimiento-CompartirIgual 4.0 Internacional: código legal",
+    "container-title": "Creative Commons",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.es",
+    "language": "es"
+  },
+  {
     "id": "chacon2014progit",
     "type": "book",
     "author": [
@@ -693,6 +715,30 @@
     "language": "en"
   },
   {
+    "id": "hardt2012oauth",
+    "type": "report",
+    "author": [
+      {
+        "family": "Hardt",
+        "given": "D."
+      }
+    ],
+    "title": "The OAuth 2.0 authorization framework",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2012",
+          10
+        ]
+      ]
+    },
+    "number": "RFC 6749",
+    "DOI": "10.17487/RFC6749",
+    "URL": "https://doi.org/10.17487/RFC6749",
+    "language": "en"
+  },
+  {
     "id": "harris2020array",
     "type": "article-journal",
     "author": [
@@ -879,6 +925,34 @@
     },
     "genre": "Computer software",
     "URL": "https://github.com/encode/httpx"
+  },
+  {
+    "id": "jones2012bearer",
+    "type": "report",
+    "author": [
+      {
+        "family": "Jones",
+        "given": "M."
+      },
+      {
+        "family": "Hardt",
+        "given": "D."
+      }
+    ],
+    "title": "The OAuth 2.0 authorization framework: Bearer token usage",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2012",
+          10
+        ]
+      ]
+    },
+    "number": "RFC 6750",
+    "DOI": "10.17487/RFC6750",
+    "URL": "https://doi.org/10.17487/RFC6750",
+    "language": "en"
   },
   {
     "id": "little2019statistical",
@@ -1105,6 +1179,34 @@
       ]
     },
     "URL": "https://mypy.readthedocs.io/en/stable/",
+    "language": "en"
+  },
+  {
+    "id": "nottingham2012additional",
+    "type": "report",
+    "author": [
+      {
+        "family": "Nottingham",
+        "given": "M."
+      },
+      {
+        "family": "Fielding",
+        "given": "R."
+      }
+    ],
+    "title": "Additional HTTP status codes",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2012",
+          4
+        ]
+      ]
+    },
+    "number": "RFC 6585",
+    "DOI": "10.17487/RFC6585",
+    "URL": "https://doi.org/10.17487/RFC6585",
     "language": "en"
   },
   {
@@ -1756,6 +1858,65 @@
     "language": "en"
   },
   {
+    "id": "pep0668",
+    "type": "report",
+    "author": [
+      {
+        "family": "Thomas",
+        "given": "Geoffrey"
+      },
+      {
+        "family": "Klose",
+        "given": "Matthias"
+      },
+      {
+        "family": "Laíns",
+        "given": "Filipe"
+      },
+      {
+        "family": "Stufft",
+        "given": "Donald"
+      },
+      {
+        "family": "Chung",
+        "given": "Tzu-ping"
+      },
+      {
+        "family": "Rivera",
+        "given": "Stefano"
+      },
+      {
+        "family": "Hashman",
+        "given": "Elana"
+      },
+      {
+        "family": "Gedam",
+        "given": "Pradyun"
+      }
+    ],
+    "title": "Marking Python base environments as “externally managed”",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2021"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "number": "PEP 668",
+    "URL": "https://peps.python.org/pep-0668/",
+    "language": "en"
+  },
+  {
     "id": "pep0745",
     "type": "report",
     "author": [
@@ -2242,6 +2403,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-json",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">json</span> — JSON encoder and decoder",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/json.html",
+    "language": "en"
+  },
+  {
     "id": "python-doc-logging314",
     "type": "webpage",
     "author": [
@@ -2261,6 +2444,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/howto/logging.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-pickle",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">pickle</span> — Python object serialization",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/pickle.html",
     "language": "en"
   },
   {
@@ -2587,6 +2792,104 @@
     "language": "en"
   },
   {
+    "id": "requests-doc-advanced",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Kenneth Reitz and contributors"
+      }
+    ],
+    "title": "Advanced usage",
+    "container-title": "Requests documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://requests.readthedocs.io/en/latest/user/advanced/",
+    "language": "en"
+  },
+  {
+    "id": "requests-doc-quickstart",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Kenneth Reitz and contributors"
+      }
+    ],
+    "title": "Quickstart",
+    "container-title": "Requests documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+    "language": "en"
+  },
+  {
+    "id": "requests-software",
+    "type": "software",
+    "author": [
+      {
+        "literal": "Kenneth Reitz and contributors"
+      }
+    ],
+    "title": "<span class=\"nocase\">requests</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          5,
+          14
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "genre": "Python",
+    "URL": "https://github.com/psf/requests"
+  },
+  {
+    "id": "reschke2015basic",
+    "type": "report",
+    "author": [
+      {
+        "family": "Reschke",
+        "given": "J."
+      }
+    ],
+    "title": "The 'Basic' HTTP authentication scheme",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2015",
+          9
+        ]
+      ]
+    },
+    "number": "RFC 7617",
+    "DOI": "10.17487/RFC7617",
+    "URL": "https://doi.org/10.17487/RFC7617",
+    "language": "en"
+  },
+  {
     "id": "rochon2012test",
     "type": "article-journal",
     "author": [
@@ -2674,6 +2977,38 @@
     "page": "581-592",
     "DOI": "10.1093/biomet/63.3.581",
     "URL": "https://doi.org/10.1093/biomet/63.3.581",
+    "language": "en"
+  },
+  {
+    "id": "saintandre2012deprecating",
+    "type": "report",
+    "author": [
+      {
+        "family": "Saint-Andre",
+        "given": "P."
+      },
+      {
+        "family": "Crocker",
+        "given": "D."
+      },
+      {
+        "family": "Nottingham",
+        "given": "M."
+      }
+    ],
+    "title": "Deprecating the \"X-\" prefix and similar constructs in application protocols",
+    "publisher": "RFC Editor",
+    "issued": {
+      "date-parts": [
+        [
+          "2012",
+          6
+        ]
+      ]
+    },
+    "number": "RFC 6648",
+    "DOI": "10.17487/RFC6648",
+    "URL": "https://doi.org/10.17487/RFC6648",
     "language": "en"
   },
   {
@@ -2772,6 +3107,191 @@
       ]
     },
     "URL": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html",
+    "language": "en"
+  },
+  {
+    "id": "sfc-trm-datos",
+    "type": "dataset",
+    "author": [
+      {
+        "literal": "Superintendencia Financiera de Colombia"
+      }
+    ],
+    "title": "Tasa de Cambio Representativa del Mercado- TRM",
+    "publisher": "Portal Nacional de Datos Abiertos",
+    "issued": {
+      "date-parts": [
+        [
+          "2017",
+          10,
+          3
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
+    "language": "es"
+  },
+  {
+    "id": "sklearn-doc-persistence",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "scikit-learn developers"
+      }
+    ],
+    "title": "Model persistence",
+    "container-title": "<span class=\"nocase\">scikit-learn</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://scikit-learn.org/stable/model_persistence.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-app-tokens",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "Application tokens",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/app-tokens.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-endpoints",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "API endpoints",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/endpoints.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-limit",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "The LIMIT clause",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/queries/limit.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-number",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "Number datatype",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/datatypes/number.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-response-codes",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "Response codes & headers",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/response-codes.html",
+    "language": "en"
+  },
+  {
+    "id": "socrata-doc-where",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Tyler Technologies"
+      }
+    ],
+    "title": "The WHERE clause",
+    "container-title": "Socrata",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          3
+        ]
+      ]
+    },
+    "URL": "https://dev.socrata.com/docs/queries/where.html",
     "language": "en"
   },
   {
