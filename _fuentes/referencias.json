@@ -314,6 +314,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-body",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Request body",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/body/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-errors",
     "type": "webpage",
     "author": [
@@ -649,6 +672,28 @@
     "language": "en"
   },
   {
+    "id": "gemini-doc-interactions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Google LLC"
+      }
+    ],
+    "title": "Interactions API",
+    "container-title": "Google AI Studio",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://aistudio.google.com/docs/interactions-overview",
+    "language": "en"
+  },
+  {
     "id": "geopandas-install",
     "type": "webpage",
     "author": [
@@ -712,6 +757,58 @@
       ]
     },
     "URL": "https://github.com/pricing",
+    "language": "en"
+  },
+  {
+    "id": "google-genai-software",
+    "type": "software",
+    "author": [
+      {
+        "literal": "Google LLC"
+      }
+    ],
+    "title": "<span class=\"nocase\">google-genai</span>",
+    "issued": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          2
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "genre": "Python",
+    "URL": "https://github.com/googleapis/python-genai"
+  },
+  {
+    "id": "google-generativeai-deprecado",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Google LLC"
+      }
+    ],
+    "title": "[Deprecated] Google AI Python SDK for the Gemini API",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://github.com/google-gemini/deprecated-generative-ai-python",
     "language": "en"
   },
   {
@@ -1239,6 +1336,28 @@
     "number": "RFC 9457",
     "DOI": "10.17487/RFC9457",
     "URL": "https://doi.org/10.17487/RFC9457",
+    "language": "en"
+  },
+  {
+    "id": "numpy-doc-var",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "title": "<span class=\"nocase\">numpy.var</span>",
+    "container-title": "NumPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://numpy.org/doc/stable/reference/generated/numpy.var.html",
     "language": "en"
   },
   {
@@ -2068,6 +2187,28 @@
     "language": "en"
   },
   {
+    "id": "pydantic-doc-dataclasses",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Dataclasses",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/dataclasses/",
+    "language": "en"
+  },
+  {
     "id": "pydantic-doc-errors",
     "type": "webpage",
     "author": [
@@ -2337,6 +2478,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-abc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">abc</span> — Abstract base classes",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/abc.html",
+    "language": "en"
+  },
+  {
     "id": "python-doc-compound",
     "type": "webpage",
     "author": [
@@ -2356,6 +2519,72 @@
       ]
     },
     "URL": "https://docs.python.org/3/reference/compound_stmts.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-dataclasses",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">dataclasses</span> — Data classes",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/dataclasses.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-datamodel",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Data model",
+    "container-title": "The Python language reference",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/reference/datamodel.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-exceptions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Built-in exceptions",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/builtins/exceptions.html",
     "language": "en"
   },
   {
@@ -2466,6 +2695,72 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/library/pickle.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-statistics",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">statistics</span> — Mathematical statistics functions",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/statistics.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-tutorial-classes",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Classes",
+    "container-title": "The Python tutorial",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/tutorial/classes.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-tutorial-errors",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Errors and exceptions",
+    "container-title": "The Python tutorial",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/tutorial/errors.html",
     "language": "en"
   },
   {
@@ -3292,6 +3587,28 @@
       ]
     },
     "URL": "https://dev.socrata.com/docs/queries/where.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-mapping-api",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Class mapping API",
+    "container-title": "SQLAlchemy 2.0 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          7
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/20/orm/mapping_api.html",
     "language": "en"
   },
   {

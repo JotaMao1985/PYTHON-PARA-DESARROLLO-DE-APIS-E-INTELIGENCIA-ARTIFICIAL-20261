@@ -775,7 +775,7 @@ const FiguraComposicionHerencia = () => (
             <text x="490" y="215" fontSize="11" textAnchor="middle" fill="#4b5563">las dos se pueden usar donde se pide una fuente</text>
         </svg></div>
         <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. Composición frente a herencia en <code>trm-api</code>. La serie <em>tiene</em> observaciones; cada fuente <em>es una</em> <code>FuenteTRM</code>.</figcaption>
-        <Fuente propia>con base en <Cita k='python-doc-tutorial-classes' loc='§9.5' narrativa /></Fuente>
+        <Fuente propia>la herencia, con base en <Cita k='python-doc-tutorial-classes' loc='§9.5' narrativa />; la sustitución, en <Cita k='python-doc-glossary' loc='«duck-typing»' narrativa /></Fuente>
     </figure>
 );
 
@@ -805,7 +805,7 @@ const FiguraAnotacion = () => {
                 <text x="320" y="232" fontSize="11" textAnchor="middle" fill="#4b5563">Escribes la anotación una vez; cada herramienta hace algo distinto con ella.</text>
             </svg></div>
             <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. El camino de una anotación de tipo a lo largo del curso.</figcaption>
-            <Fuente propia>con base en <Cita k='python-doc-dataclasses' loc='introducción' narrativa />, <Cita k='pydantic-doc-dataclasses' loc='introducción' narrativa />, <Cita k='fastapi-doc-body' loc='«Results»' narrativa /> y <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' narrativa /></Fuente>
+            <Fuente propia>con base en <Cita k='python-doc-dataclasses' loc='decorador @dataclass' narrativa />, <Cita k='fastapi-doc-body' loc='«Results»' narrativa /> y <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' narrativa />; lo de Pydantic, de la ejecución de la sección 6</Fuente>
         </figure>
     );
 };
@@ -868,11 +868,11 @@ const ClasesSection = () => (
             <li><strong><code>print(a)</code></strong> muestra el <code>__repr__</code> que escribió el decorador.</li>
             <li><strong><code>a == b</code> es <code>True</code></strong> porque el decorador también genera <code>__eq__()</code>, que compara los campos en orden <Cita k='python-doc-dataclasses' loc='parámetro «eq»' />. <code>a is b</code> es <code>False</code>: son dos objetos distintos con el mismo valor.</li>
             <li><strong><code>frozen=True</code></strong> hace que asignar a un campo lance una excepción <Cita k='python-doc-dataclasses' loc='parámetro «frozen»' />. Una observación publicada no se edita.</li>
-            <li><strong>La última línea es la importante:</strong> <code>@dataclass</code> aceptó <code>"tres mil"</code> como valor y <code>"ayer"</code> como fecha sin decir nada. Las anotaciones de tipo describen; no se comprueban. Guarda esto para la sección 6.</li>
+            <li><strong>La última línea es la importante:</strong> <code>@dataclass</code> aceptó <code>"tres mil"</code> como valor y <code>"ayer"</code> como fecha sin decir nada: salvo dos casos especiales (<code>ClassVar</code> e <code>InitVar</code>), nada en el decorador examina el tipo anotado <Cita k='python-doc-dataclasses' loc='decorador @dataclass' />. Las anotaciones de tipo describen; no se comprueban. Guarda esto para la sección 6.</li>
         </ul>
 
         <h3>Qué hace <code>__init__</code> y qué es <code>self</code></h3>
-        <p>Al escribir <code>ObservacionTRM(...)</code>, Python crea el objeto y enseguida llama a su <code>__init__()</code> con los argumentos que pasaste <Cita k='python-doc-tutorial-classes' loc='§9.3.2' />. <code>__init__</code> no crea el objeto: lo inicializa, justo después de creado <Cita k='python-doc-datamodel' loc='object.__init__' />. En cada método, el primer parámetro es el objeto mismo; se llama <code>self</code> por convención, y ese nombre no tiene ningún significado especial para Python <Cita k='python-doc-tutorial-classes' loc='§9.4' />.</p>
+        <p>Al escribir <code>ObservacionTRM(...)</code>, Python crea el objeto y enseguida llama a su <code>__init__()</code> con los argumentos que pasaste <Cita k='python-doc-tutorial-classes' loc='§9.3.2' />. <code>__init__</code> no crea el objeto: lo inicializa, justo después de creado <Cita k='python-doc-datamodel' loc='object.__init__' />. En cada método de instancia, el primer parámetro es el objeto mismo; se llama <code>self</code> por convención, y ese nombre no tiene ningún significado especial para Python <Cita k='python-doc-tutorial-classes' loc='§9.4' />.</p>
 
         <Ejercicio tipo="E2"><MCQ
             pregunta={<>Con <code>c = ObservacionTRM(3182.99, date(2026, 10, 31), date(2026, 11, 3))</code> y <code>a</code> como arriba, ¿qué imprime <code>print(a == c, len({'{'}a, c{'}'}))</code>?</>}
@@ -946,7 +946,7 @@ const ComposicionSection = () => (
                 'Python rechaza la clase al importarla.',
             ]}
             consecuenciaCorrecta={1}
-            explicacion={<>La documentación lo advierte: un objeto mutable, como una lista, no debe ser atributo de clase, porque una sola lista queda compartida por todas las instancias <Cita k='python-doc-tutorial-classes' loc='§9.3.5' />. La lista va en <code>__init__</code>: <code>self.observaciones = []</code>. Lo comprobamos ejecutándolo: imprime <code>2 2</code>.</>}
+            explicacion={<>La documentación lo advierte: con objetos mutables, como las listas, los datos compartidos pueden tener efectos sorprendentes; una lista que debe ser de cada instancia no puede ser atributo de clase, porque una sola lista queda compartida por todas las instancias <Cita k='python-doc-tutorial-classes' loc='§9.3.5' />. La lista va en <code>__init__</code>: <code>self.observaciones = []</code>. Lo comprobamos ejecutándolo: imprime <code>2 2</code>.</>}
             impacto={<>Las series de octubre y noviembre se mezclan sin ningún error visible. Cualquier rendimiento o volatilidad calculado sobre una de ellas incluye datos de la otra.</>}
         />
     </div>
@@ -988,7 +988,7 @@ const HerenciaSection = () => (
         <h3>Dos fuentes que se usan igual</h3>
         <p>En clase a veces no hay internet, y las pruebas no deben depender de la red (semana 2). Hacen falta dos fuentes de la TRM: la API real y la muestra guardada en un archivo. Las dos deben poder usarse en el mismo lugar. Para eso sirve la <strong>herencia</strong>: una clase base dice qué sabe hacer toda fuente, y cada hija lo hace a su manera. Este es <code>src/fuentes.py</code>:</p>
         <CodeBlock title="src/fuentes.py" lang="python" code={CODIGO_FUENTES} />
-        <p><code>FuenteTRM</code> hereda de <code>ABC</code> y marca <code>pedir</code> con <code>@abstractmethod</code>. Así, una clase que no implementa todos sus métodos abstractos no se puede instanciar <Cita k='python-doc-abc' loc='@abstractmethod' />. La alternativa clásica es que el método de la base lance <code>NotImplementedError</code>, que es lo que la documentación pide en una base hecha a mano <Cita k='python-doc-exceptions' loc='NotImplementedError' />. Pero así el error aparece al llamar el método, no al crear el objeto.</p>
+        <p><code>FuenteTRM</code> hereda de <code>ABC</code> y marca <code>pedir</code> con <code>@abstractmethod</code>. Así, una clase que no implementa todos sus métodos abstractos no se puede instanciar <Cita k='python-doc-abc' loc='@abstractmethod' />. La alternativa clásica es que el método de la base lance <code>NotImplementedError</code>, que es lo que la documentación pide a los métodos abstractos de una clase base definida por el usuario <Cita k='python-doc-exceptions' loc='NotImplementedError' />. Pero así el error aparece al llamar el método, no al crear el objeto.</p>
         <FiguraComposicionHerencia />
         <CodeBlock title="usar_fuentes.py" lang="python" code={CODIGO_USAR_FUENTES} />
         <Accordion items={[{ titulo: 'Ver salida (ejecutada el 2026-12-07)', contenido: (<CodeBlock lang="text" code={SALIDA_USAR_FUENTES} />) }]} />
@@ -1052,7 +1052,7 @@ const CimientoSection = () => (
         <p>Si una función de FastAPI recibe un modelo de Pydantic, FastAPI lee el cuerpo de la petición como JSON, convierte y valida los datos, y genera los esquemas que usa la documentación automática <Cita k='fastapi-doc-body' loc='«Results»' />. Si los datos no son válidos, lanza un error de validación que ya trae su propio manejador <Cita k='fastapi-doc-errors' loc='«Override request validation exceptions»' />. No lo programas: lo deduce de tus clases.</p>
 
         <h3>SQLAlchemy (semana 9): la clase es una tabla</h3>
-        <p>En SQLAlchemy 2.0 escribes <code>class Base(DeclarativeBase): pass</code> y cada modelo hereda de <code>Base</code>. Es la misma sintaxis de herencia de la sección 5, con otro propósito: al heredar, la clase nueva queda preparada y registrada como un mapeo a una tabla <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' />. No se trata de redefinir métodos, como en las fuentes, sino de que la librería se entere de que la clase existe.</p>
+        <p>En SQLAlchemy 2.0 escribes <code>class Base(DeclarativeBase): pass</code> y cada modelo hereda de <code>Base</code>. Es la misma sintaxis de herencia de la sección 5, con otro propósito: al heredar, la librería prepara la clase nueva como un mapeo declarativo <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' />; con su <code>__tablename__</code> y sus columnas, queda asociada a una tabla. No se trata de redefinir métodos, como en las fuentes, sino de que la librería se entere de que la clase existe.</p>
 
         <Box type="tip" label="La idea que te llevas">
             <p className="mb-0">A partir de la semana 4 vas a escribir menos funciones y más clases que describen la forma de los datos. Muchas las instancia el framework cuando llega una petición; otras las vas a crear tú en las pruebas (semana 10) y al guardar en la base de datos (semana 9).</p>
