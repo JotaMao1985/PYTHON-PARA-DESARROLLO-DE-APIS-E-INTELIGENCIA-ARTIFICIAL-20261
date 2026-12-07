@@ -1,90 +1,94 @@
 {
-  "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
-  "piezas": "build/migracion/m3",
-  "componentes": "scripts/migracion/componentes/modulo_3.jsx",
-  "salida": "3_Python_para_APIS_IA_POO_Clases.html",
-  "titulo_html": "Semana 3 — Programación orientada a objetos y clases · Python para APIs e IA",
-  "descripcion": "Modelado de entidades estadísticas con clases en Python 3.14.10: atributos, métodos, composición frente a herencia, dataclasses y por qué Pydantic, SQLAlchemy y FastAPI exigen entender esto primero. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
-  "config": {
-    "asignatura": "Python para Desarrollo de APIs e IA",
-    "docente": "Javier Mauricio Sierra",
-    "numero": "3",
-    "titulo": "Programación orientada a objetos y clases",
-    "subtitulo": "Modelar entidades estadísticas con clases",
-    "lema": "Una clase no es un archivo de funciones: es un dato que sabe lo que puede hacer consigo mismo.",
-    "notaPie": "Material de la Semana 3. Pregrado en Estadística · 2026-II.",
-    "horas": 4,
-    "ra": "Modelar entidades estadísticas con clases para sostener la validación y la persistencia posteriores.",
-    "contenidoSyllabus": "Clases, atributos y métodos aplicados al modelado estadístico. Composición frente a herencia. Métodos especiales. Por qué Pydantic, SQLAlchemy y FastAPI exigen entender esto primero.",
-    "temas": [
-      "Clases",
-      "Herencia",
-      "Polimorfismo",
-      "dataclasses"
-    ],
-    "stack": "Python 3.14.10 · POO · dataclasses",
-    "storageKey": "usta_2026i_apis_cap03_v2"
+ "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
+ "piezas": "build/migracion/m3",
+ "componentes": "scripts/migracion/componentes/modulo_3.jsx",
+ "salida": "3_Python_para_APIS_IA_POO_Clases.html",
+ "titulo_html": "Semana 3 — Programación orientada a objetos y clases · Python para APIs e IA",
+ "descripcion": "Semana 3 del curso Python para Desarrollo de APIs e Inteligencia Artificial: clases e instancias, dataclasses, composición y métodos especiales con la serie de la TRM, herencia y polimorfismo con fuentes intercambiables, y por qué Pydantic, FastAPI y SQLAlchemy exigen entender esto primero. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
+ "config": {
+  "asignatura": "Python para Desarrollo de APIs e IA",
+  "docente": "Javier Mauricio Sierra",
+  "numero": "3",
+  "titulo": "Programación orientada a objetos y clases",
+  "subtitulo": "Modelar la serie de la TRM con clases",
+  "lema": "Una clase no es un archivo de funciones: es un dato que sabe lo que puede hacer consigo mismo.",
+  "notaPie": "Material de la Semana 3. Pregrado en Estadística · 2026-II.",
+  "horas": 4,
+  "ra": "Modelar entidades estadísticas con clases para sostener la validación y la persistencia posteriores.",
+  "contenidoSyllabus": "Clases, atributos y métodos aplicados al modelado estadístico. Composición frente a herencia. Métodos especiales. Por qué Pydantic, SQLAlchemy y FastAPI exigen entender esto primero.",
+  "temas": [
+   "Clases",
+   "Composición",
+   "Métodos especiales",
+   "Herencia",
+   "dataclasses"
+  ],
+  "stack": "Python 3.14.10 · POO · dataclasses",
+  "storageKey": "usta_2026i_apis_cap03_v3"
+ },
+ "secciones": [
+  {
+   "id": "portada",
+   "componente": "AperturaSection",
+   "titulo": "1. Antes de empezar",
+   "icono": "BookOpen",
+   "propia": true
   },
-  "secciones": [
-    {
-      "id": "portada",
-      "componente": "AperturaSection",
-      "titulo": "1. Antes de empezar",
-      "icono": "BookOpen"
-    },
-    {
-      "id": "intro",
-      "componente": "IntroSection",
-      "titulo": "2. Introducción: el concepto",
-      "icono": "BookOpen"
-    },
-    {
-      "id": "class_obj",
-      "componente": "ClaseObjetoSection",
-      "titulo": "3. Clases y el constructor",
-      "icono": "Layers"
-    },
-    {
-      "id": "class_components",
-      "componente": "ComponentesSection",
-      "titulo": "4. Componentes: atributos de clase",
-      "icono": "Grid"
-    },
-    {
-      "id": "methods",
-      "componente": "MetodosSection",
-      "titulo": "5. Métodos: dando vida al objeto",
-      "icono": "FunctionSquare"
-    },
-    {
-      "id": "inheritance",
-      "componente": "HerenciaSection",
-      "titulo": "6. Herencia y polimorfismo",
-      "icono": "GitBranch"
-    },
-    {
-      "id": "bridge",
-      "componente": "CimientoSection",
-      "titulo": "7. Por qué esto es el cimiento del curso",
-      "icono": "ArrowDownUp"
-    },
-    {
-      "id": "ai_builder",
-      "componente": "ConstructorIaSection",
-      "titulo": "8. Constructor IA: genera tu clase",
-      "icono": "Cpu"
-    },
-    {
-      "id": "api_python",
-      "componente": "ApiPythonSection",
-      "titulo": "9. Conexión API con Python",
-      "icono": "Workflow"
-    },
-    {
-      "id": "references",
-      "componente": "BibliografiaSection",
-      "titulo": "10. Referencia bibliográfica",
-      "icono": "Table"
-    }
-  ]
+  {
+   "id": "clases",
+   "componente": "ClasesSection",
+   "titulo": "2. De funciones a clases: la observación",
+   "icono": "Layers",
+   "propia": true
+  },
+  {
+   "id": "composicion",
+   "componente": "ComposicionSection",
+   "titulo": "3. Composición y métodos especiales",
+   "icono": "Grid",
+   "propia": true
+  },
+  {
+   "id": "estadistica",
+   "componente": "EstadisticaSection",
+   "titulo": "4. Rendimientos y volatilidad",
+   "icono": "Calculator",
+   "propia": true
+  },
+  {
+   "id": "herencia",
+   "componente": "HerenciaSection",
+   "titulo": "5. Herencia y polimorfismo: fuentes intercambiables",
+   "icono": "GitBranch",
+   "propia": true
+  },
+  {
+   "id": "cimiento",
+   "componente": "CimientoSection",
+   "titulo": "6. Por qué esto es el cimiento del curso",
+   "icono": "ArrowDownUp",
+   "propia": true
+  },
+  {
+   "id": "practica",
+   "componente": "PracticaSection",
+   "titulo": "7. Práctica guiada: tu proyecto en clases",
+   "icono": "Award",
+   "propia": true
+  },
+  {
+   "id": "consulta_ia",
+   "componente": "ConsultaIASection",
+   "titulo": "8. Consulta: generar clases con Gemini",
+   "icono": "Cpu",
+   "propia": true
+  },
+  {
+   "id": "sintesis",
+   "componente": "SintesisSection",
+   "titulo": "9. Síntesis y puente al capítulo 4",
+   "icono": "Workflow",
+   "propia": true
+  }
+ ]
 }
