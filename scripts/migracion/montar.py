@@ -49,7 +49,12 @@ from pathlib import Path
 # líneas de un bloque están dentro de una clase, la sangría común incluye el
 # nivel real del código y quitarla entera rompe el bloque. Aquí sí se sabe,
 # porque aquí es donde se añade: la respuesta es no añadirla.
-_LITERAL_CODIGO = re.compile(r"code=\{`(?:[^`\\]|\\.)*`\}", re.S)
+# Lo mismo vale para el código guardado en una constante del componente propio
+# (`const CODIGO_X = `…``), que es como los capítulos reescritos a mano
+# separan el código de la prosa. Hasta el 2026-12-07 sólo se protegía
+# `code={`…`}`, y los capítulos 1 y 2 salieron con ocho espacios de más en cada
+# línea de esos bloques menos la primera.
+_LITERAL_CODIGO = re.compile(r"code=\{`(?:[^`\\]|\\.)*`\}|const [A-Z][A-Z0-9_]* = `(?:[^`\\]|\\.)*`", re.S)
 
 
 def indentar_jsx(cuerpo: str, ancho: int) -> str:

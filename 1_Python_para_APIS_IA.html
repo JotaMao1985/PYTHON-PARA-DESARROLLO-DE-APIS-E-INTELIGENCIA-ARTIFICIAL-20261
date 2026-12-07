@@ -2675,124 +2675,124 @@
          */
 
         const CODIGO_MATCH = `def clasificar_registro(registro: object) -> str:
-            """Clasifica un registro de precio tal como llega de una API."""
-            match registro:
-                case {"ticker": str(ticker), "precio": int() | float() as precio} if precio > 0:
-                    return f"válido: {ticker} a {precio}"
-                case {"ticker": str(), "precio": _}:
-                    return "precio no válido"
-                case {"ticker": str()}:
-                    return "falta el precio"
-                case _:
-                    return "estructura desconocida"
+    """Clasifica un registro de precio tal como llega de una API."""
+    match registro:
+        case {"ticker": str(ticker), "precio": int() | float() as precio} if precio > 0:
+            return f"válido: {ticker} a {precio}"
+        case {"ticker": str(), "precio": _}:
+            return "precio no válido"
+        case {"ticker": str()}:
+            return "falta el precio"
+        case _:
+            return "estructura desconocida"
 
 
-        registros = [
-            {"ticker": "AAPL", "precio": 189.5},
-            {"ticker": "AAPL", "precio": -3},
-            {"ticker": "MSFT"},
-            {"precio": 10.0},
-            ["AAPL", 189.5],
-        ]
-        for r in registros:
-            print(clasificar_registro(r))`;
+registros = [
+    {"ticker": "AAPL", "precio": 189.5},
+    {"ticker": "AAPL", "precio": -3},
+    {"ticker": "MSFT"},
+    {"precio": 10.0},
+    ["AAPL", 189.5],
+]
+for r in registros:
+    print(clasificar_registro(r))`;
 
         const SALIDA_MATCH = `válido: AAPL a 189.5
-        precio no válido
-        falta el precio
-        estructura desconocida
-        estructura desconocida`;
+precio no válido
+falta el precio
+estructura desconocida
+estructura desconocida`;
 
         const CODIGO_TIPOS = `def promedio(valores: list[float]) -> float:
-            return sum(valores) / len(valores)
+    return sum(valores) / len(valores)
 
 
-        print(promedio((2, 4, 9)))   # una tupla de enteros, no una lista de float`;
+print(promedio((2, 4, 9)))   # una tupla de enteros, no una lista de float`;
 
         const CODIGO_TRAZA = `def anunciar(func):
-            print("1. decorando", func.__name__)
+    print("1. decorando", func.__name__)
 
-            def envoltorio(x):
-                print("2. antes")
-                resultado = func(x)
-                print("3. después")
-                return resultado
+    def envoltorio(x):
+        print("2. antes")
+        resultado = func(x)
+        print("3. después")
+        return resultado
 
-            return envoltorio
-
-
-        @anunciar
-        def doble(x):
-            print("   dentro de doble")
-            return 2 * x
+    return envoltorio
 
 
-        print(doble(5))`;
+@anunciar
+def doble(x):
+    print("   dentro de doble")
+    return 2 * x
+
+
+print(doble(5))`;
 
         const CODIGO_DECORADOR = `import functools
-        import math
+import math
 
 
-        def validar_entrada(n_minimo: int = 2):
-            """Rechaza listas cortas o con valores que no son números finitos."""
-            def decorador(func):
-                @functools.wraps(func)
-                def envoltorio(valores, *args, **kwargs):
-                    if len(valores) < n_minimo:
-                        raise ValueError(f"{func.__name__}: se necesitan al menos "
-                                         f"{n_minimo} valores y llegaron {len(valores)}")
-                    for v in valores:
-                        if isinstance(v, bool) or not isinstance(v, (int, float)) or math.isnan(v):
-                            raise ValueError(f"{func.__name__}: valor no válido {v!r}")
-                    return func(valores, *args, **kwargs)
-                return envoltorio
-            return decorador
+def validar_entrada(n_minimo: int = 2):
+    """Rechaza listas cortas o con valores que no son números finitos."""
+    def decorador(func):
+        @functools.wraps(func)
+        def envoltorio(valores, *args, **kwargs):
+            if len(valores) < n_minimo:
+                raise ValueError(f"{func.__name__}: se necesitan al menos "
+                                 f"{n_minimo} valores y llegaron {len(valores)}")
+            for v in valores:
+                if isinstance(v, bool) or not isinstance(v, (int, float)) or math.isnan(v):
+                    raise ValueError(f"{func.__name__}: valor no válido {v!r}")
+            return func(valores, *args, **kwargs)
+        return envoltorio
+    return decorador
 
 
-        @validar_entrada(n_minimo=2)
-        def media(valores: list[float]) -> float:
-            """Media aritmética de una lista de números."""
-            return sum(valores) / len(valores)
+@validar_entrada(n_minimo=2)
+def media(valores: list[float]) -> float:
+    """Media aritmética de una lista de números."""
+    return sum(valores) / len(valores)
 
 
-        print(media([1.0, 2.0, 4.5]))
-        print(media.__name__, "|", media.__doc__)
-        for malos in ([5.0], [1.0, float("nan")], [1.0, "2"]):
-            try:
-                media(malos)
-            except ValueError as error:
-                print("Rechazado:", error)`;
+print(media([1.0, 2.0, 4.5]))
+print(media.__name__, "|", media.__doc__)
+for malos in ([5.0], [1.0, float("nan")], [1.0, "2"]):
+    try:
+        media(malos)
+    except ValueError as error:
+        print("Rechazado:", error)`;
 
         const SALIDA_DECORADOR = `2.5
-        media | Media aritmética de una lista de números.
-        Rechazado: media: se necesitan al menos 2 valores y llegaron 1
-        Rechazado: media: valor no válido nan
-        Rechazado: media: valor no válido '2'`;
+media | Media aritmética de una lista de números.
+Rechazado: media: se necesitan al menos 2 valores y llegaron 1
+Rechazado: media: valor no válido nan
+Rechazado: media: valor no válido '2'`;
 
         const CODIGO_SIMULACION = `import numpy as np
-        from scipy import stats
+from scipy import stats
 
-        rng = np.random.default_rng(20261111)
-        REPLICAS = 4000
+rng = np.random.default_rng(20261111)
+REPLICAS = 4000
 
-        for n in (20, 100):
-            rechaza_t = bloqueadas = pasan = rechaza_si_pasa = 0
-            for _ in range(REPLICAS):
-                x = rng.exponential(scale=2.0, size=n)       # H0 cierta: la media es 2
-                p_t = stats.ttest_1samp(x, popmean=2.0).pvalue
-                rechaza_t += p_t < 0.05
-                if stats.shapiro(x).pvalue < 0.05:           # lo que haría el «guardián»
-                    bloqueadas += 1
-                else:
-                    pasan += 1
-                    rechaza_si_pasa += p_t < 0.05
-            condicional = rechaza_si_pasa / pasan if pasan else float("nan")
-            print(f"n={n:3d}  error tipo I de la t: {rechaza_t / REPLICAS:.3f}  "
-                  f"bloqueadas: {bloqueadas / REPLICAS:6.1%}  "
-                  f"error tipo I si el guardián deja pasar: {condicional:.3f}")`;
+for n in (20, 100):
+    rechaza_t = bloqueadas = pasan = rechaza_si_pasa = 0
+    for _ in range(REPLICAS):
+        x = rng.exponential(scale=2.0, size=n)       # H0 cierta: la media es 2
+        p_t = stats.ttest_1samp(x, popmean=2.0).pvalue
+        rechaza_t += p_t < 0.05
+        if stats.shapiro(x).pvalue < 0.05:           # lo que haría el «guardián»
+            bloqueadas += 1
+        else:
+            pasan += 1
+            rechaza_si_pasa += p_t < 0.05
+    condicional = rechaza_si_pasa / pasan if pasan else float("nan")
+    print(f"n={n:3d}  error tipo I de la t: {rechaza_t / REPLICAS:.3f}  "
+          f"bloqueadas: {bloqueadas / REPLICAS:6.1%}  "
+          f"error tipo I si el guardián deja pasar: {condicional:.3f}")`;
 
         const SALIDA_SIMULACION = `n= 20  error tipo I de la t: 0.079  bloqueadas:  83.0%  error tipo I si el guardián deja pasar: 0.145
-        n=100  error tipo I de la t: 0.060  bloqueadas: 100.0%  error tipo I si el guardián deja pasar: nan`;
+n=100  error tipo I de la t: 0.060  bloqueadas: 100.0%  error tipo I si el guardián deja pasar: nan`;
 
         /* ------------------------------------------------------------ figuras SVG */
 

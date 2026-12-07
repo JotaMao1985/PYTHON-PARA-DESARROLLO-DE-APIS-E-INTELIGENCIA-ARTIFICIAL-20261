@@ -2675,265 +2675,265 @@
          */
 
         const CODIGO_MATCH_TRM = `def clasificar_registro(registro: object) -> str:
-            """El clasificador de la semana 1, sin cambios."""
-            match registro:
-                case {"ticker": str(ticker), "precio": int() | float() as precio} if precio > 0:
-                    return f"válido: {ticker} a {precio}"
-                case {"ticker": str(), "precio": _}:
-                    return "precio no válido"
-                case {"ticker": str()}:
-                    return "falta el precio"
-                case _:
-                    return "estructura desconocida"
+    """El clasificador de la semana 1, sin cambios."""
+    match registro:
+        case {"ticker": str(ticker), "precio": int() | float() as precio} if precio > 0:
+            return f"válido: {ticker} a {precio}"
+        case {"ticker": str(), "precio": _}:
+            return "precio no válido"
+        case {"ticker": str()}:
+            return "falta el precio"
+        case _:
+            return "estructura desconocida"
 
 
-        fila = {"valor": "3182.99", "unidad": "COP",
-                "vigenciadesde": "2026-10-31T00:00:00.000", "vigenciahasta": "2026-11-03T00:00:00.000"}
-        print(clasificar_registro({"ticker": "USDCOP", "precio": fila["valor"]}))
-        print(clasificar_registro({"ticker": "USDCOP", "precio": float(fila["valor"])}))`;
+fila = {"valor": "3182.99", "unidad": "COP",
+        "vigenciadesde": "2026-10-31T00:00:00.000", "vigenciahasta": "2026-11-03T00:00:00.000"}
+print(clasificar_registro({"ticker": "USDCOP", "precio": fila["valor"]}))
+print(clasificar_registro({"ticker": "USDCOP", "precio": float(fila["valor"])}))`;
 
         const SALIDA_MATCH_TRM = `precio no válido
-        válido: USDCOP a 3182.99`;
+válido: USDCOP a 3182.99`;
 
         const CODIGO_PRIMERA = `import requests
 
-        URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
-        params = {
-            "$where": "vigenciahasta >= '2026-11-01' AND vigenciadesde <= '2026-11-30'",
-            "$order": "vigenciadesde",
-        }
-        respuesta = requests.get(URL, params=params, timeout=10)
+URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
+params = {
+    "$where": "vigenciahasta >= '2026-11-01' AND vigenciadesde <= '2026-11-30'",
+    "$order": "vigenciadesde",
+}
+respuesta = requests.get(URL, params=params, timeout=10)
 
-        print(respuesta.status_code)
-        print(respuesta.headers["Content-Type"])
-        print(respuesta.url)
-        filas = respuesta.json()
-        print(type(filas).__name__, len(filas))
-        print(filas[0])
-        print(type(filas[0]["valor"]).__name__)`;
+print(respuesta.status_code)
+print(respuesta.headers["Content-Type"])
+print(respuesta.url)
+filas = respuesta.json()
+print(type(filas).__name__, len(filas))
+print(filas[0])
+print(type(filas[0]["valor"]).__name__)`;
 
         const SALIDA_PRIMERA = `200
-        application/json;charset=utf-8
-        https://www.datos.gov.co/resource/32sa-8pi3.json?%24where=vigenciahasta+%3E%3D+%272026-11-01%27+AND+vigenciadesde+%3C%3D+%272026-11-30%27&%24order=vigenciadesde
-        list 17
-        {'valor': '3182.99', 'unidad': 'COP', 'vigenciadesde': '2026-10-31T00:00:00.000', 'vigenciahasta': '2026-11-03T00:00:00.000'}
-        str`;
+application/json;charset=utf-8
+https://www.datos.gov.co/resource/32sa-8pi3.json?%24where=vigenciahasta+%3E%3D+%272026-11-01%27+AND+vigenciadesde+%3C%3D+%272026-11-30%27&%24order=vigenciadesde
+list 17
+{'valor': '3182.99', 'unidad': 'COP', 'vigenciadesde': '2026-10-31T00:00:00.000', 'vigenciahasta': '2026-11-03T00:00:00.000'}
+str`;
 
         const CODIGO_ERRORES = `import requests
 
-        URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
-        pruebas = [
-            ("columna que no existe", "GET", URL, {"$where": "precio > 0"}),
-            ("$limit que no es número", "GET", URL, {"$limit": "diez"}),
-            ("conjunto que no existe", "GET", "https://www.datos.gov.co/resource/xxxx-xxxx.json", {}),
-            ("POST al conjunto", "POST", URL, {}),
-        ]
-        for nombre, metodo, url, params in pruebas:
-            r = requests.request(metodo, url, params=params, timeout=10)
-            print(f"{r.status_code}  {nombre}")`;
+URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
+pruebas = [
+    ("columna que no existe", "GET", URL, {"$where": "precio > 0"}),
+    ("$limit que no es número", "GET", URL, {"$limit": "diez"}),
+    ("conjunto que no existe", "GET", "https://www.datos.gov.co/resource/xxxx-xxxx.json", {}),
+    ("POST al conjunto", "POST", URL, {}),
+]
+for nombre, metodo, url, params in pruebas:
+    r = requests.request(metodo, url, params=params, timeout=10)
+    print(f"{r.status_code}  {nombre}")`;
 
         const SALIDA_ERRORES = `400  columna que no existe
-        400  $limit que no es número
-        404  conjunto que no existe
-        403  POST al conjunto`;
+400  $limit que no es número
+404  conjunto que no existe
+403  POST al conjunto`;
 
         const CODIGO_FUENTE = `"""La fuente de datos: la TRM en datos.gov.co (conjunto 32sa-8pi3, CC BY-SA 4.0)."""
-        import json
-        import math
-        from datetime import date
+import json
+import math
+from datetime import date
 
-        import requests
+import requests
 
-        URL_TRM = "https://www.datos.gov.co/resource/32sa-8pi3.json"
-
-
-        def pedir_trm(desde: date, hasta: date, timeout: float = 10.0) -> list[dict]:
-            """Filas de la TRM vigentes algún día entre \`desde\` y \`hasta\`, tal como llegan (texto)."""
-            params = {
-                "$where": f"vigenciahasta >= '{desde.isoformat()}' AND vigenciadesde <= '{hasta.isoformat()}'",
-                "$order": "vigenciadesde",
-            }
-            respuesta = requests.get(URL_TRM, params=params, headers={"Accept": "application/json"}, timeout=timeout)
-            respuesta.raise_for_status()  # 4xx o 5xx: requests.HTTPError, nunca una lista vacía
-            return respuesta.json()
+URL_TRM = "https://www.datos.gov.co/resource/32sa-8pi3.json"
 
 
-        def a_registro(fila: dict) -> dict:
-            """Convierte una fila de la API en un registro con tipos de Python, o lanza ValueError."""
-            try:
-                texto = fila["valor"]
-                desde = date.fromisoformat(fila["vigenciadesde"][:10])
-                hasta = date.fromisoformat(fila["vigenciahasta"][:10])
-            except KeyError as falta:
-                raise ValueError(f"falta el campo {falta}") from None
-            except (TypeError, ValueError):
-                raise ValueError(f"fecha no válida en {fila!r}") from None
-            if not isinstance(texto, (str, int, float)) or isinstance(texto, bool):
-                raise ValueError(f"valor no válido {texto!r}")
-            try:
-                valor = float(texto)
-            except ValueError:
-                raise ValueError(f"valor no numérico {texto!r}") from None
-            if not math.isfinite(valor) or valor <= 0:
-                raise ValueError(f"valor fuera de rango {texto!r}")
-            if desde > hasta:
-                raise ValueError(f"vigencia invertida: {desde} > {hasta}")
-            return {"valor": valor, "desde": desde, "hasta": hasta}`;
+def pedir_trm(desde: date, hasta: date, timeout: float = 10.0) -> list[dict]:
+    """Filas de la TRM vigentes algún día entre \`desde\` y \`hasta\`, tal como llegan (texto)."""
+    params = {
+        "$where": f"vigenciahasta >= '{desde.isoformat()}' AND vigenciadesde <= '{hasta.isoformat()}'",
+        "$order": "vigenciadesde",
+    }
+    respuesta = requests.get(URL_TRM, params=params, headers={"Accept": "application/json"}, timeout=timeout)
+    respuesta.raise_for_status()  # 4xx o 5xx: requests.HTTPError, nunca una lista vacía
+    return respuesta.json()
+
+
+def a_registro(fila: dict) -> dict:
+    """Convierte una fila de la API en un registro con tipos de Python, o lanza ValueError."""
+    try:
+        texto = fila["valor"]
+        desde = date.fromisoformat(fila["vigenciadesde"][:10])
+        hasta = date.fromisoformat(fila["vigenciahasta"][:10])
+    except KeyError as falta:
+        raise ValueError(f"falta el campo {falta}") from None
+    except (TypeError, ValueError):
+        raise ValueError(f"fecha no válida en {fila!r}") from None
+    if not isinstance(texto, (str, int, float)) or isinstance(texto, bool):
+        raise ValueError(f"valor no válido {texto!r}")
+    try:
+        valor = float(texto)
+    except ValueError:
+        raise ValueError(f"valor no numérico {texto!r}") from None
+    if not math.isfinite(valor) or valor <= 0:
+        raise ValueError(f"valor fuera de rango {texto!r}")
+    if desde > hasta:
+        raise ValueError(f"vigencia invertida: {desde} > {hasta}")
+    return {"valor": valor, "desde": desde, "hasta": hasta}`;
 
         const CODIGO_USAR_FUENTE = `import json
-        from fuente import a_registro
+from fuente import a_registro
 
-        with open("trm_2026_11.json", encoding="utf-8") as f:
-            filas = json.load(f)
+with open("trm_2026_11.json", encoding="utf-8") as f:
+    filas = json.load(f)
 
-        registros = [a_registro(fila) for fila in filas]
-        print(len(registros), "registros")
-        print(registros[0])
+registros = [a_registro(fila) for fila in filas]
+print(len(registros), "registros")
+print(registros[0])
 
-        malas = [
-            {"vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
-            {"valor": "3.235,59", "vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
-            {"valor": "0", "vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
-            {"valor": "3235.59", "vigenciadesde": "2026-11-05T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
-        ]
-        for fila in malas:
-            try:
-                a_registro(fila)
-            except ValueError as error:
-                print("Rechazada:", error)`;
+malas = [
+    {"vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
+    {"valor": "3.235,59", "vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
+    {"valor": "0", "vigenciadesde": "2026-11-04T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
+    {"valor": "3235.59", "vigenciadesde": "2026-11-05T00:00:00.000", "vigenciahasta": "2026-11-04T00:00:00.000"},
+]
+for fila in malas:
+    try:
+        a_registro(fila)
+    except ValueError as error:
+        print("Rechazada:", error)`;
 
         const SALIDA_USAR_FUENTE = `17 registros
-        {'valor': 3182.99, 'desde': datetime.date(2026, 10, 31), 'hasta': datetime.date(2026, 11, 3)}
-        Rechazada: falta el campo 'valor'
-        Rechazada: valor no numérico '3.235,59'
-        Rechazada: valor fuera de rango '0'
-        Rechazada: vigencia invertida: 2026-11-05 > 2026-11-04`;
+{'valor': 3182.99, 'desde': datetime.date(2026, 10, 31), 'hasta': datetime.date(2026, 11, 3)}
+Rechazada: falta el campo 'valor'
+Rechazada: valor no numérico '3.235,59'
+Rechazada: valor fuera de rango '0'
+Rechazada: vigencia invertida: 2026-11-05 > 2026-11-04`;
 
         const CODIGO_CEROS = `import json
-        from datetime import date, timedelta
-        from fuente import a_registro
+from datetime import date, timedelta
+from fuente import a_registro
 
-        with open("trm_2026_11.json", encoding="utf-8") as f:
-            registros = [a_registro(fila) for fila in json.load(f)]
+with open("trm_2026_11.json", encoding="utf-8") as f:
+    registros = [a_registro(fila) for fila in json.load(f)]
 
-        # La TRM de cada día de noviembre, según el intervalo de vigencia de cada fila
-        dias = [date(2026, 11, 1) + timedelta(d) for d in range(30)]
-        vigente = {d: r["valor"] for r in registros for d in dias if r["desde"] <= d <= r["hasta"]}
-        print(len(vigente), "días con TRM vigente")
+# La TRM de cada día de noviembre, según el intervalo de vigencia de cada fila
+dias = [date(2026, 11, 1) + timedelta(d) for d in range(30)]
+vigente = {d: r["valor"] for r in registros for d in dias if r["desde"] <= d <= r["hasta"]}
+print(len(vigente), "días con TRM vigente")
 
-        # Error frecuente: tomar solo las fechas de inicio y rellenar el resto con 0
-        inicio = {r["desde"]: r["valor"] for r in registros}
-        con_ceros = [inicio.get(d, 0.0) for d in dias]
-        print(sum(1 for v in con_ceros if v == 0.0), "días quedan en 0")
-        print(f"media con vigencias: {sum(vigente.values()) / len(vigente):,.2f}")
-        print(f"media con ceros:     {sum(con_ceros) / len(con_ceros):,.2f}")`;
+# Error frecuente: tomar solo las fechas de inicio y rellenar el resto con 0
+inicio = {r["desde"]: r["valor"] for r in registros}
+con_ceros = [inicio.get(d, 0.0) for d in dias]
+print(sum(1 for v in con_ceros if v == 0.0), "días quedan en 0")
+print(f"media con vigencias: {sum(vigente.values()) / len(vigente):,.2f}")
+print(f"media con ceros:     {sum(con_ceros) / len(con_ceros):,.2f}")`;
 
         const SALIDA_CEROS = `30 días con TRM vigente
-        14 días quedan en 0
-        media con vigencias: 3,355.76
-        media con ceros:     1,794.98`;
+14 días quedan en 0
+media con vigencias: 3,355.76
+media con ceros:     1,794.98`;
 
         const CODIGO_JSON = `import json
-        from datetime import date
+from datetime import date
 
-        registro = {"valor": 3182.99, "desde": date(2026, 10, 31), "hasta": date(2026, 11, 3)}
-        try:
-            json.dumps(registro)
-        except TypeError as error:
-            print("TypeError:", error)
+registro = {"valor": 3182.99, "desde": date(2026, 10, 31), "hasta": date(2026, 11, 3)}
+try:
+    json.dumps(registro)
+except TypeError as error:
+    print("TypeError:", error)
 
-        texto = json.dumps({"valor": 3182.99, "desde": "2026-10-31", "rango": (1, 2), 7: "siete"})
-        print(texto)
-        print(json.loads(texto))`;
+texto = json.dumps({"valor": 3182.99, "desde": "2026-10-31", "rango": (1, 2), 7: "siete"})
+print(texto)
+print(json.loads(texto))`;
 
         const SALIDA_JSON = `TypeError: Object of type date is not JSON serializable
-        {"valor": 3182.99, "desde": "2026-10-31", "rango": [1, 2], "7": "siete"}
-        {'valor': 3182.99, 'desde': '2026-10-31', 'rango': [1, 2], '7': 'siete'}`;
+{"valor": 3182.99, "desde": "2026-10-31", "rango": [1, 2], "7": "siete"}
+{'valor': 3182.99, 'desde': '2026-10-31', 'rango': [1, 2], '7': 'siete'}`;
 
         const CODIGO_SERIALIZAR = `def serializar(registros: list[dict]) -> str:
-            """Registros a texto JSON. Las fechas viajan como texto ISO 8601."""
-            return json.dumps(
-                [{"valor": r["valor"], "desde": r["desde"].isoformat(), "hasta": r["hasta"].isoformat()} for r in registros],
-                ensure_ascii=False,
-            )
+    """Registros a texto JSON. Las fechas viajan como texto ISO 8601."""
+    return json.dumps(
+        [{"valor": r["valor"], "desde": r["desde"].isoformat(), "hasta": r["hasta"].isoformat()} for r in registros],
+        ensure_ascii=False,
+    )
 
 
-        def deserializar(texto: str) -> list[dict]:
-            """Texto JSON a registros, reconstruyendo las fechas."""
-            return [
-                {"valor": float(r["valor"]), "desde": date.fromisoformat(r["desde"]), "hasta": date.fromisoformat(r["hasta"])}
-                for r in json.loads(texto)
-            ]`;
+def deserializar(texto: str) -> list[dict]:
+    """Texto JSON a registros, reconstruyendo las fechas."""
+    return [
+        {"valor": float(r["valor"]), "desde": date.fromisoformat(r["desde"]), "hasta": date.fromisoformat(r["hasta"])}
+        for r in json.loads(texto)
+    ]`;
 
         const CODIGO_PICKLE = `import pickle
-        from datetime import date
+from datetime import date
 
-        registro = {"valor": 3182.99, "desde": date(2026, 10, 31)}
-        datos = pickle.dumps(registro)
-        print(pickle.DEFAULT_PROTOCOL, datos[:2])
-        print(pickle.loads(datos) == registro)
+registro = {"valor": 3182.99, "desde": date(2026, 10, 31)}
+datos = pickle.dumps(registro)
+print(pickle.DEFAULT_PROTOCOL, datos[:2])
+print(pickle.loads(datos) == registro)
 
-        try:
-            pickle.dumps(lambda x: x * 2)
-        except (pickle.PicklingError, AttributeError) as error:
-            print(type(error).__name__)`;
+try:
+    pickle.dumps(lambda x: x * 2)
+except (pickle.PicklingError, AttributeError) as error:
+    print(type(error).__name__)`;
 
         const SALIDA_PICKLE = `5 b'\\x80\\x05'
-        True
-        PicklingError`;
+True
+PicklingError`;
 
         const CODIGO_PRUEBA = `"""Pruebas de la fuente. Ninguna usa la red: requests.get se sustituye por una respuesta falsa."""
-        import json
-        import pathlib
-        from datetime import date
+import json
+import pathlib
+from datetime import date
 
-        import pytest
-        import requests
+import pytest
+import requests
 
-        import fuente
+import fuente
 
-        MUESTRA = pathlib.Path(__file__).parent / "datos" / "trm_2026_11.json"
-
-
-        class RespuestaFalsa:
-            def __init__(self, cuerpo, estado=200):
-                self.cuerpo, self.status_code = cuerpo, estado
-
-            def json(self):
-                return self.cuerpo
-
-            def raise_for_status(self):
-                if self.status_code >= 400:
-                    raise requests.HTTPError(f"{self.status_code}")
+MUESTRA = pathlib.Path(__file__).parent / "datos" / "trm_2026_11.json"
 
 
-        def test_pedir_trm_no_esconde_un_error(monkeypatch):
-            monkeypatch.setattr(fuente.requests, "get", lambda *a, **k: RespuestaFalsa({"code": "dataset.missing"}, 404))
-            with pytest.raises(requests.HTTPError):
-                fuente.pedir_trm(date(2026, 11, 1), date(2026, 11, 30))
+class RespuestaFalsa:
+    def __init__(self, cuerpo, estado=200):
+        self.cuerpo, self.status_code = cuerpo, estado
+
+    def json(self):
+        return self.cuerpo
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}")
 
 
-        def test_a_registro_sobre_la_muestra():
-            filas = json.loads(MUESTRA.read_text(encoding="utf-8"))
-            registros = [fuente.a_registro(f) for f in filas]
-            assert len(registros) == 17
-            assert registros[0] == {"valor": 3182.99, "desde": date(2026, 10, 31), "hasta": date(2026, 11, 3)}`;
+def test_pedir_trm_no_esconde_un_error(monkeypatch):
+    monkeypatch.setattr(fuente.requests, "get", lambda *a, **k: RespuestaFalsa({"code": "dataset.missing"}, 404))
+    with pytest.raises(requests.HTTPError):
+        fuente.pedir_trm(date(2026, 11, 1), date(2026, 11, 30))
+
+
+def test_a_registro_sobre_la_muestra():
+    filas = json.loads(MUESTRA.read_text(encoding="utf-8"))
+    registros = [fuente.a_registro(f) for f in filas]
+    assert len(registros) == 17
+    assert registros[0] == {"valor": 3182.99, "desde": date(2026, 10, 31), "hasta": date(2026, 11, 3)}`;
 
         const CODIGO_FUNCIONES = `def rendimiento(anterior: float, actual: float) -> float:
-            """Rendimiento simple entre dos valores consecutivos."""
-            return actual / anterior - 1
+    """Rendimiento simple entre dos valores consecutivos."""
+    return actual / anterior - 1
 
 
-        def en_rango(valor: float, minimo: float = 0.0, maximo: float = float("inf")) -> bool:
-            """¿Está el valor dentro del rango? Los límites tienen valor por defecto."""
-            return minimo < valor < maximo
+def en_rango(valor: float, minimo: float = 0.0, maximo: float = float("inf")) -> bool:
+    """¿Está el valor dentro del rango? Los límites tienen valor por defecto."""
+    return minimo < valor < maximo
 
 
-        print(round(rendimiento(3182.99, 3235.59), 4))
-        print(en_rango(3235.59), en_rango(0.0), en_rango(5000.0, maximo=4000.0))`;
+print(round(rendimiento(3182.99, 3235.59), 4))
+print(en_rango(3235.59), en_rango(0.0), en_rango(5000.0, maximo=4000.0))`;
 
         const SALIDA_FUNCIONES = `0.0165
-        True False False`;
+True False False`;
 
         /* ------------------------------------------------------------ Figuras */
 
