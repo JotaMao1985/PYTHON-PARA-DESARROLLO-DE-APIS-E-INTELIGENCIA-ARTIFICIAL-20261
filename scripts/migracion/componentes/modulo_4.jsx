@@ -467,7 +467,7 @@ const FiguraTextoModelo = () => {
                 <line x1="432" y1="105" x2="446" y2="105" stroke="#3D008D" strokeWidth="1.5" markerEnd="url(#flecha-m4)" />
                 <text x="440" y="20" fontSize="10.5" textAnchor="middle" fill="#3D008D" fontFamily="monospace">model_dump</text>
             </svg></div>
-            <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 1. La primera fila de noviembre: de texto a modelo, y del modelo a algo que se puede enviar.</figcaption>
+            <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 1. La primera fila de la muestra de noviembre (vigente desde el 31 de octubre): de texto a modelo, y del modelo a algo que se puede enviar.</figcaption>
             <Fuente propia>de la ejecución de las secciones 2 y 6, con datos de <Cita k='sfc-trm-datos' loc='conjunto 32sa-8pi3' narrativa /></Fuente>
         </figure>
     );
@@ -520,8 +520,8 @@ const FlujoValidacion422 = () => (
         <Pipeline steps={[
             { num: 1, title: 'Llega el cuerpo', desc: 'Si no es JSON válido, el error es json_invalid. FastAPI también responde 422.' },
             { num: 2, title: 'El modelo valida', desc: 'Tipos, restricciones como gt=0 y tus validadores, campo por campo.' },
-            { num: 3, title: 'ValidationError', desc: 'Una sola excepción con todos los errores: type, loc, msg, input y, a veces, ctx.' },
-            { num: 4, title: 'Respuesta 422', desc: 'FastAPI pone esa lista en {"detail": [...]}, con "body" al inicio de cada loc.' },
+            { num: 3, title: 'ValidationError', desc: 'Una sola excepción con todos los errores: type, loc, msg, input, url y, a veces, ctx.' },
+            { num: 4, title: 'Respuesta 422', desc: 'FastAPI pone esa lista en {"detail": [...]}, sin url y con "body" al inicio de cada loc.' },
         ]} />
         <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. Lo que recorre un dato malo, de la petición a la respuesta.</figcaption>
         <Fuente propia>con base en <Cita k='pydantic-doc-error-handling' loc='introducción' narrativa /> y en la ejecución de la sección 7 con FastAPI 0.165.2</Fuente>
@@ -600,7 +600,7 @@ const ModeloSection = () => (
         </Box>
 
         <h3>¿Qué convierte el modo laxo?</h3>
-        <p>Por defecto, Pydantic trabaja en <strong>modo laxo</strong>: si puede convertir un valor al tipo del campo, lo convierte. Para un <code>float</code>, un texto se acepta si es un número válido, con espacios al inicio o al final y con guiones bajos <Cita k='pydantic-doc-conversion' loc='tabla de float' />.</p>
+        <p>Por defecto, Pydantic trabaja en <strong>modo laxo</strong>: si puede convertir un valor al tipo del campo, lo convierte. Para un <code>float</code>, un texto se acepta si es un número válido, con espacios al inicio o al final, o con guiones bajos <Cita k='pydantic-doc-conversion' loc='tabla de float' />.</p>
         <CodeBlock title="predice.py" lang="python" code={CODIGO_PREDICE} />
         <Ejercicio tipo="E2"><MCQ
             pregunta={<>Antes de abrir la salida: con el modelo de arriba, ¿qué pasa con <code>True</code> y con <code>"3.235,59"</code>?</>}
@@ -619,7 +619,7 @@ const ModeloSection = () => (
 
 const EstrictoSection = () => (
     <div className="prose-lp">
-        <p>Convertir es útil casi siempre: en parámetros de una URL, en encabezados HTTP o en variables de entorno todo llega como texto. Pero a veces prefieres un error a una conversión. Para eso está el <strong>modo estricto</strong>: Pydantic deja de convertir y protesta si el dato no es del tipo correcto <Cita k='pydantic-doc-strict' loc='introducción' />. Se puede pedir en una sola llamada:</p>
+        <p>Convertir es útil en muchos casos: en parámetros de una URL, en encabezados HTTP o en variables de entorno todo llega como texto. Pero a veces prefieres un error a una conversión. Para eso está el <strong>modo estricto</strong>: Pydantic se vuelve mucho menos permisivo y, casi siempre, solo acepta valores que ya son del tipo del campo; si no, protesta <Cita k='pydantic-doc-strict' loc='introducción' />. Se puede pedir en una sola llamada:</p>
         <CodeBlock title="estricto.py" lang="python" code={CODIGO_ESTRICTO} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_ESTRICTO} />) }]} />
         <p>En modo estricto, el modelo <strong>rechaza la fila de la propia API</strong>: el valor es un texto, no un <code>float</code>, y las fechas también son texto. Es lo que viste en la semana 2: esta API manda los números como texto. Por eso <code>trm-api</code> trabaja en modo laxo y pone las restricciones donde importan (<code>gt=0</code>, finito, las fechas en orden).</p>
@@ -733,7 +733,7 @@ const ValidadoresSection = () => (
         />
 
         <h3>La configuración del modelo</h3>
-        <p><code>model_config = ConfigDict(frozen=True)</code> vuelve inmutable la observación, como en el capítulo 3: asignar a un campo lanza un error de validación <code>frozen_instance</code>. Además, un modelo con <code>frozen</code> tiene <code>__hash__</code>, así que las observaciones se pueden guardar en un conjunto <Cita k='pydantic-doc-config' loc='frozen' />. Es lo que muestran las dos últimas líneas de la salida.</p>
+        <p><code>model_config = ConfigDict(frozen=True)</code> vuelve inmutable la observación, como en el capítulo 3: asignar a un campo lanza un error de validación <code>frozen_instance</code>. Además, un modelo con <code>frozen</code> tiene <code>__hash__</code> y, como sus campos (un <code>float</code> y dos <code>date</code>) son hashables, las observaciones se pueden guardar en un conjunto <Cita k='pydantic-doc-config' loc='frozen' />. Es lo que muestran las dos últimas líneas de la salida.</p>
         <p>Si el modelo no es inmutable, hay otra cosa que saber: <strong>Pydantic valida al crear el objeto, no al cambiarlo.</strong> <code>validate_assignment</code> está apagado por defecto <Cita k='pydantic-doc-config' loc='validate_assignment' />:</p>
         <CodeBlock title="asignacion.py" lang="python" code={CODIGO_ASIGNACION} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_ASIGNACION} />) }]} />
@@ -755,7 +755,7 @@ const SerializacionSection = () => (
         <CodeBlock title="serializar.py" lang="python" code={CODIGO_SERIALIZAR} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_SERIALIZAR} />) }]} />
         <ul>
-            <li><strong><code>model_dump()</code></strong> devuelve un diccionario de Python, con las fechas como <code>date</code>. Con <code>mode="json"</code>, el diccionario solo lleva tipos que JSON entiende: las fechas pasan a texto <Cita k='pydantic-doc-serialization' loc='introducción a model_dump' />.</li>
+            <li><strong><code>model_dump()</code></strong> devuelve un diccionario de Python; con <code>mode="json"</code>, el diccionario solo lleva tipos que JSON entiende <Cita k='pydantic-doc-serialization' loc='Serializing data, Python mode' />. En la salida de arriba lo ves con las fechas: salen como <code>date</code> y, con <code>mode="json"</code>, como texto.</li>
             <li><strong><code>model_dump_json()</code></strong> va directo a un texto JSON <Cita k='pydantic-doc-serialization' loc='«JSON mode»' />.</li>
             <li><strong><code>model_validate_json()</code></strong> hace el camino inverso: valida un texto JSON sin pasar por <code>json.loads</code>. Pydantic trae su propio lector de JSON <Cita k='pydantic-doc-json' loc='«Json Parsing»' />, y para un cuerpo JSON suele ser más rápido que leerlo primero como diccionario <Cita k='pydantic-doc-models' loc='«Validating data»' />.</li>
         </ul>

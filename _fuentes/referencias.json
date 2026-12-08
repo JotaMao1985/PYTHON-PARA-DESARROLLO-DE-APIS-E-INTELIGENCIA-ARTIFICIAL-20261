@@ -1445,6 +1445,50 @@
     "language": "en"
   },
   {
+    "id": "pandas-doc-basics",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pandas development team"
+      }
+    ],
+    "title": "Essential basic functionality",
+    "container-title": "pandas documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pandas.pydata.org/docs/user_guide/basics.html",
+    "language": "en"
+  },
+  {
+    "id": "pandas-doc-missing",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pandas development team"
+      }
+    ],
+    "title": "Working with missing data",
+    "container-title": "pandas documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+    "language": "en"
+  },
+  {
     "id": "pedregosa2011scikitlearn",
     "type": "article-journal",
     "author": [
@@ -2187,6 +2231,72 @@
     "language": "en"
   },
   {
+    "id": "pydantic-doc-alias",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Alias",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/alias/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-config",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Configuration",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/api/pydantic/config/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-conversion",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Conversion table",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/conversion_table/",
+    "language": "en"
+  },
+  {
     "id": "pydantic-doc-dataclasses",
     "type": "webpage",
     "author": [
@@ -2206,6 +2316,28 @@
       ]
     },
     "URL": "https://pydantic.dev/docs/validation/latest/concepts/dataclasses/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-error-handling",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Error handling",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/errors/errors/",
     "language": "en"
   },
   {
@@ -2253,6 +2385,94 @@
     "language": "en"
   },
   {
+    "id": "pydantic-doc-json",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "JSON",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/json/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-json-schema",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "JSON Schema",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/json_schema/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-models",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Models",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/models/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-serialization",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Serialization",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/serialization/",
+    "language": "en"
+  },
+  {
     "id": "pydantic-doc-strict",
     "type": "webpage",
     "author": [
@@ -2272,6 +2492,28 @@
       ]
     },
     "URL": "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/",
+    "language": "en"
+  },
+  {
+    "id": "pydantic-doc-type-adapter",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Type adapter",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/type_adapter/",
     "language": "en"
   },
   {
@@ -2673,6 +2915,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/howto/logging.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-math",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">math</span> — Mathematical functions",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/math.html",
     "language": "en"
   },
   {
