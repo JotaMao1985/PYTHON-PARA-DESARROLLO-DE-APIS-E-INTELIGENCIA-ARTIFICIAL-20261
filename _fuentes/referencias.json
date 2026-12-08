@@ -336,6 +336,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-additional-responses",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Additional Responses in OpenAPI",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/additional-responses/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-async",
     "type": "webpage",
     "author": [
@@ -356,6 +379,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/async/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-bigger-apps",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Bigger Applications - Multiple Files",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
     "language": "en"
   },
   {
@@ -405,6 +451,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-extra-models",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Extra Models",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/extra-models/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-first-steps",
     "type": "webpage",
     "author": [
@@ -428,6 +497,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-metadata",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Metadata and Docs URLs",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/metadata/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-nested",
     "type": "webpage",
     "author": [
@@ -448,6 +540,52 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-path-config",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Path Operation Configuration",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-path-params",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Path Parameters",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/path-params/",
     "language": "en"
   },
   {
@@ -494,6 +632,75 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-response-headers",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Response Headers",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/response-headers/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-response-model",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Response Model - Return Type",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-status-code",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Response Status Code",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/response-status-code/",
     "language": "en"
   },
   {
@@ -1277,6 +1484,41 @@
     "language": "en"
   },
   {
+    "id": "jpmorgan1996",
+    "type": "report",
+    "author": [
+      {
+        "literal": "J.P. Morgan"
+      },
+      {
+        "literal": "Reuters"
+      }
+    ],
+    "title": "RiskMetrics: Technical document",
+    "publisher": "Morgan Guaranty Trust Company",
+    "publisher-place": "New York",
+    "issued": {
+      "date-parts": [
+        [
+          "1996",
+          12,
+          17
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          11,
+          11
+        ]
+      ]
+    },
+    "URL": "https://www.msci.com/research-and-insights/paper/1996-riskmetrics-technical-document",
+    "language": "en"
+  },
+  {
     "id": "little2019statistical",
     "type": "book",
     "author": [
@@ -1561,6 +1803,28 @@
     "number": "RFC 9457",
     "DOI": "10.17487/RFC9457",
     "URL": "https://doi.org/10.17487/RFC9457",
+    "language": "en"
+  },
+  {
+    "id": "numpy-doc-quantile",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "title": "numpy.quantile",
+    "container-title": "NumPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://numpy.org/doc/stable/reference/generated/numpy.quantile.html",
     "language": "en"
   },
   {
@@ -3626,6 +3890,28 @@
       ]
     },
     "URL": "https://realpython.com/fastapi-python-web-apis/",
+    "language": "en"
+  },
+  {
+    "id": "redoc-readme",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Redocly"
+      }
+    ],
+    "title": "Redoc",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://github.com/Redocly/redoc",
     "language": "en"
   },
   {
