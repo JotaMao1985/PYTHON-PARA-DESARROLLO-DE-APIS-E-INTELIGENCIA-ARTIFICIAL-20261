@@ -3391,7 +3391,7 @@ with servidor(["uvicorn", "rutas_pool:app", "--port", "8806"], 8806) as base:
                 <ChartFrame
                         id="chart-m5-cronograma"
                         height="chart-h-320"
-                        fuente={<Fuente propia>ejecución de <code>cronograma.py</code> el 2026-12-08: una corrida, Python 3.14.4, Apple M4 Pro</Fuente>}
+                        fuente={<Fuente propia>a partir de la ejecución de <code>cronograma.py</code> el 2026-12-08: una corrida, Python 3.14.4, Apple M4 Pro</Fuente>}
                         caption="Figura 2. Diez peticiones a /resumen lanzadas a la vez. Cada barra va de cuando sale una petición a cuando llega su respuesta. En Flask, cada petición tarda 0,5 s (dos esperas, una tras otra); en FastAPI, 0,3 s (las dos esperas a la vez)." />
             );
         };
@@ -3428,7 +3428,7 @@ with servidor(["uvicorn", "rutas_pool:app", "--port", "8806"], 8806) as base:
                     <text x="475" y="171" fontSize="10" textAnchor="middle" fill="#4b5563">dentro de un contenedor de Docker (semana 11) · sin --reload</text>
                 </svg></div>
                 <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. El mismo servidor y la misma aplicación; cambian el comando y quién llega.</figcaption>
-                <Fuente propia>esquema del curso; el comando de abajo es el <code>CMD</code> del Dockerfile del capítulo 11</Fuente>
+                <Fuente propia>según el plan del curso; el comando de abajo es el <code>CMD</code> del Dockerfile del capítulo 11</Fuente>
             </figure>
         );
 
@@ -3491,7 +3491,7 @@ with servidor(["uvicorn", "rutas_pool:app", "--port", "8806"], 8806) as base:
                 <p>Nadie escribe así un servicio: de eso se encarga un marco como Flask. Pero no lo olvides, porque la variable <code>app</code> que en la sección 3 le vas a pasar a uvicorn cumple este mismo papel.</p>
 
                 <h3>ASGI: la misma idea, asíncrona</h3>
-                <p>Una aplicación WSGI es una sola función síncrona que recibe una petición y devuelve una respuesta, y así no caben las conexiones largas, como las de WebSocket <Cita k='asgi-doc-intro' loc='«What’s wrong with WSGI?»' />. ASGI se presenta como la sucesora espiritual de WSGI <Cita k='asgi-doc-intro' loc='introducción' />: la aplicación es una sola función <strong>asíncrona</strong> que recibe tres cosas, <code>scope</code> (los datos de la conexión), <code>receive</code> y <code>send</code> <Cita k='asgi-doc-intro' loc='«How does ASGI work?»' />. Qué significa «asíncrona» y por qué importa es el tema de la sección 6.</p>
+                <p>Una aplicación WSGI es un solo objeto llamable y síncrono que recibe una petición y devuelve una respuesta, y así no caben las conexiones largas, como las de WebSocket <Cita k='asgi-doc-intro' loc='«What’s wrong with WSGI?»' />. ASGI se presenta como la sucesora espiritual de WSGI <Cita k='asgi-doc-intro' loc='introducción' />: la aplicación es un solo objeto llamable <strong>asíncrono</strong> (en su forma más simple, una función con <code>async def</code>) que recibe tres cosas, <code>scope</code> (los datos de la conexión), <code>receive</code> y <code>send</code> <Cita k='asgi-doc-intro' loc='«How does ASGI work?»' />. Qué significa «asíncrona» y por qué importa es el tema de la sección 6.</p>
 
                 <h3>Quién es quién en este curso</h3>
                 <table>
@@ -3541,7 +3541,7 @@ app = FastAPI()`} />
                         <tr><td><code>main</code></td><td>El <strong>módulo</strong> donde vive la aplicación: <code>main.py</code> sin la extensión, como lo escribirías en un <code>import</code>.</td></tr>
                         <tr><td><code>:</code></td><td>Separa <em>dónde</em> vive el objeto de <em>cómo se llama</em>: uvicorn espera la aplicación con la forma <code>&lt;módulo&gt;:&lt;atributo&gt;</code> <Cita k='uvicorn-doc-settings' loc='«Application»' />.</td></tr>
                         <tr><td><code>app</code></td><td>El nombre exacto de la variable dentro de ese módulo. Si escribiste <code>api = FastAPI()</code>, aquí va <code>api</code>.</td></tr>
-                        <tr><td><code>--reload</code></td><td>Vigila los archivos y reinicia el servidor cuando guardas un cambio <Cita k='uvicorn-doc-settings' loc='--reload' />. Es para trabajar en tu máquina: la documentación de uvicorn lo recomienda para el desarrollo local <Cita k='uvicorn-doc-deployment' loc='introducción' />.</td></tr>
+                        <tr><td><code>--reload</code></td><td>Vigila los archivos <code>.py</code> de la carpeta y reinicia el servidor cuando guardas un cambio <Cita k='uvicorn-doc-settings' loc='--reload' />. Es para trabajar en tu máquina: la documentación de uvicorn lo recomienda para el desarrollo local <Cita k='uvicorn-doc-deployment' loc='introducción' />.</td></tr>
                     </tbody>
                 </table>
                 <Fuente propia>con base en las fuentes citadas en la tabla</Fuente>
@@ -3566,7 +3566,7 @@ uvicorn app.main:app --reload`} />
                         <tr><td><code>http://127.0.0.1:8000/redoc</code></td><td>Otra documentación, hecha con ReDoc <Cita k='fastapi-doc-first-steps' loc='«Alternative API docs»' />.</td></tr>
                     </tbody>
                 </table>
-                <Fuente propia>ejecución del 2026-12-08 con fastapi 0.165.2 y uvicorn 0.56.0; las dos documentaciones, según las fuentes citadas</Fuente>
+                <Fuente propia>a partir de la ejecución del 2026-12-08 con fastapi 0.165.2 y uvicorn 0.56.0; las dos documentaciones, según las fuentes citadas</Fuente>
                 <p>Y lo mismo desde la terminal, con el <code>curl</code> de la semana 2. La primera terminal está ocupada por el servidor, así que esto va en una <strong>segunda</strong>:</p>
                 <CodeBlock title="Terminal" lang="shell" code={`curl http://127.0.0.1:8000/health
 # {"status":"ok"}`} />
@@ -3601,7 +3601,7 @@ uvicorn app.main:app --reload`} />
                         <tr><td><code>ModuleNotFoundError: No module named 'fastapi'</code></td><td>Python corre en un entorno donde FastAPI no está instalado. Casi siempre es el entorno virtual sin activar.</td><td>Actívalo y repite el <code>pip install</code>. Si no ves el nombre del entorno al inicio del <em>prompt</em>, no está activo.</td></tr>
                     </tbody>
                 </table>
-                <Fuente propia>ejecución del 2026-12-08 en macOS con uvicorn 0.56.0</Fuente>
+                <Fuente propia>a partir de la ejecución del 2026-12-08 en macOS con uvicorn 0.56.0</Fuente>
                 <Box type="danger" label="Y un quinto que no da ningún mensaje">
                     <p className="mb-0"><code>python main.py</code>. No sale ningún error y no hay servidor. De ahí una regla para todo el semestre: <strong>si la terminal te devuelve el <em>prompt</em>, no hay servidor; si se queda ocupada, sí lo hay</strong>.</p>
                 </Box>
@@ -3700,7 +3700,7 @@ uvicorn app.main:app --reload`} />
                 <h3>Cuando el cliente se equivoca: 422</h3>
                 <CodeBlock title="demo_422.py" lang="python" code={CODIGO_422} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_422} />) }]} />
-                <p>Los tres primeros los escribe FastAPI solo, con el formato de la semana 4. Fíjate en <code>loc</code>: ahora empieza con <code>"query"</code>, no con <code>"body"</code>, porque el error está en los parámetros de consulta. El rango invertido tiene <code>loc</code> <code>["query"]</code> a secas, porque la regla es de todo el modelo, no de un campo. El 422 corresponde a un contenido que el servidor entiende pero no puede procesar <Cita k='fielding2022semantics' loc='§15.5.21' />.</p>
+                <p>Los tres primeros los escribe FastAPI solo, con el formato de la semana 4. Fíjate en <code>loc</code>: ahora empieza con <code>"query"</code>, no con <code>"body"</code>, porque el error está en los parámetros de consulta. El rango invertido tiene <code>loc</code> <code>["query"]</code> a secas, porque la regla es de todo el modelo, no de un campo. En el RFC 9110, el 422 corresponde a un contenido de la petición cuyo tipo y sintaxis el servidor entiende, pero que no puede procesar <Cita k='fielding2022semantics' loc='§15.5.21' />; FastAPI usa el mismo código para los parámetros de consulta que no pasan la validación.</p>
                 <p>El cuarto lo escribe <code>trm-api</code> a mano, con <code>HTTPException</code>: el rango es válido, pero con una sola observación no hay ningún rendimiento que calcular. Por eso el <code>detail</code> es un texto y no una lista.</p>
 
                 <Ejercicio tipo="E8"><MCQ
@@ -3715,7 +3715,7 @@ uvicorn app.main:app --reload`} />
                 /></Ejercicio>
 
                 <h3>Cuando la que falla es la fuente: 502</h3>
-                <p>Si datos.gov.co no responde o manda un dato que no pasa el modelo, la culpa no es del cliente, y un 422 lo confundiría. <code>serie_o_502</code> responde 502, el código para un servidor que, actuando como intermediario, recibió una respuesta inválida del servidor al que consultó <Cita k='fielding2022semantics' loc='§15.6.3' />. Eso es <code>trm-api</code> frente a datos.gov.co:</p>
+                <p>Si datos.gov.co no responde o manda un dato que no pasa el modelo, la culpa no es del cliente, y un 422 lo confundiría. <code>serie_o_502</code> responde 502, el código para un servidor que, actuando como intermediario, recibió una respuesta inválida del servidor al que consultó <Cita k='fielding2022semantics' loc='§15.6.3' />; el RFC define el 504 para cuando ese servidor no responde a tiempo <Cita k='fielding2022semantics' loc='§15.6.5' />, y <code>trm-api</code> usa el 502 para cualquier fallo de la fuente. Eso es <code>trm-api</code> frente a datos.gov.co:</p>
                 <CodeBlock title="demo_502.py" lang="python" code={CODIGO_502} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_502} />) }]} />
                 <p>Y si la fuente responde pero no hay ninguna observación en los últimos 15 días, <code>/trm/ultima</code> responde 404: el servidor no encontró nada que mostrar para lo que se pidió <Cita k='fielding2022semantics' loc='§15.5.5' />.</p>
@@ -3757,7 +3757,7 @@ uvicorn app.main:app --reload`} />
                 <p>Nada de esto es imposible en Flask: escribes la validación a mano. La diferencia es de punto de partida. En FastAPI, el tipo del parámetro <strong>es</strong> la validación, y además queda publicado en el esquema.</p>
 
                 <h3>¿Y <code>async</code> en Flask?</h3>
-                <p>Flask acepta vistas con <code>async def</code> desde su versión 2.0, pero sigue siendo una aplicación WSGI: cada petición ocupa un worker, aunque la vista sea asíncrona, y el número de peticiones que puede atender a la vez no cambia <Cita k='flask-doc-async' loc='introducción y «Performance»' />. La sección 6 mide qué significa eso.</p>
+                <p>Flask acepta vistas con <code>async def</code> desde su versión 2.0, si se instala con el extra async (<code>pip install "flask[async]"</code>), pero sigue siendo una aplicación WSGI: cada petición ocupa un worker, aunque la vista sea asíncrona, y el número de peticiones que puede atender a la vez no cambia <Cita k='flask-doc-async' loc='introducción y «Performance»' />. La sección 6 mide qué significa eso.</p>
             </div>
         );
 
@@ -3849,7 +3849,7 @@ uvicorn app.main:app --reload`} />
                         <tr><td>No espera, pero el cálculo es pesado</td><td><code>async def</code> y <code>run_in_executor</code> con un grupo de procesos</td><td>Un bootstrap, un modelo grande</td></tr>
                     </tbody>
                 </table>
-                <Fuente propia>regla armada con base en <Cita k='fastapi-doc-async' loc='«In a hurry?» y «Path operation functions»' narrativa /> y <Cita k='python-doc-asyncio-eventloop' loc='«Executing code in thread or process pools»' narrativa /></Fuente>
+                <Fuente propia>con base en la regla de <Cita k='fastapi-doc-async' loc='«In a hurry?» y «Path operation functions»' narrativa /> y en <Cita k='python-doc-asyncio-eventloop' loc='«Executing code in thread or process pools»' narrativa /></Fuente>
                 <p>Si no sabes en cuál estás, la documentación de FastAPI dice que uses <code>def</code> <Cita k='fastapi-doc-async' loc='«In a hurry?»' />: equivocarse por ese lado cuesta un hilo, y por el otro, el servicio entero.</p>
 
                 <Emparejamiento
