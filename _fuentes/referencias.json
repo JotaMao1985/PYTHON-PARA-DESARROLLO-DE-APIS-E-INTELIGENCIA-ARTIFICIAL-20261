@@ -31,6 +31,28 @@
     "URL": "https://alembic.sqlalchemy.org"
   },
   {
+    "id": "asgi-doc-intro",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "ASGI Team"
+      }
+    ],
+    "title": "Introduction",
+    "container-title": "ASGI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://asgi.readthedocs.io/en/latest/introduction.html",
+    "language": "en"
+  },
+  {
     "id": "bray2017json",
     "type": "report",
     "author": [
@@ -314,6 +336,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-async",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Concurrency and async / await",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/async/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-body",
     "type": "webpage",
     "author": [
@@ -360,6 +405,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-first-steps",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "First Steps",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-nested",
     "type": "webpage",
     "author": [
@@ -380,6 +448,52 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-query-models",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Query Parameter Models",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/query-param-models/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-query-str",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Query Parameters and String Validations",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
     "language": "en"
   },
   {
@@ -585,6 +699,94 @@
     "page": "179-188",
     "DOI": "10.1111/j.1469-1809.1936.tb02137.x",
     "URL": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+    "language": "en"
+  },
+  {
+    "id": "flask-doc-async",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pallets"
+      }
+    ],
+    "title": "Using async and await",
+    "container-title": "Flask documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://flask.palletsprojects.com/en/stable/async-await/",
+    "language": "en"
+  },
+  {
+    "id": "flask-doc-changes",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pallets"
+      }
+    ],
+    "title": "Changes",
+    "container-title": "Flask documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://flask.palletsprojects.com/en/stable/changes/",
+    "language": "en"
+  },
+  {
+    "id": "flask-doc-index",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pallets"
+      }
+    ],
+    "title": "Welcome to Flask",
+    "container-title": "Flask documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://flask.palletsprojects.com/en/stable/",
+    "language": "en"
+  },
+  {
+    "id": "flask-doc-server",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pallets"
+      }
+    ],
+    "title": "Development Server",
+    "container-title": "Flask documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://flask.palletsprojects.com/en/stable/server/",
     "language": "en"
   },
   {
@@ -809,6 +1011,29 @@
       ]
     },
     "URL": "https://github.com/google-gemini/deprecated-generative-ai-python",
+    "language": "en"
+  },
+  {
+    "id": "gunicorn-doc-design",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Chesneau",
+        "given": "Benoit"
+      }
+    ],
+    "title": "Design",
+    "container-title": "Gunicorn documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://gunicorn.org/design/",
     "language": "en"
   },
   {
@@ -2112,6 +2337,37 @@
     "language": "en"
   },
   {
+    "id": "pep333",
+    "type": "report",
+    "author": [
+      {
+        "family": "Eby",
+        "given": "Phillip J."
+      }
+    ],
+    "title": "Python Web Server Gateway Interface v1.0",
+    "publisher": "Python Software Foundation",
+    "issued": {
+      "date-parts": [
+        [
+          "2003"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "number": "PEP 333",
+    "URL": "https://peps.python.org/pep-0333/",
+    "language": "en"
+  },
+  {
     "id": "pep3333",
     "type": "report",
     "author": [
@@ -2739,6 +2995,50 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/library/abc.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-asyncio-eventloop",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Event loop",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/asyncio-eventloop.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-asyncio-task",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Coroutines and tasks",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/asyncio-task.html",
     "language": "en"
   },
   {
@@ -3929,6 +4229,29 @@
     "URL": "https://www.sqlalchemy.org"
   },
   {
+    "id": "starlette-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "Introduction",
+    "container-title": "Starlette documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://starlette.dev/",
+    "language": "en"
+  },
+  {
     "id": "stevens1946theory",
     "type": "article-journal",
     "author": [
@@ -3951,6 +4274,52 @@
     "page": "677-680",
     "DOI": "10.1126/science.103.2684.677",
     "URL": "https://doi.org/10.1126/science.103.2684.677",
+    "language": "en"
+  },
+  {
+    "id": "uvicorn-doc-deployment",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "Deployment",
+    "container-title": "Uvicorn documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://uvicorn.dev/deployment/",
+    "language": "en"
+  },
+  {
+    "id": "uvicorn-doc-settings",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "Settings",
+    "container-title": "Uvicorn documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://uvicorn.dev/settings/",
     "language": "en"
   },
   {
@@ -4496,6 +4865,28 @@
     "page": "e296",
     "DOI": "10.1371/journal.pmed.0040296",
     "URL": "https://doi.org/10.1371/journal.pmed.0040296",
+    "language": "en"
+  },
+  {
+    "id": "werkzeug-doc-datastructures",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pallets"
+      }
+    ],
+    "title": "Data Structures",
+    "container-title": "Werkzeug documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://werkzeug.palletsprojects.com/en/stable/datastructures/",
     "language": "en"
   },
   {
