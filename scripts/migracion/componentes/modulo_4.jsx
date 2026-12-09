@@ -111,11 +111,17 @@ missing ('trm',)`;
 
 const CODIGO_NAN = `import math
 import statistics
-from pydantic import BaseModel
+from typing import Annotated
+
+from pydantic import BaseModel, Field, ValidationError
 
 
 class Libre(BaseModel):
     valor: float
+
+
+class Positivo(BaseModel):
+    valor: Annotated[float, Field(gt=0)]
 
 
 print(Libre(valor="nan").valor)
@@ -124,12 +130,19 @@ print(statistics.mean([3182.99, math.nan, 3235.59]))
 try:
     statistics.mean([3182.99, None, 3235.59])
 except TypeError as error:
-    print("TypeError:", error)`;
+    print("TypeError:", error)
+for texto in ["nan", "inf"]:
+    try:
+        print(texto, "con gt=0:", Positivo(valor=texto).valor)
+    except ValidationError as error:
+        print(texto, "con gt=0:", error.errors()[0]["type"])`;
 
 const SALIDA_NAN = `nan
 False True
 nan
-TypeError: can't convert type 'NoneType' to numerator/denominator`;
+TypeError: can't convert type 'NoneType' to numerator/denominator
+nan con gt=0: greater_than
+inf con gt=0: inf`;
 
 const CODIGO_MODELO_COMPLETO = `"""La observación de la TRM como modelo de Pydantic (capítulo 4).
 
@@ -659,7 +672,7 @@ const FaltantesSection = () => (
         <h3><code>None</code> no es <code>NaN</code></h3>
         <CodeBlock title="nan.py" lang="python" code={CODIGO_NAN} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_NAN} />) }]} />
-        <p><code>NaN</code> sí es un <code>float</code>, y por eso se cuela en las cuentas: la media con un <code>NaN</code> da <code>NaN</code>, sin error. Además, <code>NaN</code> no es igual a ningún número, ni siquiera a sí mismo; para detectarlo se usa <code>math.isnan()</code>, no <code>==</code> <Cita k='python-doc-math' loc='math.nan' />. <code>None</code> no es un número, y la cuenta falla en voz alta. Fíjate en la primera línea: un <code>float</code> sin restricciones acepta el texto <code>"nan"</code>. Por eso el <code>valor</code> de <code>ObservacionTRM</code> lleva <code>allow_inf_nan=False</code>.</p>
+        <p><code>NaN</code> sí es un <code>float</code>, y por eso se cuela en las cuentas: la media con un <code>NaN</code> da <code>NaN</code>, sin error. Además, <code>NaN</code> no es igual a ningún número, ni siquiera a sí mismo; para detectarlo se usa <code>math.isnan()</code>, no <code>==</code> <Cita k='python-doc-math' loc='math.nan' />. <code>None</code> no es un número, y la cuenta falla en voz alta. Fíjate en la primera línea: un <code>float</code> sin restricciones acepta el texto <code>"nan"</code>. Con <code>gt=0</code> el <code>NaN</code> ya no pasa, porque ninguna comparación con <code>NaN</code> es verdadera; el infinito sí pasa, porque es mayor que cero (las dos últimas líneas). Por eso el <code>valor</code> de <code>ObservacionTRM</code> lleva además <code>allow_inf_nan=False</code>.</p>
         <p>La confusión viene de pandas: en una columna de números con tipos de NumPy, el faltante se representa con <code>NaN</code>, y una columna de enteros pasa a ser de <code>float64</code> para poder guardarlo <Cita k='pandas-doc-missing' loc='«Values considered “missing”»' />. Un modelo de Pydantic trabaja del lado de Python, así que ahí verás <code>None</code>.</p>
     </div>
 );
@@ -949,12 +962,12 @@ const SintesisSection = () => (
             {
                 pregunta: '¿Por qué ObservacionTRM lleva allow_inf_nan=False en valor?',
                 opciones: [
-                    { texto: 'Porque gt=0 ya no deja pasar ningún NaN.', correcta: false },
-                    { texto: 'Para que el texto "nan" no entre como TRM.', correcta: true },
+                    { texto: 'Porque gt=0 deja pasar el texto "nan".', correcta: false },
+                    { texto: 'Para que "inf" no entre: gt=0 lo deja.', correcta: true },
                     { texto: 'Porque un float de Python no puede ser NaN.', correcta: false },
                     { texto: 'Para que pandas no convierta None en NaN.', correcta: false },
                 ],
-                justificacion: 'Un float sin restricciones acepta "nan" en modo laxo, y un NaN se cuela en las medias sin dar error. allow_inf_nan=False lo rechaza con finite_number.',
+                justificacion: 'Con gt=0 el texto "nan" ya se rechaza, porque ninguna comparación con NaN es verdadera. Pero "inf" es mayor que 0 y pasa. allow_inf_nan=False rechaza los dos con finite_number.',
             },
         ]} />
 
