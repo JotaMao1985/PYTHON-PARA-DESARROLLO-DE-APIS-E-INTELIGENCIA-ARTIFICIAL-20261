@@ -428,6 +428,52 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-dependencies",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Dependencies",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-dependencies-yield",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Dependencies with yield",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-errors",
     "type": "webpage",
     "author": [
@@ -494,6 +540,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-lifespan",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Lifespan Dependencies",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/lifespan/",
     "language": "en"
   },
   {
@@ -635,6 +704,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-release-notes",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Release Notes",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/release-notes/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-response-headers",
     "type": "webpage",
     "author": [
@@ -681,6 +773,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-settings",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Settings and Environment Variables",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/settings/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-status-code",
     "type": "webpage",
     "author": [
@@ -704,6 +819,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-sub-dependencies",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Sub-dependencies",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-testing",
     "type": "webpage",
     "author": [
@@ -724,6 +862,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-testing-dependencies",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Testing Dependencies with Overrides",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/testing-dependencies/",
     "language": "en"
   },
   {
@@ -1116,8 +1277,8 @@
       "date-parts": [
         [
           "2026",
-          11,
-          11
+          12,
+          8
         ]
       ]
     },
@@ -1144,6 +1305,28 @@
       ]
     },
     "URL": "https://git-scm.com/docs/git-init",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-sensitive-data",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Removing sensitive data from a repository",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
     "language": "en"
   },
   {
@@ -3081,6 +3264,28 @@
     "language": "en"
   },
   {
+    "id": "pydantic-settings-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Settings Management",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/",
+    "language": "en"
+  },
+  {
     "id": "pydantic-settings-software",
     "type": "software",
     "author": [
@@ -3743,6 +3948,29 @@
       ]
     },
     "URL": "https://docs.python.org/3/whatsnew/3.14.html",
+    "language": "en"
+  },
+  {
+    "id": "python-dotenv-doc-reference",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Kumar",
+        "given": "Saurabh"
+      }
+    ],
+    "title": "Reference",
+    "container-title": "<span class=\"nocase\">python-dotenv</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          11
+        ]
+      ]
+    },
+    "URL": "https://saurabh-kumar.com/python-dotenv/reference/",
     "language": "en"
   },
   {
