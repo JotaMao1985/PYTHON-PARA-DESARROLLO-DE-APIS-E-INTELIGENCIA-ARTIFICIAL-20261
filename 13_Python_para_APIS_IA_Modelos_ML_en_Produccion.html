@@ -2427,7 +2427,7 @@ const GraficaDockerComp = ({ caption }) => {
 
                     <Box type="warn" label="Nota previa">
                         Todo el código que aparece en este documento se ha redactado pensando en
-                        <strong> Python 3.11.9</strong> y en la imagen base <span className="inline-code">python:3.11.9-slim-bookworm</span>
+                        <strong> Python 3.14.10</strong> y en la imagen base <span className="inline-code">python:3.14.10-slim-bookworm</span>
                         (Debian 12). Antes de copiarlo a un proyecto se recomienda <strong>verificarlo en el propio
                         entorno</strong>: las versiones de bibliotecas de ML evolucionan rápido y un mismo modelo
                         serializado puede comportarse de manera distinta entre versiones de scikit-learn. La regla
@@ -2465,7 +2465,7 @@ const GraficaDockerComp = ({ caption }) => {
                             <ul className="list-disc pl-5 space-y-1 text-sm">
                                 <li>Entornos virtuales y <span className="inline-code">requirements.txt</span>.</li>
                                 <li>Dockerfile, contexto de construcción, multi-stage.</li>
-                                <li>Imagen base <span className="inline-code">python:3.11.9-slim-bookworm</span>.</li>
+                                <li>Imagen base <span className="inline-code">python:3.14.10-slim-bookworm</span>.</li>
                                 <li>Variables de entorno y despliegue PaaS.</li>
                             </ul>
                         </div>
@@ -3140,7 +3140,7 @@ def predict(
                             4.2 Imagen base <span className="inline-code">slim</span>
                         </h3>
                         <p className="mb-3">
-                            La imagen oficial <span className="inline-code">python:3.11.9</span> incluye toda la documentación, herramientas de
+                            La imagen oficial <span className="inline-code">python:3.14.10</span> incluye toda la documentación, herramientas de
                             desarrollo (gcc, make), bibliotecas X11, etc. La variante <span className="inline-code">slim</span> elimina lo
                             prescindible y deja un sistema Debian 12 mínimo:
                         </p>
@@ -3156,17 +3156,17 @@ def predict(
                                 </thead>
                                 <tbody className="bg-white">
                                     <tr className="border-t">
-                                        <td className="px-3 py-2 align-top"><span className="inline-code">python:3.11.9</span></td>
+                                        <td className="px-3 py-2 align-top"><span className="inline-code">python:3.14.10</span></td>
                                         <td className="px-3 py-2 align-top">~ 1.0 GB</td>
                                         <td className="px-3 py-2 align-top">Desarrollo local cuando no importa el tamaño.</td>
                                     </tr>
                                     <tr className="border-t bg-bg" style={{ background: '#F8FAFC' }}>
-                                        <td className="px-3 py-2 align-top text-green-700 font-semibold"><span className="inline-code">python:3.11.9-slim-bookworm</span></td>
+                                        <td className="px-3 py-2 align-top text-green-700 font-semibold"><span className="inline-code">python:3.14.10-slim-bookworm</span></td>
                                         <td className="px-3 py-2 align-top">~ 130 MB</td>
                                         <td className="px-3 py-2 align-top"><strong>Producción.</strong> Punto de partida recomendado.</td>
                                     </tr>
                                     <tr className="border-t">
-                                        <td className="px-3 py-2 align-top"><span className="inline-code">python:3.11.9-alpine</span></td>
+                                        <td className="px-3 py-2 align-top"><span className="inline-code">python:3.14.10-alpine</span></td>
                                         <td className="px-3 py-2 align-top">~ 60 MB</td>
                                         <td className="px-3 py-2 align-top">Tentadora, pero usa <span className="inline-code">musl libc</span>: muchos <em>wheels</em> de ML no están disponibles para Alpine y deben compilarse desde fuente. <strong>No recomendada</strong> para proyectos con scikit-learn, numpy o PyTorch.</td>
                                     </tr>
@@ -3176,7 +3176,7 @@ def predict(
 
                         <p className="mb-4">
                             La elección práctica para una API de ML en Python es siempre
-                            <span className="inline-code"> python:3.11.9-slim-bookworm</span>.
+                            <span className="inline-code"> python:3.14.10-slim-bookworm</span>.
                         </p>
 
                         <h3 className="text-lg font-semibold text-secondary mt-6 mb-2">4.3 Construcción multi-etapa con entorno virtual</h3>
@@ -3191,7 +3191,7 @@ def predict(
                         <CodeBlock title="Dockerfile (esquema multi-etapa)" code={`# =====================================================================
 # Etapa 1: builder — instala las dependencias en un entorno virtual.
 # =====================================================================
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 # build-essential aporta gcc/make por si algún wheel no está precompilado.
 RUN apt-get update \\
@@ -3213,7 +3213,7 @@ RUN pip install --upgrade pip \\
 # =====================================================================
 # Etapa 2: runtime — copia el venv y el código fuente sin herramientas.
 # =====================================================================
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 
 # Crear un usuario no privilegiado.
 RUN useradd --create-home --uid 1000 appuser
@@ -3263,13 +3263,13 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
-pydantic==2.9.2
-scikit-learn==1.5.2
+pydantic==2.13.5
+scikit-learn==1.9.1
 joblib==1.4.2
-numpy==1.26.4
+numpy==2.4.6
 
 # Forzar la rueda CPU sufijada con +cpu.
-torch==2.4.1+cpu
+torch==2.15.0+cpu
 `} lang="text" />
 
                         <p className="mb-4">
@@ -3367,7 +3367,7 @@ htmlcov/
                         </p>
 
                         <h4 className="text-md font-semibold text-secondary mb-2">Versión ingenua (<strong>no recomendada</strong>)</h4>
-                        <CodeBlock title="Dockerfile.naive" code={`FROM python:3.11.9                          # imagen completa, ~1 GB
+                        <CodeBlock title="Dockerfile.naive" code={`FROM python:3.14.10                          # imagen completa, ~1 GB
 
 WORKDIR /app
 COPY . .                                    # copia .venv, .git, data/, etc.
@@ -3382,7 +3382,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
                         <h4 className="text-md font-semibold text-secondary mb-2">Versión optimizada</h4>
                         <CodeBlock title="Dockerfile" code={`# --------- builder ---------
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 RUN apt-get update \\
     && apt-get install -y --no-install-recommends build-essential \\
@@ -3397,7 +3397,7 @@ RUN pip install --upgrade pip \\
     && pip install --no-cache-dir -r requirements.txt
 
 # --------- runtime ---------
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 
 RUN useradd --create-home --uid 1000 appuser
 
@@ -3428,7 +3428,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
                         <Box type="tip" label="Verificación útil">
                             Tras construir la imagen, conviene auditar su contenido con
                             <span className="inline-code"> docker history NOMBRE_IMAGEN --no-trunc</span> (qué tamaño aporta cada capa) y
-                            <span className="inline-code"> docker run --rm NOMBRE_IMAGEN du -sh /usr/local/lib/python3.11</span>. Esos dos
+                            <span className="inline-code"> docker run --rm NOMBRE_IMAGEN du -sh /usr/local/lib/python3.14</span>. Esos dos
                             comandos hacen visibles los excesos antes de desplegar.
                         </Box>
                     </div>
@@ -3469,10 +3469,10 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
                                 <h3 className="text-lg font-semibold text-secondary mt-6 mb-2">5.2 Dependencias</h3>
                                 <CodeBlock title="requirements.txt" code={`fastapi==0.115.0
 uvicorn[standard]==0.30.6
-pydantic==2.9.2
-scikit-learn==1.5.2
+pydantic==2.13.5
+scikit-learn==1.9.1
 joblib==1.4.2
-numpy==1.26.4
+numpy==2.4.6
 httpx==0.27.2          # requerido por TestClient
 pytest==8.3.3
 `} lang="text" />
@@ -3732,7 +3732,7 @@ htmlcov/
                                 <CodeBlock title="Dockerfile" code={`# =====================================================================
 # Etapa 1: builder
 # =====================================================================
-FROM python:3.11.9-slim-bookworm AS builder
+FROM python:3.14.10-slim-bookworm AS builder
 
 RUN apt-get update \\
     && apt-get install -y --no-install-recommends build-essential \\
@@ -3750,7 +3750,7 @@ RUN pip install --upgrade pip \\
 # =====================================================================
 # Etapa 2: runtime
 # =====================================================================
-FROM python:3.11.9-slim-bookworm AS runtime
+FROM python:3.14.10-slim-bookworm AS runtime
 
 RUN useradd --create-home --uid 1000 appuser
 
@@ -3776,7 +3776,7 @@ CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-8000}"]
                                 </p>
 
                                 <CodeBlock title="terminal — sesión de ejemplo" code={`# 1. Entorno virtual local y dependencias.
-python3.11 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -3995,8 +3995,8 @@ document.getElementById("formulario").addEventListener("submit", async (evento) 
                     />
 
                     <QA
-                        q={<>P4. Un compañero comenta: «la imagen base <span className="inline-code">python:3.11.9-alpine</span> es la más pequeña, así que la usaré para mi API de scikit-learn». ¿Qué se le respondería?</>}
-                        a={<><strong>R.</strong> Que Alpine usa <span className="inline-code">musl libc</span> en vez de <span className="inline-code">glibc</span>, y por tanto la mayoría de <em>wheels</em> precompilados de scikit-learn, numpy y scipy <strong>no están disponibles</strong> para esa libc. Pip terminará compilando desde fuente, lo que consume mucho tiempo y suele fallar. Para una API de ML en Python se prefiere <span className="inline-code">python:3.11.9-slim-bookworm</span>.</>}
+                        q={<>P4. Un compañero comenta: «la imagen base <span className="inline-code">python:3.14.10-alpine</span> es la más pequeña, así que la usaré para mi API de scikit-learn». ¿Qué se le respondería?</>}
+                        a={<><strong>R.</strong> Que Alpine usa <span className="inline-code">musl libc</span> en vez de <span className="inline-code">glibc</span>, y por tanto la mayoría de <em>wheels</em> precompilados de scikit-learn, numpy y scipy <strong>no están disponibles</strong> para esa libc. Pip terminará compilando desde fuente, lo que consume mucho tiempo y suele fallar. Para una API de ML en Python se prefiere <span className="inline-code">python:3.14.10-slim-bookworm</span>.</>}
                     />
 
                     <QA

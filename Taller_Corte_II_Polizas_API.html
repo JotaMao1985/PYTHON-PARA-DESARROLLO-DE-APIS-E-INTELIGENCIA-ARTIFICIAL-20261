@@ -1952,7 +1952,7 @@
             ['B6', 'response_model en todas las rutas; 201 al crear, 404 si no existe, 409 si el número de póliza está repetido, 422 si la entrada es inválida; el PUT es parcial y no destruye lo que no se envió', 'M6'],
             ['B7', 'Los validadores de campo devuelven el valor; el campo anidado de siniestros se tipa con un BaseModel; hay un model_validator que exige fecha_fin posterior a fecha_inicio; las restricciones van en Field', 'M7'],
             ['B8', 'tests/test_contrato.py llega intacto y pasa; los tests propios sustituyen la sesión con app.dependency_overrides sobre una base temporal; pytest pasa dos veces seguidas; la base de la aplicación no cambia al correrlos', 'M10'],
-            ['B9', 'Dockerfile multietapa sobre python:3.11.9-slim-bookworm, .dockerignore, usuario no root, HEALTHCHECK, CMD sin --reload y con --host 0.0.0.0; docker run -p 8000:8000 responde en /health desde el host', 'M11'],
+            ['B9', 'Dockerfile multietapa sobre python:3.14.10-slim-bookworm, .dockerignore, usuario no root, HEALTHCHECK, CMD sin --reload y con --host 0.0.0.0; docker run -p 8000:8000 responde en /health desde el host', 'M11'],
             ['B10', 'Existe GET /health que responde 200 e indica si la base de datos responde', 'M6 · M9'],
         ];
 
