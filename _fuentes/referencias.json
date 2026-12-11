@@ -4125,6 +4125,32 @@
     "language": "en"
   },
   {
+    "id": "rust-regex-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The Rust Project Developers"
+      },
+      {
+        "family": "Gallant",
+        "given": "Andrew"
+      }
+    ],
+    "title": "regex",
+    "container-title": "Docs.rs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          8
+        ]
+      ]
+    },
+    "URL": "https://docs.rs/regex/1.13.2/regex/",
+    "language": "en"
+  },
+  {
     "id": "saintandre2012deprecating",
     "type": "report",
     "author": [
