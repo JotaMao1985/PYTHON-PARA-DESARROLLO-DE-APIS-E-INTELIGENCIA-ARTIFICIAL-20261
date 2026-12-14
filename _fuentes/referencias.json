@@ -1,5 +1,97 @@
 [
   {
+    "id": "alembic-doc-api-autogenerate",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "Autogeneration",
+    "container-title": "Alembic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://alembic.sqlalchemy.org/en/latest/api/autogenerate.html",
+    "language": "en"
+  },
+  {
+    "id": "alembic-doc-autogenerate",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "Auto Generating Migrations",
+    "container-title": "Alembic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
+    "language": "en"
+  },
+  {
+    "id": "alembic-doc-batch",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "Running “Batch” Migrations for SQLite and Other Databases",
+    "container-title": "Alembic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://alembic.sqlalchemy.org/en/latest/batch.html",
+    "language": "en"
+  },
+  {
+    "id": "alembic-doc-tutorial",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Bayer",
+        "given": "Mike"
+      }
+    ],
+    "title": "Tutorial",
+    "container-title": "Alembic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://alembic.sqlalchemy.org/en/latest/tutorial.html",
+    "language": "en"
+  },
+  {
     "id": "alembic-software",
     "type": "software",
     "author": [
@@ -793,6 +885,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/advanced/settings/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-sql",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "SQL (Relational) Databases",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
     "language": "en"
   },
   {
@@ -3132,6 +3247,28 @@
     "language": "en"
   },
   {
+    "id": "pydantic-doc-migration",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Pydantic"
+      }
+    ],
+    "title": "Migration Guide",
+    "container-title": "Pydantic documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://pydantic.dev/docs/validation/latest/get-started/migration/",
+    "language": "en"
+  },
+  {
     "id": "pydantic-doc-models",
     "type": "webpage",
     "author": [
@@ -3728,6 +3865,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/library/pickle.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-sqlite3",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">sqlite3</span> — DB-API 2.0 interface for SQLite databases",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/sqlite3.html",
     "language": "en"
   },
   {
@@ -4694,6 +4853,138 @@
     "language": "en"
   },
   {
+    "id": "sqlalchemy-doc-cascades",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Cascades",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/cascades.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-connections",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Working with Engines and Connections",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/core/connections.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-dbapi-transactions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Working with Transactions and the DBAPI",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/tutorial/dbapi_transactions.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-declarative-styles",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Declarative Mapping Styles",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/declarative_styles.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-declarative-tables",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Table Configuration with Declarative",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/declarative_tables.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-loading",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Relationship Loading Techniques",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html",
+    "language": "en"
+  },
+  {
     "id": "sqlalchemy-doc-mapping-api",
     "type": "webpage",
     "author": [
@@ -4716,6 +5007,50 @@
     "language": "en"
   },
   {
+    "id": "sqlalchemy-doc-orm-dml",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "ORM-Enabled INSERT, UPDATE, and DELETE statements",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/queryguide/dml.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-pooling",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Connection Pooling",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/core/pooling.html",
+    "language": "en"
+  },
+  {
     "id": "sqlalchemy-doc-quickstart",
     "type": "webpage",
     "author": [
@@ -4735,6 +5070,72 @@
       ]
     },
     "URL": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-relationships",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Basic Relationship Patterns",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/basic_relationships.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-session-basics",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "Session Basics",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/orm/session_basics.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-sqlite",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "SQLite",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/dialects/sqlite.html",
     "language": "en"
   },
   {
@@ -4767,6 +5168,116 @@
     },
     "genre": "Computer software",
     "URL": "https://www.sqlalchemy.org"
+  },
+  {
+    "id": "sqlite-doc-altertable",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLite"
+      }
+    ],
+    "title": "ALTER TABLE",
+    "container-title": "SQLite documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://www.sqlite.org/lang_altertable.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlite-doc-autoincrement",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLite"
+      }
+    ],
+    "title": "SQLite Autoincrement",
+    "container-title": "SQLite documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://www.sqlite.org/autoinc.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlite-doc-datatypes",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLite"
+      }
+    ],
+    "title": "Datatypes In SQLite",
+    "container-title": "SQLite documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://www.sqlite.org/datatype3.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlite-doc-foreignkeys",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLite"
+      }
+    ],
+    "title": "SQLite Foreign Key Support",
+    "container-title": "SQLite documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://www.sqlite.org/foreignkeys.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlite-doc-whentouse",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLite"
+      }
+    ],
+    "title": "Appropriate Uses For SQLite",
+    "container-title": "SQLite documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          13
+        ]
+      ]
+    },
+    "URL": "https://www.sqlite.org/whentouse.html",
+    "language": "en"
   },
   {
     "id": "starlette-doc",

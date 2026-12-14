@@ -1,4 +1,4 @@
-# Plan de mejora del contenido del capítulo 9 — borrador del 2026-12-13
+# Plan de mejora del contenido del capítulo 9 — aprobado el 2026-12-13
 
 > Escrito el 2026-12-13 por la sesión maestra. Se apoya en:
 > - la línea base del vault (etiqueta `linea-base-c09`);
@@ -6,7 +6,7 @@
 > - los capítulos 1 a 8 ya reescritos.
 >
 > Archivo: `9_Python_para_APIS_IA_SQLAlchemy_BD.html`, en la rama `claude/course-content-improvement-9d5a81`.
-> **Pendiente de aprobación del docente (C9-A a C9-K).**
+> **Aprobado por el docente el 2026-12-13 con todas sus recomendaciones (C9-A a C9-K).**
 
 ## Contexto
 
