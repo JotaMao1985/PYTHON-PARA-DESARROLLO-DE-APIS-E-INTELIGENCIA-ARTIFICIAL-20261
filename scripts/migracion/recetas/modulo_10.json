@@ -1,83 +1,109 @@
 {
-  "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
-  "piezas": "build/migracion/m10",
-  "salida": "10_Python_para_APIS_IA_Testing_y_Reproducibilidad.html",
-  "titulo_html": "Semana 10 — Testing y reproducibilidad · Python para APIs e IA",
-  "descripcion": "Semana 10 del curso Python para Desarrollo de APIs e Inteligencia Artificial: pirámide de testing, pytest, TestClient de FastAPI, fixtures y reproducibilidad. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
-  "config": {
-    "asignatura": "Python para Desarrollo de APIs e IA",
-    "docente": "Javier Mauricio Sierra",
-    "numero": "10",
-    "titulo": "Testing y reproducibilidad",
-    "subtitulo": "Automatizar la verificación del comportamiento de la API",
-    "lema": "Una prueba que nunca ha fallado no ha demostrado nada todavía.",
-    "notaPie": "Material de la Semana 10. Pregrado en Estadística · 2026-II.",
-    "horas": 4,
-    "ra": "Automatizar la verificación del comportamiento de la API con pruebas unitarias y de integración.",
-    "contenidoSyllabus": "La pirámide de testing. pytest. TestClient de FastAPI. Fixtures. Qué significa que un resultado sea reproducible.",
-    "temas": [
-      "pytest",
-      "TestClient",
-      "Fixtures",
-      "Reproducibilidad"
-    ],
-    "stack": "pytest · httpx · TestClient",
-    "storageKey": "usta_2026i_apis_cap10_v2"
+ "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
+ "piezas": "build/migracion/m10",
+ "salida": "10_Python_para_APIS_IA_Testing_y_Reproducibilidad.html",
+ "titulo_html": "Semana 10 — Testing y reproducibilidad · Python para APIs e IA",
+ "descripcion": "Semana 10 del curso Python para Desarrollo de APIs e Inteligencia Artificial: las pruebas de trm-api, ordenadas y puestas a prueba. La pirámide de testing medida sobre la suite real; pytest con strict, marcadores y approx al centavo; fixtures, dobles y pruebas sin red; cada modo de fallo de la API provocado; la cobertura y sus límites frente a las mutaciones a mano; tres clases de pruebas con defecto; propiedades con Hypothesis, y qué significa que un resultado sea reproducible, hasta clonar y ejecutar el proyecto desde cero. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
+ "config": {
+  "asignatura": "Python para Desarrollo de APIs e IA",
+  "docente": "Javier Mauricio Sierra",
+  "numero": "10",
+  "titulo": "Testing y reproducibilidad",
+  "subtitulo": "Las pruebas de trm-api, ordenadas y puestas a prueba: ¿detectarían un error?",
+  "lema": "Una prueba que nunca ha fallado no ha demostrado nada todavía.",
+  "notaPie": "Material de la Semana 10. Pregrado en Estadística · 2026-II.",
+  "horas": 4,
+  "ra": "Automatizar la verificación del comportamiento de la API con pruebas unitarias y de integración.",
+  "contenidoSyllabus": "La pirámide de testing. pytest. TestClient de FastAPI. Fixtures. Qué significa que un resultado sea reproducible.",
+  "temas": [
+   "La pirámide, medida",
+   "pytest y fixtures",
+   "Modos de fallo",
+   "Cobertura y mutaciones",
+   "Propiedades",
+   "Reproducibilidad"
+  ],
+  "stack": "Python 3.14.10 · pytest 9.2.0 · coverage 7.18.0 · Hypothesis 6.173.3 · FastAPI 0.165.2",
+  "storageKey": "usta_2026i_apis_cap10_v3"
+ },
+ "secciones": [
+  {
+   "id": "portada",
+   "componente": "AperturaSection",
+   "titulo": "1. Antes de empezar",
+   "icono": "BookOpen",
+   "propia": true
   },
-  "secciones": [
-    {
-      "id": "portada",
-      "componente": "AperturaSection",
-      "titulo": "1. Antes de empezar",
-      "icono": "BookOpen"
-    },
-    {
-      "id": "intro",
-      "componente": "IntroSection",
-      "titulo": "2. Introducción",
-      "icono": "BookOpen"
-    },
-    {
-      "id": "piramide",
-      "componente": "PiramideSection",
-      "titulo": "3. Pirámide de testing",
-      "icono": "Layers"
-    },
-    {
-      "id": "pytest",
-      "componente": "PytestSection",
-      "titulo": "4. Framework pytest",
-      "icono": "Bug"
-    },
-    {
-      "id": "testclient",
-      "componente": "TestclientSection",
-      "titulo": "5. TestClient de FastAPI",
-      "icono": "Workflow"
-    },
-    {
-      "id": "fixtures",
-      "componente": "FixturesSection",
-      "titulo": "6. Fixtures en pytest",
-      "icono": "Grid"
-    },
-    {
-      "id": "reproducibilidad",
-      "componente": "ReproducibilidadSection",
-      "titulo": "7. Reproducibilidad sin Docker",
-      "icono": "Repeat"
-    },
-    {
-      "id": "autoevaluacion",
-      "componente": "AutoevaluacionSection",
-      "titulo": "8. Autoevaluación",
-      "icono": "Award"
-    },
-    {
-      "id": "resumen",
-      "componente": "ResumenSection",
-      "titulo": "9. Resumen y referencias",
-      "icono": "GitBranch"
-    }
-  ]
+  {
+   "id": "suite",
+   "componente": "SuiteSection",
+   "titulo": "2. La suite que ya tienes",
+   "icono": "Layers",
+   "propia": true
+  },
+  {
+   "id": "orden",
+   "componente": "OrdenSection",
+   "titulo": "3. pytest en orden",
+   "icono": "Bug",
+   "propia": true
+  },
+  {
+   "id": "fixtures",
+   "componente": "FixturesSection",
+   "titulo": "4. Fixtures y dobles",
+   "icono": "Grid",
+   "propia": true
+  },
+  {
+   "id": "modos",
+   "componente": "ModosSection",
+   "titulo": "5. Cada modo de fallo",
+   "icono": "Workflow",
+   "propia": true
+  },
+  {
+   "id": "detectan",
+   "componente": "DetectanSection",
+   "titulo": "6. ¿Detectan errores tus pruebas?",
+   "icono": "Binary",
+   "propia": true
+  },
+  {
+   "id": "defectos",
+   "componente": "DefectosSection",
+   "titulo": "7. Tres defectos que pasan en verde",
+   "icono": "FunctionSquare",
+   "propia": true
+  },
+  {
+   "id": "propiedades",
+   "componente": "PropiedadesSection",
+   "titulo": "8. Propiedades con Hypothesis",
+   "icono": "Table",
+   "propia": true
+  },
+  {
+   "id": "reproducible",
+   "componente": "ReproducibleSection",
+   "titulo": "9. Un resultado reproducible",
+   "icono": "Repeat",
+   "propia": true
+  },
+  {
+   "id": "autonomo",
+   "componente": "AutonomoSection",
+   "titulo": "10. El trabajo autónomo",
+   "icono": "Award",
+   "propia": true
+  },
+  {
+   "id": "sintesis",
+   "componente": "SintesisSection",
+   "titulo": "11. Síntesis",
+   "icono": "GitBranch",
+   "propia": true
+  }
+ ],
+ "componentes": "scripts/migracion/componentes/modulo_10.jsx"
 }
