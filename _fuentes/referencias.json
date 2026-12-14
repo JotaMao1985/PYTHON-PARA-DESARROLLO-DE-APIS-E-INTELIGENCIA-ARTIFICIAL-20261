@@ -242,6 +242,52 @@
     "language": "en"
   },
   {
+    "id": "coverage-doc",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Batchelder",
+        "given": "Ned"
+      }
+    ],
+    "title": "Coverage.py",
+    "container-title": "Coverage.py documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://coverage.readthedocs.io/en/latest/",
+    "language": "en"
+  },
+  {
+    "id": "coverage-doc-branch",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Batchelder",
+        "given": "Ned"
+      }
+    ],
+    "title": "Branch coverage measurement",
+    "container-title": "Coverage.py documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://coverage.readthedocs.io/en/latest/branch.html",
+    "language": "en"
+  },
+  {
     "id": "docker-doc-overview",
     "type": "webpage",
     "author": [
@@ -471,6 +517,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/async/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-async-tests",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Async Tests",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/async-tests/",
     "language": "en"
   },
   {
@@ -1003,6 +1072,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-testing-lifespan",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Testing Lifespan Dependencies",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/advanced/testing-lifespan/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-software",
     "type": "software",
     "author": [
@@ -1270,6 +1362,38 @@
       ]
     },
     "URL": "https://flask.palletsprojects.com/en/stable/server/",
+    "language": "en"
+  },
+  {
+    "id": "fowler2012testpyramid",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Fowler",
+        "given": "Martin"
+      }
+    ],
+    "title": "Test Pyramid",
+    "container-title": "martinfowler.com",
+    "issued": {
+      "date-parts": [
+        [
+          "2012",
+          5,
+          1
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://martinfowler.com/bliki/TestPyramid.html",
     "language": "en"
   },
   {
@@ -1754,6 +1878,50 @@
     "URL": "https://github.com/encode/httpx"
   },
   {
+    "id": "hypothesis-doc-api",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Hypothesis team"
+      }
+    ],
+    "title": "API Reference",
+    "container-title": "Hypothesis documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://hypothesis.readthedocs.io/en/latest/reference/api.html",
+    "language": "en"
+  },
+  {
+    "id": "hypothesis-doc-quickstart",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Hypothesis team"
+      }
+    ],
+    "title": "Quickstart",
+    "container-title": "Hypothesis documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+    "language": "en"
+  },
+  {
     "id": "jones2012bearer",
     "type": "report",
     "author": [
@@ -1903,6 +2071,35 @@
     "page": "86-92",
     "DOI": "10.1027/1614-2241.1.3.86",
     "URL": "https://doi.org/10.1027/1614-2241.1.3.86",
+    "language": "en"
+  },
+  {
+    "id": "maciver2019hypothesis",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "MacIver",
+        "given": "David R."
+      },
+      {
+        "family": "Hatfield-Dodds",
+        "given": "Zac"
+      }
+    ],
+    "title": "Hypothesis: A new approach to property-based testing",
+    "container-title": "Journal of Open Source Software",
+    "issued": {
+      "date-parts": [
+        [
+          "2019"
+        ]
+      ]
+    },
+    "volume": "4",
+    "issue": "43",
+    "page": "1891",
+    "DOI": "10.21105/joss.01891",
+    "URL": "https://doi.org/10.21105/joss.01891",
     "language": "en"
   },
   {
@@ -2104,6 +2301,28 @@
     "language": "en"
   },
   {
+    "id": "numpy-doc-generator",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "title": "Random Generator",
+    "container-title": "NumPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://numpy.org/doc/stable/reference/random/generator.html",
+    "language": "en"
+  },
+  {
     "id": "numpy-doc-quantile",
     "type": "webpage",
     "author": [
@@ -2123,6 +2342,28 @@
       ]
     },
     "URL": "https://numpy.org/doc/stable/reference/generated/numpy.quantile.html",
+    "language": "en"
+  },
+  {
+    "id": "numpy-doc-random-compat",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "title": "Compatibility policy",
+    "container-title": "NumPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://numpy.org/doc/stable/reference/random/compatibility.html",
     "language": "en"
   },
   {
@@ -2961,6 +3202,43 @@
     "language": "en"
   },
   {
+    "id": "petrovic2022practical",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Petrović",
+        "given": "Goran"
+      },
+      {
+        "family": "Ivanković",
+        "given": "Marko"
+      },
+      {
+        "family": "Fraser",
+        "given": "Gordon"
+      },
+      {
+        "family": "Just",
+        "given": "René"
+      }
+    ],
+    "title": "Practical mutation testing at scale: A view from Google",
+    "container-title": "IEEE Transactions on Software Engineering",
+    "issued": {
+      "date-parts": [
+        [
+          "2022"
+        ]
+      ]
+    },
+    "volume": "48",
+    "issue": "10",
+    "page": "3900-3912",
+    "DOI": "10.1109/TSE.2021.3107634",
+    "URL": "https://doi.org/10.1109/TSE.2021.3107634",
+    "language": "en"
+  },
+  {
     "id": "pip-doc-freeze",
     "type": "webpage",
     "author": [
@@ -3002,6 +3280,28 @@
       ]
     },
     "URL": "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
+    "language": "en"
+  },
+  {
+    "id": "pip-doc-secure-installs",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pip developers"
+      }
+    ],
+    "title": "Secure installs",
+    "container-title": "<span class=\"nocase\">pip</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://pip.pypa.io/en/stable/topics/secure-installs/",
     "language": "en"
   },
   {
@@ -3507,6 +3807,72 @@
     "language": "en"
   },
   {
+    "id": "pypi-doc-troubleshooting",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "PyPI"
+      }
+    ],
+    "title": "Troubleshooting",
+    "container-title": "PyPI User Documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pypi.org/publishing/troubleshooting/",
+    "language": "en"
+  },
+  {
+    "id": "pytest-cov-doc-config",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest-cov contributors"
+      }
+    ],
+    "title": "Configuration",
+    "container-title": "<span class=\"nocase\">pytest-cov</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://pytest-cov.readthedocs.io/en/latest/config.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-cov-doc-reporting",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest-cov contributors"
+      }
+    ],
+    "title": "Reporting",
+    "container-title": "<span class=\"nocase\">pytest-cov</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://pytest-cov.readthedocs.io/en/latest/reporting.html",
+    "language": "en"
+  },
+  {
     "id": "pytest-doc",
     "type": "webpage",
     "author": [
@@ -3526,6 +3892,270 @@
       ]
     },
     "URL": "https://docs.pytest.org/en/stable/",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-assert",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to write and report assertions in tests",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/assert.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-customize",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "Configuration",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/reference/customize.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-fixtures",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to use fixtures",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-flaky",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "Flaky tests",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/explanation/flaky.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-goodpractices",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "Good Integration Practices",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/explanation/goodpractices.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-mark",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to mark test functions with attributes",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/mark.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-monkeypatch",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to monkeypatch/mock modules and environments",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/monkeypatch.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-output",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "Managing pytest’s output",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/output.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-parametrize",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to parametrize fixtures and test functions",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-reference",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "API Reference",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/reference/reference.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-skipping",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to use skip and xfail to deal with tests that cannot succeed",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+    "language": "en"
+  },
+  {
+    "id": "pytest-doc-tmp-path",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "pytest"
+      }
+    ],
+    "title": "How to use temporary directories and files in tests",
+    "container-title": "<span class=\"nocase\">pytest</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
     "language": "en"
   },
   {
@@ -3865,6 +4495,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/library/pickle.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-random",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">random</span> — Generate pseudo-random numbers",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/random.html",
     "language": "en"
   },
   {
@@ -5303,6 +5955,29 @@
     "language": "en"
   },
   {
+    "id": "starlette-doc-testclient",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "Test Client",
+    "container-title": "Starlette documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://starlette.dev/testclient/",
+    "language": "en"
+  },
+  {
     "id": "stevens1946theory",
     "type": "article-journal",
     "author": [
@@ -5873,6 +6548,38 @@
     "language": "en"
   },
   {
+    "id": "vocke2018practical",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Vocke",
+        "given": "Ham"
+      }
+    ],
+    "title": "The Practical Test Pyramid",
+    "container-title": "martinfowler.com",
+    "issued": {
+      "date-parts": [
+        [
+          "2018",
+          2,
+          26
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://martinfowler.com/articles/practical-test-pyramid.html",
+    "language": "en"
+  },
+  {
     "id": "vonelm2007strengthening",
     "type": "article-journal",
     "author": [
@@ -5916,6 +6623,38 @@
     "page": "e296",
     "DOI": "10.1371/journal.pmed.0040296",
     "URL": "https://doi.org/10.1371/journal.pmed.0040296",
+    "language": "en"
+  },
+  {
+    "id": "wacker2015e2e",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Wacker",
+        "given": "Mike"
+      }
+    ],
+    "title": "Just Say No to More End-to-End Tests",
+    "container-title": "Google Testing Blog",
+    "issued": {
+      "date-parts": [
+        [
+          "2015",
+          4,
+          22
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          14
+        ]
+      ]
+    },
+    "URL": "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html",
     "language": "en"
   },
   {
