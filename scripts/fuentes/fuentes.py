@@ -273,6 +273,8 @@ def sin_comentarios(texto):
 
     Los `//` precedidos de `:` se dejan: son los de `https://…`, y blanquear
     desde ahí se llevaría una cita escrita en el mismo renglón que una URL.
+    Los precedidos de `/` también: en `sqlite:///trm.db` el segundo par de
+    barras no va detrás de `:`, y el capítulo 9 perdía así dos citas (2026-12-13).
 
     28549 · Antes se blanquean los programas de los `CodeBlock`, los
     `code={`…`}`. En LPF el código va en propiedades por lenguaje y esto no
@@ -283,7 +285,7 @@ def sin_comentarios(texto):
     """
     texto = re.sub(r"(?<=code=\{`)(?:[^`\\]|\\[\s\S])*(?=`\})", _blanquear, texto)
     texto = re.sub(r"/\*[\s\S]*?\*/", _blanquear, texto)
-    return re.sub(r"(?<!:)//[^\n]*", _blanquear, texto)
+    return re.sub(r"(?<![:/])//[^\n]*", _blanquear, texto)
 
 
 def zona_de_contenido(texto):

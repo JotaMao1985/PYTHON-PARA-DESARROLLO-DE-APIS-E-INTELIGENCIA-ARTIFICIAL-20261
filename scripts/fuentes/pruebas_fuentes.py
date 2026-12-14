@@ -156,6 +156,9 @@ def main():
         e = banco.entradas
         # El caso base, sin el libro que nadie cita: ese avisa a propósito (29).
         caso("base: todo en regla", base, None, entradas=e[:2])
+        caso("una URL con tres barras no abre un comentario",
+             sin(base, "<p>El dato de prueba", "<p>Con <code>sqlite:///trm.db</code>. El dato de prueba"),
+             None, entradas=e[:2])
 
         # 26 · clave citada existe y es literal
         caso("26 · una clave mal escrita", sin(base, 'k="ficticio_autor2019"', 'k="ficticio_autor2091"'),
