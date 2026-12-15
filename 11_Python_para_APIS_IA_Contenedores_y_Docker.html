@@ -2843,7 +2843,7 @@ COPY --from=constructor /opt/venv /opt/venv
 COPY alembic.ini ./
 COPY migraciones ./migraciones
 COPY src ./src
-# Sin el prefijo TRM_: la plataforma la cambia con la misma variable (Render pone DATABASE_URL)
+# Sin el prefijo TRM_: es el nombre corriente para la URL de una base. Donde se despliegue, se define ahí
 ENV DATABASE_URL=sqlite:////datos/trm.db
 USER trm
 EXPOSE 8000
@@ -3251,7 +3251,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                         <text x="186" y="78" fontSize="11" textAnchor="end" fill="#6B7280">FROM</text>
                         <text x="186" y="206" fontSize="11" textAnchor="end" fill="#6B7280">FROM</text>
                     </svg></div>
-                    <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 1. Las etapas del <code>Dockerfile</code> de <code>trm-api</code>. <code>servicio</code> no parte de <code>constructor</code>: solo copia su entorno virtual, y por eso no lleva las herramientas. La imagen de una sola etapa ocupa {coma(DATOS.primero)} MB.</figcaption>
+                    <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 1. Las etapas del <code>Dockerfile</code> de <code>trm-api</code>. <code>servicio</code> parte de <code>base</code> y solo copia el entorno virtual de <code>constructor</code>; las herramientas se quedan en <code>pruebas</code>. La imagen de una sola etapa ocupa {coma(DATOS.primero)} MB.</figcaption>
                     <Fuente propia>a partir de <code>docker history</code> sobre las imágenes de <code>trm-api</code> (<code>cap-11</code>, arm64)</Fuente>
                 </figure>
             );
@@ -3289,7 +3289,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                             </g>
                         ))}
                     </svg></div>
-                    <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. Las capas de la imagen del servicio, con lo que cambia más a menudo arriba. El código es la capa más liviana, junto con la del usuario: casi todo el peso es el entorno virtual y Debian.</figcaption>
+                    <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. Las capas de la imagen del servicio, con lo que cambia más a menudo arriba. El código y el usuario casi no pesan; cuatro quintas partes son el entorno virtual y Debian.</figcaption>
                     <Fuente propia>a partir de <code>docker history</code> sobre <code>trm-api:cap-11</code> (arm64)</Fuente>
                 </figure>
             );
@@ -3350,7 +3350,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                         <tbody>
                             <tr><td>Teoría</td><td><ul>
                                 <li>Del entorno virtual al contenedor, y contenedores frente a máquinas virtuales (sección 2)</li>
-                                <li>La estructura del Dockerfile y la imagen base (secciones 3 y 4)</li>
+                                <li>La imagen base y la estructura del Dockerfile (secciones 3 y 4)</li>
                                 <li>La construcción multietapa (sección 5)</li>
                             </ul></td></tr>
                             <tr><td>Práctica</td><td><ul>
@@ -3410,12 +3410,12 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                             <tr><td>La versión de Python</td><td>No: usa la instalada</td><td>Sí</td></tr>
                             <tr><td>SQLite, OpenSSL, la biblioteca C</td><td>No</td><td>Sí</td></tr>
                             <tr><td>El núcleo del sistema y el procesador</td><td>No</td><td>No: los pone la máquina</td></tr>
-                            <tr><td>La hora, los datos y lo que responde datos.gov.co</td><td>No</td><td>No</td></tr>
+                            <tr><td>El reloj, los datos y lo que responde datos.gov.co</td><td>No</td><td>No</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <Fuente propia>con criterio del docente, a partir de la salida de <code>entorno.py</code> y de las ejecuciones de este capítulo</Fuente>
-                <p>Las dos últimas filas son el tema de las secciones 7 y 8. La documentación de Docker lo dice de su propia herramienta: empaquetar en contenedores resuelve solo una parte del «en mi máquina funciona», porque un contenedor comparte el núcleo del anfitrión y su código tiene que ser compatible con esa arquitectura <Cita k='docker-doc-multi-platform' loc='«Why multi-platform builds?»' />.</p>
+                <p>Las dos últimas filas son el tema de las secciones 7 y 8. Del núcleo y del procesador lo dice la propia documentación de Docker: empaquetar en contenedores resuelve solo una parte del «en mi máquina funciona», porque un contenedor comparte el núcleo del anfitrión y su código tiene que ser compatible con esa arquitectura <Cita k='docker-doc-multi-platform' loc='«Why multi-platform builds?»' />.</p>
 
                 <Ejercicio tipo="E7"><MCQ
                     pregunta={<>En la salida de <code>entorno.py</code>, el portátil tiene SQLite 3.53.0 y el contenedor, 3.40.1. Los dos entornos se instalaron con las mismas versiones de paquetes. ¿Qué te dice?</>}
@@ -3445,10 +3445,10 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 </ul>
                 <p>Construir da una imagen; correr esa imagen da un contenedor:</p>
                 <CodeBlock lang="shell" code={SALIDA_PRIMERO} />
-                <p>Son las 142 pruebas del capítulo 10 y cinco de esta semana, en Linux y con Python 3.14.10, en una máquina que no tiene que tener Python. <code>test_entorno.py</code> corre con las demás: los paquetes de la imagen son los fijados. Con <code>--rm</code>, el contenedor se borra al terminar.</p>
+                <p>Son las 142 pruebas del capítulo 10 y cinco de esta semana, en Linux y con Python 3.14.10, en una máquina que no tiene que tener Python. <code>test_entorno.py</code> corre con las demás: los paquetes que nombra el proyecto están en la versión fijada. Con <code>--rm</code>, el contenedor se borra al terminar.</p>
 
                 <h3>La imagen base</h3>
-                <p><code>python</code> es una imagen oficial de Docker Hub. Su variante <code>slim</code> no trae los paquetes corrientes de Debian, solo los mínimos para correr Python. La misma página recomienda la variante completa, salvo que el espacio sea una restricción y la máquina solo tenga esa imagen, y avisa que con <code>slim</code> falla <code>pip install</code> de un paquete que haya que compilar <Cita k='docker-hub-python' loc='«python:&lt;version&gt;-slim»' />. El curso usa <code>slim</code> porque la imagen va a viajar a un servidor, y porque ninguno de los paquetes de <code>trm-api</code> se compila al instalar: NumPy, Pydantic y los demás publican una <em>rueda</em>, un archivo ya compilado, para Linux en arm64 y en amd64. Por eso el <code>Dockerfile</code> no instala un compilador.</p>
+                <p><code>python</code> es una imagen oficial de Docker Hub. Su variante <code>slim</code> no trae los paquetes corrientes de Debian, solo los mínimos para correr Python. La misma página recomienda la variante completa, salvo que el espacio sea una restricción y la máquina solo tenga esa imagen, y avisa que con <code>slim</code> puede fallar <code>pip install</code> de un paquete que haya que compilar <Cita k='docker-hub-python' loc='«python:&lt;version&gt;-slim»' />. El curso usa <code>slim</code> porque la imagen va a viajar a un servidor, y porque ninguno de los paquetes de <code>trm-api</code> se compila al instalar: en PyPI, los 26 que usa el servicio tienen una <em>rueda</em>, un archivo listo para instalar, que sirve en Linux con arm64 y con amd64. Por eso el <code>Dockerfile</code> no instala un compilador.</p>
                 <p>La misma página aconseja nombrar la versión de Debian, como aquí <code>bookworm</code>, si vas a instalar paquetes del sistema: así se rompe menos cuando sale una versión nueva <Cita k='docker-hub-python' loc='«python:&lt;version&gt;»' />. Debian 12 ya no recibe el soporte normal: desde el 11 de junio de 2026 está en soporte de largo plazo, hasta el 30 de junio de 2028 <Cita k='debian-doc-lts' loc='«Debian Long Term Support»' />. Le sirve a este semestre; un proyecto que empiece en 2028 debería partir de otra.</p>
 
                 <Ejercicio tipo="E2"><MCQ
@@ -3482,7 +3482,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                     </table>
                 </div>
                 <Fuente propia>a partir de la ejecución del 2026-12-15 con <code>trm-api</code> (<code>cap-11</code>)</Fuente>
-                <p>La regla es de la documentación: de lo que menos cambia a lo que más cambia <Cita k='docker-doc-cache-invalidation' loc='«General rules»' />. Tiene una consecuencia menos cómoda: si el texto de un <code>RUN</code> no cambia, la capa se reusa aunque haya versiones nuevas en internet, y reconstruir una semana después trae los mismos paquetes <Cita k='docker-doc-cache-invalidation' loc='«RUN instructions»' />. Para empezar de cero está <code>docker build --no-cache</code>.</p>
+                <p>La regla es de la documentación: de lo que menos cambia a lo que más cambia <Cita k='docker-doc-cache-invalidation' loc='«General rules»' />. Tiene una consecuencia menos cómoda: si no cambian ni el texto de un <code>RUN</code> ni nada de lo anterior, la capa se reusa aunque haya versiones nuevas en internet, y reconstruir una semana después trae los mismos paquetes <Cita k='docker-doc-cache-invalidation' loc='«RUN instructions»' />. Para empezar de cero está <code>docker build --no-cache</code>.</p>
 
                 <TablaTraza
                     titulo="Traza: ¿qué se repite?"
@@ -3505,7 +3505,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 />
 
                 <h3>El contexto: lo que el constructor puede ver</h3>
-                <p>El punto final de <code>docker build .</code> es el <em>contexto</em>: el conjunto de archivos a los que la construcción tiene acceso <Cita k='docker-doc-context' loc='«What is a build context?»' />. No se envía entero por anticipado. El constructor va pidiendo los archivos que necesita <Cita k='docker-doc-context' loc='«Local context»' />, y con <code>COPY . .</code> los necesita todos. En una copia de <code>trm-api</code> con su entorno virtual de 201 MB:</p>
+                <p>El punto final de <code>docker build .</code> es el <em>contexto</em>: el conjunto de archivos a los que la construcción tiene acceso <Cita k='docker-doc-context' loc='«What is a build context?»' />. No se envía entero por anticipado. El constructor va pidiendo los archivos que necesita <Cita k='docker-doc-context' loc='«Local context»' />, y con <code>COPY . .</code> los necesita todos. En una copia de <code>trm-api</code> con su entorno virtual adentro:</p>
                 <div className="overflow-x-auto">
                     <table>
                         <thead><tr><th>Qué copia el Dockerfile</th><th><code>.dockerignore</code></th><th>Contexto transferido</th></tr></thead>
@@ -3551,12 +3551,12 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
         const EtapasSection = () => (
             <div className="prose-lp">
                 <h3>Lo que sobra en producción</h3>
-                <p><code>trm-api:primero</code> ocupa 419 MB y lleva pytest, mypy, Hypothesis y la suite. Sirven para comprobar, no para atender peticiones. Con varias etapas, un mismo <code>Dockerfile</code> tiene varios <code>FROM</code>: cada uno empieza una etapa, y de una a otra se copia solo lo que se elige; lo demás se queda atrás <Cita k='docker-doc-multi-stage' loc='«Use multi-stage builds»' />. Este es el de <code>cap-11</code>:</p>
+                <p><code>trm-api:primero</code> ocupa 419 MB y lleva pytest, mypy, Hypothesis y la suite. Sirven para comprobar, no para atender peticiones. Con varias etapas, un mismo <code>Dockerfile</code> tiene varios <code>FROM</code>: cada uno empieza una etapa, y con <code>COPY --from</code> se trae de otra solo lo que se elige; lo demás se queda atrás <Cita k='docker-doc-multi-stage' loc='«Use multi-stage builds»' />. Este es el de <code>cap-11</code>:</p>
                 <CodeBlock title="Dockerfile" lang="dockerfile" code={CODIGO_DOCKERFILE} />
                 <EtapasDelDockerfile />
-                <p><code>docker build</code> construye la última etapa, <code>servicio</code>. Con <code>--target</code> se detiene en otra, y una etapa de pruebas es uno de los usos que sugiere la documentación <Cita k='docker-doc-multi-stage' loc='«Stop at a specific build stage»' />:</p>
+                <p><code>docker build</code> construye la última etapa, <code>servicio</code>. Con <code>--target</code> se detiene en otra. Uno de los usos que sugiere la documentación es una etapa de depuración con todas las herramientas y otra de producción, ligera <Cita k='docker-doc-multi-stage' loc='«Stop at a specific build stage»' />. Aquí las herramientas son las de probar:</p>
                 <CodeBlock lang="shell" code={SALIDA_PRUEBAS} />
-                <p>Las dos imágenes comparten la base y el mismo entorno virtual, instalado una vez. Probar una dice algo de la otra porque el código y los paquetes del servicio son los mismos; lo que agrega <code>servicio</code>, como el usuario, el sondeo y el <code>CMD</code>, se prueba arrancándola, en la sección 6.</p>
+                <p><code>pruebas</code> parte del entorno virtual de <code>constructor</code> y le agrega las herramientas. Probar una imagen dice algo de la otra si lo que comparten es igual, y se comprobó con <code>pip freeze</code>: los 26 paquetes del servicio tienen la misma versión en las dos, y el código es el mismo; lo que agrega <code>servicio</code>, como el usuario, el sondeo y el <code>CMD</code>, se prueba arrancándola, en la sección 6.</p>
 
                 <Ejercicio tipo="E7"><MCQ
                     pregunta={<>La etapa <code>pruebas</code> ocupa 423 MB y la imagen de una sola etapa, 419. ¿Qué adelgaza entonces la de <code>servicio</code>, que ocupa 305?</>}
@@ -3570,7 +3570,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
 
                 <h3>Qué pesa en lo que queda</h3>
                 <CapasDelServicio />
-                <p>Docker muestra otras cifras para la misma imagen. <code>docker images</code> dice 390 MB de uso en disco, que suma las capas y su copia comprimida, y 84 MB de contenido comprimido, que es lo que se descarga. Cuando alguien te pida «una imagen de menos de tantos megas», pregunta cuál de las tres se mide.</p>
+                <p>Docker muestra otras cifras para la misma imagen. En la instalación con la que se hizo el capítulo, <code>docker images</code> dice 390 MB de uso en disco, que son las capas más su copia comprimida, y 84 MB de contenido, que es esa copia: más o menos lo que se descarga. Cuando alguien te pida «una imagen de menos de tantos megas», pregunta cuál de las tres se mide.</p>
 
                 <h3>Tres archivos de requisitos</h3>
                 <p>Para dejar fuera las herramientas hay que poder nombrarlas aparte. <code>cap-11</code> parte en dos el <code>requirements.txt</code> del capítulo 10 y agrega un tercero:</p>
@@ -3578,15 +3578,15 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <CodeBlock title="requirements-dev.txt" lang="text" code={CODIGO_REQUISITOS_DEV} />
                 <CodeBlock title="requirements.lock (unas líneas)" lang="text" code={CODIGO_LOCK} />
                 <p>El tercero es un <em>archivo de bloqueo</em>, y cierra la pregunta que dejó abierta el capítulo 10. <code>requirements.txt</code> nombra 9 paquetes, y al instalarlos llegan otros 17 cuya versión no fija. No es un problema teórico: los mismos requisitos, resueltos el 8 y el 15 de diciembre de 2026, dieron dos versiones de <code>idna</code>, la 3.21 y la 3.22. <code>requirements.lock</code> fija los 26, cada uno con los hashes de sus archivos, y <code>--require-hashes</code> obliga a pip a comprobarlos <Cita k='pip-doc-secure-installs' loc='«Forcing Hash-checking mode»' />.</p>
-                <p>Lo genera <code>uv</code>, una herramienta que instalas solo para esto; para instalar lo que dice el archivo basta pip. La opción <code>--universal</code> intenta que un solo archivo sirva en todos los sistemas y arquitecturas <Cita k='uv-doc-cli' loc='«uv pip compile»' />. pip tiene su propio comando, <code>pip lock</code>, todavía experimental, pero su archivo solo garantiza servir en la versión de Python y la plataforma donde se hizo <Cita k='pip-doc-lock' loc='«Description»' />. Se comprobó: el que se hizo en arm64 no se pudo instalar en amd64, porque no había una rueda de <code>charset-normalizer</code> para esa arquitectura.</p>
+                <p>Lo genera <code>uv</code>, una herramienta que instalas solo para esto; para instalar lo que dice el archivo basta pip. La opción <code>--universal</code> intenta que un solo archivo sirva en todos los sistemas y arquitecturas <Cita k='uv-doc-cli' loc='«uv pip compile»' />. pip tiene su propio comando, <code>pip lock</code>, todavía experimental, pero su archivo solo garantiza servir en la versión de Python y la plataforma donde se hizo <Cita k='pip-doc-lock' loc='«Description»' />. Se comprobó: el que se hizo en arm64 no se pudo instalar en amd64, porque no tenía anotada ninguna rueda de <code>charset-normalizer</code> que sirviera ahí.</p>
                 <p>Tres archivos se pueden contradecir. <code>tests/test_entorno.py</code> ahora lee los tres y tiene una prueba nueva para el olvido más probable:</p>
                 <CodeBlock title="tests/test_entorno.py (la prueba nueva)" lang="python" code={CODIGO_TEST_LOCK} />
 
                 <h3>Un usuario sin privilegios</h3>
-                <p><code>docker run --rm trm-api:primero id</code> responde <code>uid=0(root)</code>: si nadie dice otra cosa, el servicio correría como root. <code>USER</code> fija el usuario para las instrucciones que siguen en la etapa y para el <code>CMD</code> <Cita k='docker-doc-dockerfile' loc='«USER»' />. El de <code>trm-api</code> es <code>trm</code>, con el identificador 1001 escrito, porque el que se asigna solo puede cambiar de una construcción a otra <Cita k='docker-doc-best-practices' loc='«USER»' />.</p>
+                <p><code>docker run --rm trm-api:primero id</code> responde <code>uid=0(root)</code>: si nadie dice otra cosa, el servicio correría como root. <code>USER</code> fija el usuario para las instrucciones que siguen en la etapa y para el <code>CMD</code> <Cita k='docker-doc-dockerfile' loc='«USER»' />. El de <code>trm-api</code> es <code>trm</code>, con el identificador 1001 escrito, porque el que se asigna solo es el siguiente que esté libre, y nada garantiza que sea siempre el mismo <Cita k='docker-doc-best-practices' loc='«USER»' />.</p>
                 <CodeBlock lang="shell" code={SALIDA_USUARIO} />
-                <p>La segunda orden explica por qué importa. La línea <code>0 0 4294967295</code> dice que, dentro del contenedor, el usuario 0 es el usuario 0 de afuera: con la configuración por defecto, root adentro es root para el núcleo. Docker puede traducir los identificadores, pero hay que activarlo; y la mejor manera de prevenir que alguien escale privilegios desde un contenedor es que la aplicación corra sin ellos <Cita k='docker-doc-userns' loc='«Isolate containers with a user namespace»' />.</p>
-                <p>Lo demás sale de quién es dueño de qué. <code>COPY</code> deja los archivos a nombre de root, y el servicio los lee pero no los puede cambiar: si alguien logra ejecutar código a través de la API, no puede reescribirla. La única carpeta donde <code>trm</code> escribe es <code>/datos</code>, la de la base.</p>
+                <p>La segunda orden explica por qué importa. La línea <code>0 0 4294967295</code> dice que, dentro del contenedor, el usuario 0 es el usuario 0 de afuera: con la configuración por defecto, root adentro es el mismo usuario 0 para el núcleo, aunque Docker le quite parte de sus poderes. Docker puede traducir los identificadores, pero hay que activarlo; y la mejor manera de prevenir que alguien escale privilegios desde un contenedor es que la aplicación corra sin ellos <Cita k='docker-doc-userns' loc='«Isolate containers with a user namespace»' />.</p>
+                <p>Lo demás sale de quién es dueño de qué. <code>COPY</code> deja los archivos a nombre de root, y el servicio los lee pero no los puede cambiar: si alguien logra ejecutar código a través de la API, no puede reescribirla. De las carpetas del proyecto, la única donde <code>trm</code> puede escribir es <code>/datos</code>, la de la base.</p>
 
                 <Emparejamiento
                     titulo="¿Qué pasaría sin esta línea?"
@@ -3626,7 +3626,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <p>En pocas líneas pasaron cuatro cosas:</p>
                 <ul>
                     <li><strong>El puerto.</strong> <code>-p 127.0.0.1:8000:8000</code> conecta el 8000 de tu máquina con el 8000 del contenedor. <code>EXPOSE</code> no publica nada: solo documenta qué puerto se piensa publicar <Cita k='docker-doc-dockerfile' loc='«EXPOSE»' />. El <code>127.0.0.1</code> importa: sin él, el puerto queda abierto también para el resto de la red, porque publicar un puerto es inseguro por defecto <Cita k='docker-doc-port-publishing' loc='«Publishing ports»' />.</li>
-                    <li><strong>Las migraciones.</strong> El <code>CMD</code> las corre antes de levantar uvicorn, y por eso una base vacía queda lista. La guía de FastAPI propone lo mismo para un contenedor solo: los pasos previos, en el mismo contenedor, justo antes de la aplicación. Si hay varios contenedores iguales a la vez, recomienda que los haga uno aparte <Cita k='fastapi-doc-docker' loc='«Previous Steps Before Starting and Containers»' />.</li>
+                    <li><strong>Las migraciones.</strong> El <code>CMD</code> las corre antes de levantar uvicorn, y por eso una base vacía queda lista. La guía de FastAPI propone lo mismo para un contenedor solo: los pasos previos, en el mismo contenedor, justo antes de la aplicación. Si hay varios contenedores iguales a la vez, sugiere que los haga uno aparte <Cita k='fastapi-doc-docker' loc='«Previous Steps Before Starting and Containers»' />.</li>
                     <li><strong>El sondeo.</strong> <code>HEALTHCHECK</code> le dice a Docker cómo comprobar que el contenedor funciona, y así detecta un servidor que sigue vivo pero ya no atiende <Cita k='docker-doc-dockerfile' loc='«HEALTHCHECK»' />. El estado pasa de <code>starting</code> a <code>healthy</code>. Usa Python porque <code>slim</code> no trae <code>curl</code>, y lee <code>PORT</code> porque el servicio también lo lee. Docker solo lo informa: con <code>--restart always</code>, un contenedor <code>unhealthy</code> siguió corriendo y no se reinició ninguna vez.</li>
                     <li><strong>El registro.</strong> Lo que el servicio imprime sale por <code>docker logs</code>.</li>
                 </ul>
@@ -3634,7 +3634,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <h3>Configurar sin reconstruir</h3>
                 <p>La configuración de <code>trm-api</code> son variables de entorno (capítulo 8), y <code>docker run -e</code> las define o reemplaza las que puso <code>ENV</code> <Cita k='docker-doc-run' loc='«Set environment variables (-e, --env, --env-file)»' />. La misma imagen sirve con otra configuración, y una configuración inválida sigue sin arrancar:</p>
                 <CodeBlock lang="shell" code={SALIDA_INVALIDA} />
-                <p>La base está en <code>DATABASE_URL</code>, sin el prefijo <code>TRM_</code>, y el puerto en <code>PORT</code>, para que una plataforma los pueda cambiar con los nombres que ya usa. Render, por ejemplo, recomienda escuchar en el puerto que diga <code>PORT</code>, que por defecto es el 10000 <Cita k='render-doc-web-services' loc='«Port binding»' />. Con <code>-e PORT=10000</code>, <code>trm-api</code> escucha ahí y queda <code>healthy</code>. Eso se usa en el capítulo 12.</p>
+                <p>La base está en <code>DATABASE_URL</code>, sin el prefijo <code>TRM_</code>, y el puerto en <code>PORT</code>, porque son nombres corrientes: una plataforma que ya los use configura la imagen sin cambiarla. Render, por ejemplo, recomienda escuchar en el puerto que diga <code>PORT</code>, que por defecto es el 10000 <Cita k='render-doc-web-services' loc='«Port binding»' />. Con <code>-e PORT=10000</code>, <code>trm-api</code> escucha ahí y queda <code>healthy</code>. Eso se usa en el capítulo 12.</p>
                 <p>Para pasar varias variables está <code>--env-file</code>, con una trampa: no lee el archivo como lo lee Pydantic.</p>
                 <Accordion items={[{ titulo: 'Ver la trampa de las comillas', contenido: (<CodeBlock lang="shell" code={SALIDA_COMILLAS} />) }]} />
                 <p>El mismo archivo, como <code>.env</code> y leído por <code>pydantic-settings</code>, da <code>0.99</code>. Docker deja las comillas como parte del valor. En un archivo que vayan a leer los dos, los valores van sin comillas.</p>
@@ -3644,7 +3644,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <CodeBlock lang="shell" code={SALIDA_PARAR} />
                 <p>Y con el mismo comando sin la palabra <code>exec</code>:</p>
                 <CodeBlock lang="shell" code={SALIDA_PARAR_SIN} />
-                <p>La diferencia está en quién es el proceso 1. Sin <code>exec</code> es <code>sh</code>, que no le pasa la señal a uvicorn: Docker espera diez segundos, mata todo y el contenedor sale con 137. Con <code>exec</code>, uvicorn reemplaza a <code>sh</code>, recibe la señal y cierra en orden. La guía de FastAPI recomienda por la misma razón la forma <em>exec</em> de <code>CMD</code>, la de la lista entre corchetes <Cita k='fastapi-doc-docker' loc='«Use CMD - Exec Form»' />. Aquí la lista empieza con <code>sh -c</code>, porque hacen falta dos comandos y una variable, y la forma de lista no reemplaza variables por sí sola <Cita k='docker-doc-dockerfile' loc='«Variable substitution»' />; por eso el <code>exec</code> va adentro.</p>
+                <p>La diferencia está en quién es el proceso 1. Sin <code>exec</code> es <code>sh</code>, que no le pasó la señal a uvicorn (en el registro no aparece su cierre): Docker espera diez segundos, mata todo y el contenedor sale con 137. Con <code>exec</code>, uvicorn reemplaza a <code>sh</code>, recibe la señal y cierra en orden. La guía de FastAPI recomienda por la misma razón la forma <em>exec</em> de <code>CMD</code>, la de la lista entre corchetes <Cita k='fastapi-doc-docker' loc='«Use CMD - Exec Form»' />. Aquí la lista empieza con <code>sh -c</code>, porque hacen falta dos comandos y una variable, y la forma de lista no reemplaza variables por sí sola <Cita k='docker-doc-dockerfile' loc='«Variable substitution»' />; por eso el <code>exec</code> va adentro.</p>
 
                 <DetectaError
                     titulo="Arranca y nadie lo alcanza"
@@ -3676,11 +3676,11 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <CodeBlock lang="shell" code={SALIDA_SIN_VOLUMEN} />
                 <p><code>docker restart</code> detiene y arranca el mismo contenedor, con su capa: la exposición sigue. <code>docker rm</code> lo borra con todo lo que escribió, y el contenedor nuevo parte de la imagen, que no tiene datos. Para que sobrevivan hay que guardarlos fuera, en un <strong>volumen</strong>: lo administra Docker y conserva su contenido aunque se borre el contenedor que lo usaba <Cita k='docker-doc-storage' loc='«Volume mounts»' />.</p>
                 <CodeBlock lang="shell" code={SALIDA_CON_VOLUMEN} />
-                <p>El volumen se monta en <code>/datos</code>, que es donde <code>DATABASE_URL</code> pone la base. La primera vez, un volumen vacío recibe una copia de lo que la imagen tenía en esa carpeta <Cita k='docker-doc-volumes' loc='«Mounting a volume over existing data»' />, y por eso hereda el dueño que le puso el <code>Dockerfile</code>.</p>
+                <p>El volumen se monta en <code>/datos</code>, que es donde <code>DATABASE_URL</code> pone la base. La primera vez, un volumen vacío recibe una copia de lo que la imagen tenía en esa carpeta <Cita k='docker-doc-volumes' loc='«Mounting a volume over existing data»' />. En un volumen nuevo, <code>ls -ld /datos</code> muestra además que quedó a nombre de <code>trm</code>, como en la imagen.</p>
                 <Accordion items={[{ titulo: 'El error que vas a ver: un volumen con archivos de root', contenido: (<>
                     <p>Si el volumen ya tenía archivos, se quedan como estaban. Aquí alguien corrió una migración como root:</p>
                     <CodeBlock lang="shell" code={SALIDA_ROOT} />
-                    <p>El servicio arranca y lee, pero no puede escribir. Se arregla cambiando el dueño y reiniciando: el contenedor que ya estaba corriendo tenía la base abierta en solo lectura, y con el <code>chown</code> no bastó.</p>
+                    <p>El servicio arranca y lee, pero no puede escribir. Se arregla cambiando el dueño y reiniciando: el contenedor que ya estaba corriendo tenía la base abierta en solo lectura, y solo con el <code>chown</code> siguió respondiendo 500.</p>
                 </>) }]} />
 
                 <Box type="tip" label="Para consultar: lo mismo, escrito, con Compose">
@@ -3690,7 +3690,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 </Box>
 
                 <Box type="tip" label="Para consultar: quitar lo que no se usa">
-                    <p>Un servicio que solo escribe en <code>/datos</code> puede correr con el resto del sistema de archivos en solo lectura, y sin las <em>capacidades</em> con las que Linux reparte los poderes de root. Son dos recomendaciones de la guía de OWASP <Cita k='owasp-docker' loc='«RULE #3», «RULE #8»' />:</p>
+                    <p>Un servicio que solo escribe en <code>/datos</code> puede correr con el resto del sistema de archivos en solo lectura, y sin las <em>capacidades</em>, los poderes de root que Linux reparte por separado; Docker ya entrega solo una parte por defecto. Son dos recomendaciones de la guía de OWASP <Cita k='owasp-docker' loc='«RULE #3», «RULE #8»' />:</p>
                     <CodeBlock lang="shell" code={SALIDA_SOLO_LECTURA} />
                     <p className="mb-0">La misma guía recomienda pasar la imagen por un escáner, que busca vulnerabilidades conocidas, secretos y errores de configuración <Cita k='owasp-docker' loc='«RULE #9»' />.</p>
                 </Box>
@@ -3777,8 +3777,8 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 <p>Una etiqueta es un nombre que quien publica puede apuntar a otra imagen <Cita k='docker-doc-best-practices' loc='«Pin base image versions»' />. Suena a algo que le pasa a <code>latest</code>. Le pasó también a la etiqueta completa, con parche y todo:</p>
                 <CodeBlock lang="shell" code={SALIDA_ETIQUETA} />
                 <p>El primer comando dice qué imagen tiene el portátil bajo ese nombre; el segundo, a cuál apunta hoy Docker Hub. Mismo nombre, dos imágenes. Nüst y sus coautores lo advierten en sus reglas para <code>Dockerfile</code>s de ciencia de datos: una etiqueta con versión congela el programa, pero no la imagen, que puede cambiar, por ejemplo, para actualizar una biblioteca del sistema <Cita k='nust2020dockerfiles' loc='«Use version-specific tags»' />.</p>
-                <p>El <strong>digest</strong> sí identifica una imagen exacta: con él se obtiene siempre la misma, aunque la etiqueta se mueva. Tiene un costo: renuncias a los arreglos de seguridad que habrían llegado solos, y alguien tiene que subirlo a mano <Cita k='docker-doc-best-practices' loc='«Pin base image versions»' />. El <code>FROM</code> de <code>trm-api</code> lleva los dos, la etiqueta para las personas y el digest para Docker.</p>
-                <p>Quedarse en la etiqueta tampoco garantiza arreglos. Cuando sale un parche nuevo, la etiqueta del anterior queda disponible pero ya no se reconstruye <Cita k='docker-library-faq' loc='«What do you mean by &quot;Supported&quot;?»' />. Ya existe Python 3.14.11, así que la etiqueta <code>3.14.10-slim-bookworm</code> no debería recibir más. El curso se queda en la 3.14.10 para que todos tengan lo mismo; un servicio en producción debería subir, y volver a correr la suite.</p>
+                <p>El <strong>digest</strong> sí identifica una imagen exacta: con él se obtiene siempre la misma, aunque la etiqueta se mueva. Tiene un costo: renuncias a los arreglos de seguridad que habrían llegado solos, y alguien tiene que subirlo, a mano o con una herramienta que lo proponga, como Dependabot <Cita k='docker-doc-best-practices' loc='«Pin base image versions»' />. El <code>FROM</code> de <code>trm-api</code> lleva los dos, la etiqueta para las personas y el digest para Docker.</p>
+                <p>Quedarse en la etiqueta tampoco garantiza arreglos. Cuando sale un parche nuevo, la etiqueta del anterior suele quedar disponible, pero ya no se reconstruye <Cita k='docker-library-faq' loc='«What do you mean by &quot;Supported&quot;?»' />. Docker Hub ya ofrece la 3.14.11, así que la etiqueta <code>3.14.10-slim-bookworm</code> no debería recibir más. El curso se queda en la 3.14.10 para que todos tengan lo mismo; un servicio en producción debería subir, y volver a correr la suite.</p>
 
                 <h3>Construir dos veces lo mismo</h3>
                 <p>Con la base por digest y los paquetes por hash, ¿dos construcciones dan la misma imagen? Se construyó dos veces sin caché, en la misma máquina y el mismo día:</p>
@@ -3805,11 +3805,12 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                 </div>
                 <Fuente propia>a partir de la ejecución del 2026-12-15, con NumPy 2.5.5 en los tres sitios</Fuente>
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_NUMEROS} />) }]} />
-                <p>La diferencia más grande entre dos logaritmos es de 2 partes en 10¹⁶: no se ve en un VaR al centavo. Las dos causas están documentadas. El módulo <code>math</code> de Python es, en su mayor parte, una envoltura delgada sobre la biblioteca matemática de C de la plataforma <Cita k='python-doc-math' loc='«Constants»' />, y la de macOS no es la de Debian. NumPy, por su parte, elige al importarse la versión de cada operación que mejor aprovecha el procesador <Cita k='numpy-doc-simd' loc='«CPU/SIMD optimizations»' />, y sumar en otro orden redondea distinto.</p>
+                <p>La diferencia más grande entre dos logaritmos es de 2 partes en 10¹⁶: no se ve en un VaR al centavo. Los logaritmos salen iguales en los dos contenedores y distintos en el Mac, así que ahí no cuenta el procesador sino la biblioteca: el módulo <code>math</code> de Python, que los calcula, es en su mayor parte una envoltura delgada sobre la biblioteca matemática de C de la plataforma <Cita k='python-doc-math' loc='«Constants»' />, y la de macOS no es la de Debian.</p>
+                <p>El producto <code>x @ x</code>, en cambio, sale distinto en los tres. Lo hace una biblioteca de álgebra lineal, y <code>numpy.show_config()</code> dice cuál: Accelerate en el Mac y OpenBLAS en los contenedores, donde además el resultado cambia con el procesador. En las funciones propias de NumPy también cuenta el procesador: al importarse elige, entre las versiones que tiene de una, la más apropiada para el procesador <Cita k='numpy-doc-simd' loc='«CPU/SIMD optimizations»' />. Cada rutina puede sumar en otro orden, y el orden cambia el redondeo: en Python, <code>(0.1 + 0.2) + 0.3</code> no es igual a <code>0.1 + (0.2 + 0.3)</code>.</p>
                 <p>La consecuencia es la del capítulo 10: un resultado numérico se compara con una tolerancia elegida, como <code>abs=0.005</code> para un VaR en pesos. Una prueba que exija igualdad exacta puede pasar en tu máquina y fallar en la CI.</p>
 
                 <h3>La imagen no viaja a cualquier procesador</h3>
-                <p>La imagen construida en un Mac con procesador arm64 es para arm64. No corre en un servidor amd64, salvo emulada <Cita k='docker-doc-multi-platform' loc='«Why multi-platform builds?»' />. <code>docker build --platform linux/amd64</code> construye para el otro. Se hizo con <code>trm-api</code>, y las 147 pruebas pasan también en amd64. Es posible porque el digest de la base apunta a una lista con una imagen por arquitectura, y porque <code>requirements.lock</code> tiene los hashes de todas.</p>
+                <p>La imagen construida en un Mac con procesador arm64 es para arm64, y el código de un contenedor tiene que ser compatible con el procesador de la máquina: una imagen amd64 no corre en una máquina arm64 sin emulación <Cita k='docker-doc-multi-platform' loc='«Why multi-platform builds?»' />. Para un servidor amd64, <code>docker build --platform linux/amd64</code> construye la que hace falta; en el Mac, emulando ese procesador. Se hizo con <code>trm-api</code>, y las 147 pruebas pasan también en amd64. El mismo <code>Dockerfile</code> sirve para los dos porque el digest de la base apunta a una lista con una imagen por arquitectura, y porque <code>requirements.lock</code> tiene los hashes de todas.</p>
 
                 <Ejercicio tipo="E8"><MCQ
                     pregunta={<>Tu compañero entrega un modelo con esta nota: «Es reproducible: aquí está el <code>Dockerfile</code>, que parte de <code>python:3.14-slim</code> e instala <code>numpy</code> y <code>scikit-learn</code>». En dos años hay que repetir sus resultados. ¿Qué le pides?</>}
@@ -3861,7 +3862,7 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                     { num: 6, title: 'Comparar', desc: 'Las mismas peticiones aquí y allá, y explicar cada diferencia' },
                     { num: 7, title: 'Fijar', desc: 'Base por digest, paquetes por hash y la imagen guardada' },
                 ]} />
-                <p>La imagen fija el sistema, Python, las bibliotecas y los paquetes. No fija el núcleo, el procesador, la hora ni los datos. Lo que tu servicio necesite de esa segunda lista lo tiene que pedir el código de forma explícita, o comprobarlo una prueba.</p>
+                <p>La imagen fija el sistema, Python, las bibliotecas y los paquetes. No fija el núcleo, el procesador, el reloj ni los datos. Lo que tu servicio necesite de esa segunda lista lo tiene que pedir el código de forma explícita, o comprobarlo una prueba.</p>
 
                 <h3>Puente al capítulo 12</h3>
                 <p>La imagen está en tu máquina, y la construiste y la probaste a mano. En el capítulo 12, cada <code>push</code> corre la suite en una máquina que no es la tuya, y <code>trm-api</code> se despliega en un servidor. Ahí vuelven dos cosas de este capítulo: la variable <code>PORT</code> y la pregunta de dónde quedan los datos.</p>
