@@ -145,6 +145,31 @@
     "language": "en"
   },
   {
+    "id": "boettiger2015docker",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Boettiger",
+        "given": "Carl"
+      }
+    ],
+    "title": "An introduction to Docker for reproducible research",
+    "container-title": "ACM SIGOPS Operating Systems Review",
+    "issued": {
+      "date-parts": [
+        [
+          "2015"
+        ]
+      ]
+    },
+    "volume": "49",
+    "issue": "1",
+    "page": "71-79",
+    "DOI": "10.1145/2723872.2723882",
+    "URL": "https://doi.org/10.1145/2723872.2723882",
+    "language": "en"
+  },
+  {
     "id": "bray2017json",
     "type": "report",
     "author": [
@@ -288,6 +313,189 @@
     "language": "en"
   },
   {
+    "id": "debian-doc-lts",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Debian"
+      }
+    ],
+    "title": "LTS",
+    "container-title": "Debian Wiki",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://wiki.debian.org/LTS",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-best-practices",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Building best practices",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/building/best-practices/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-cache-invalidation",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Build cache invalidation",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/cache/invalidation/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-compose",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Docker Compose",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/compose/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-context",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Build context",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/concepts/context/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-dockerfile",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Dockerfile reference",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/reference/dockerfile/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-multi-platform",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Multi-platform builds",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/building/multi-platform/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-multi-stage",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Multi-stage builds",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/building/multi-stage/",
+    "language": "en"
+  },
+  {
     "id": "docker-doc-overview",
     "type": "webpage",
     "author": [
@@ -308,6 +516,29 @@
       ]
     },
     "URL": "https://docs.docker.com/get-started/docker-overview/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-port-publishing",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Port publishing and mapping",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/engine/network/port-publishing/",
     "language": "en"
   },
   {
@@ -356,6 +587,167 @@
     "language": "en"
   },
   {
+    "id": "docker-doc-run",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "<span class=\"nocase\">docker container run</span>",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/reference/cli/docker/container/run/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-secrets",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Build secrets",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/build/building/secrets/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-stop",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "<span class=\"nocase\">docker container stop</span>",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/reference/cli/docker/container/stop/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-storage",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Storage",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/engine/storage/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-userns",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Isolate containers with a user namespace",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/engine/security/userns-remap/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-volumes",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "Volumes",
+    "container-title": "Docker Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/engine/storage/volumes/",
+    "language": "en"
+  },
+  {
+    "id": "docker-doc-what-is-a-container",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Docker",
+        "given": "Inc."
+      }
+    ],
+    "title": "What is a container?",
+    "container-title": "Docker Learn",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.docker.com/learn/content/what-is-a-container/",
+    "language": "en"
+  },
+  {
     "id": "docker-hub-python",
     "type": "webpage",
     "author": [
@@ -376,6 +768,50 @@
       ]
     },
     "URL": "https://hub.docker.com/_/python",
+    "language": "en"
+  },
+  {
+    "id": "docker-library-faq",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "docker-library"
+      }
+    ],
+    "title": "Frequently asked questions",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://github.com/docker-library/faq",
+    "language": "en"
+  },
+  {
+    "id": "docker-library-official-images",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "docker-library"
+      }
+    ],
+    "title": "Docker Official Images",
+    "container-title": "GitHub",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://github.com/docker-library/official-images",
     "language": "en"
   },
   {
@@ -632,6 +1068,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-docker",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "FastAPI in Containers - Docker",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/deployment/docker/",
     "language": "en"
   },
   {
@@ -2103,6 +2562,50 @@
     "language": "en"
   },
   {
+    "id": "man7-cgroups",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Linux man-pages project"
+      }
+    ],
+    "title": "<span class=\"nocase\">cgroups</span>(7)",
+    "container-title": "man7.org",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://man7.org/linux/man-pages/man7/cgroups.7.html",
+    "language": "en"
+  },
+  {
+    "id": "man7-namespaces",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Linux man-pages project"
+      }
+    ],
+    "title": "<span class=\"nocase\">namespaces</span>(7)",
+    "container-title": "man7.org",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+    "language": "en"
+  },
+  {
     "id": "mckinney2010data",
     "type": "paper-conference",
     "author": [
@@ -2367,6 +2870,28 @@
     "language": "en"
   },
   {
+    "id": "numpy-doc-simd",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "title": "CPU/SIMD optimizations",
+    "container-title": "NumPy manual",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://numpy.org/doc/stable/reference/simd/index.html",
+    "language": "en"
+  },
+  {
     "id": "numpy-doc-var",
     "type": "webpage",
     "author": [
@@ -2386,6 +2911,55 @@
       ]
     },
     "URL": "https://numpy.org/doc/stable/reference/generated/numpy.var.html",
+    "language": "en"
+  },
+  {
+    "id": "nust2020dockerfiles",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Nüst",
+        "given": "Daniel"
+      },
+      {
+        "family": "Sochat",
+        "given": "Vanessa"
+      },
+      {
+        "family": "Marwick",
+        "given": "Ben"
+      },
+      {
+        "family": "Eglen",
+        "given": "Stephen J."
+      },
+      {
+        "family": "Head",
+        "given": "Tim"
+      },
+      {
+        "family": "Hirst",
+        "given": "Tony"
+      },
+      {
+        "family": "Evans",
+        "given": "Benjamin D."
+      }
+    ],
+    "title": "Ten simple rules for writing Dockerfiles for reproducible data science",
+    "container-title": "PLOS Computational Biology",
+    "issued": {
+      "date-parts": [
+        [
+          "2020"
+        ]
+      ]
+    },
+    "volume": "16",
+    "issue": "11",
+    "page": "e1008316",
+    "DOI": "10.1371/journal.pcbi.1008316",
+    "URL": "https://doi.org/10.1371/journal.pcbi.1008316",
     "language": "en"
   },
   {
@@ -3258,6 +3832,28 @@
       ]
     },
     "URL": "https://pip.pypa.io/en/stable/cli/pip_freeze/",
+    "language": "en"
+  },
+  {
+    "id": "pip-doc-lock",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "The pip developers"
+      }
+    ],
+    "title": "<span class=\"nocase\">pip lock</span>",
+    "container-title": "<span class=\"nocase\">pip</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://pip.pypa.io/en/stable/cli/pip_lock/",
     "language": "en"
   },
   {
@@ -4344,6 +4940,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-datetime",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">datetime</span> — Basic date and time types",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/datetime.html",
+    "language": "en"
+  },
+  {
     "id": "python-doc-exceptions",
     "type": "webpage",
     "author": [
@@ -4762,6 +5380,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-zoneinfo",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">zoneinfo</span> — IANA time zone support",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/zoneinfo.html",
+    "language": "en"
+  },
+  {
     "id": "python-dotenv-doc-reference",
     "type": "webpage",
     "author": [
@@ -4973,6 +5613,28 @@
       ]
     },
     "URL": "https://render.com/docs/python-version",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-web-services",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Web Services",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/web-services",
     "language": "en"
   },
   {
@@ -6000,6 +6662,50 @@
     "page": "677-680",
     "DOI": "10.1126/science.103.2684.677",
     "URL": "https://doi.org/10.1126/science.103.2684.677",
+    "language": "en"
+  },
+  {
+    "id": "uv-doc-cli",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Astral"
+      }
+    ],
+    "title": "Commands",
+    "container-title": "<span class=\"nocase\">uv</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.astral.sh/uv/reference/cli/",
+    "language": "en"
+  },
+  {
+    "id": "uv-doc-compile",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Astral"
+      }
+    ],
+    "title": "Locking environments",
+    "container-title": "<span class=\"nocase\">uv</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          15
+        ]
+      ]
+    },
+    "URL": "https://docs.astral.sh/uv/pip/compile/",
     "language": "en"
   },
   {
