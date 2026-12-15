@@ -143,6 +143,7 @@ siguen vivas, y `montar.py` necesita las piezas.
 | `deduplicar.py` | Un componente de sección del heredado → un componente de sección de LP-CORE, quitándole lo que la plantilla ya pone. Saca los `usePlotly` a `graficas.jsx` y pega las constantes de código en su `CodeBlock`. Ver abajo. |
 | `estilos.py` | Rescata del `<style>` original sólo las reglas de los diagramas propios que LP-CORE no cubre, con las variables resueltas. Mira las secciones **y** `graficas.jsx`, y cuenta como clase el `height` de un `ChartFrame`: es lo que el componente pone en el `div` de la gráfica, y sin su regla el marco mide cero sin que Plotly se queje. |
 | `montar.py` | Arma el archivo sobre `lp-base.html`: `<head>`, `CONFIG`, CSS, gráficas, secciones y `curriculum`. Poda lo que quede de la demo de LPF. |
+| `parche_cabecera_codigo.py` | Hace que la cabecera de `CodeBlock` se parta a 375 px (`flex-wrap` en `.lp-code-header`; `min-width: 0` y `overflow-wrap: anywhere` en `.lp-code-title`), que LP-CORE dejaba rígida y con los botones fuera de la pantalla. `montar.py` lo aplica a la plantilla; sin argumentos, el guion lo aplica en el sitio a los capítulos y talleres ya montados, sin remontarlos. Idempotente. |
 | `auditar.py` | Comprueba que no se perdió contenido: cada palabra del origen, con su frecuencia, tiene que estar en el JSX. |
 
 ## La familia `courseData`

@@ -34,6 +34,8 @@ import sys
 import textwrap
 from pathlib import Path
 
+from parche_cabecera_codigo import ReglaNoEncontrada, parchear as parchear_cabecera
+
 # El JSX de una pieza sale a ras de margen y hay que encajarlo dentro de la
 # plantilla, que lo quiere sangrado. Pero `textwrap.indent` sangra TODAS las
 # líneas, y dentro de un `code={`…`}` las líneas no son JSX: son el programa
@@ -319,7 +321,18 @@ def main():
 
     texto = base.read_text(encoding="utf-8")
 
-    faltan = [g for g in GRAMATICAS if g not in texto[:texto.index("</head>")]]
+    # La cabecera de `CodeBlock` de LP-CORE no se parte a 375 px y deja los
+    # botones fuera de la pantalla. Se corrige aquí, sobre la plantilla, para
+    # que ningún remontaje vuelva a traerla rígida. Ver parche_cabecera_codigo.py.
+    try:
+        texto, _ = parchear_cabecera(texto)
+    except ReglaNoEncontrada as e:
+        print(f"ERROR: {e} en la plantilla. Si LP-CORE cambió la cabecera de\n"
+              f"       `CodeBlock`, hay que actualizar parche_cabecera_codigo.py.",
+              file=sys.stderr)
+        return 1
+
+    faltan =[g for g in GRAMATICAS if g not in texto[:texto.index("</head>")]]
     if faltan:
         print(f"ERROR: la plantilla no carga {', '.join(faltan)}. Los bloques de esos "
               f"lenguajes saldrían sin resaltar y sin avisar.", file=sys.stderr)
