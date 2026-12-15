@@ -1780,7 +1780,7 @@ const ReproducibleSection = () => (
             <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_PIP_COMPILE} />) }]} />
             <Fuente propia>ejecución del docente el 2026-12-14, con pip-tools 7.7.0 y Python 3.14.4</Fuente>
             <p>Con hashes, pip entra en su modo de verificación: compara cada archivo descargado con el hash local, lo que protege de una manipulación remota y de problemas de la red <Cita k='pip-doc-secure-installs' loc='«Hash-checking Mode»' />. Por defecto, el modo es todo o nada: exige hash para todas las dependencias, y que cada una esté fijada <Cita k='pip-doc-secure-installs' loc='«Additional restrictions»' />; desde pip 26.2, <code>--no-require-hashes</code> quita esa exigencia: los hashes se verifican solo en los requisitos que los traen <Cita k='pip-doc-secure-installs' loc='«Disabling automatic enforcement of hash checking mode»' />. Lo que no hace falta temer es que alguien suba otra vez el mismo archivo con otro contenido: PyPI no deja reusar un nombre de archivo, así que cada archivo de una versión publicada (el código fuente o una rueda) siempre tiene el mismo contenido, que se puede borrar pero no cambiar <Cita k='pypi-doc-troubleshooting' loc='«Why am I getting a "Filename or contents already exists" or "Filename has been previously used" error?»' />.</p>
-            <p className="mb-0"><code>trm-api</code> no cambia su <code>requirements.txt</code>: el capítulo 11 fija el resto del entorno con un contenedor, y ahí vuelve la pregunta.</p>
+            <p className="mb-0">En <code>cap-10</code>, <code>trm-api</code> se queda con su <code>requirements.txt</code>. El capítulo 11 agrega el <code>requirements.lock</code>, porque una imagen que se reconstruye meses después necesita los mismos paquetes.</p>
         </Box>
 
         <h3>Desde cero</h3>
@@ -1849,7 +1849,7 @@ const SintesisSection = () => (
         ]} />
 
         <h3>Puente al capítulo 11</h3>
-        <p>«Desde cero» todavía supone dos cosas: que la máquina tiene Python 3.14, y que los paquetes que <code>requirements.txt</code> no nombra se resuelven igual. En el capítulo 11, <code>trm-api</code> entra en un contenedor de Docker, que fija el sistema, Python y cada paquete instalado. La suite de este capítulo, con <code>test_entorno.py</code> incluido, corre adentro.</p>
+        <p>«Desde cero» todavía supone dos cosas: que la máquina tiene Python 3.14, y que los paquetes que <code>requirements.txt</code> no nombra se resuelven igual. En el capítulo 11, <code>trm-api</code> entra en un contenedor de Docker, que fija el sistema, Python y cada paquete instalado, también los que nadie nombró. La suite de este capítulo corre adentro, y el capítulo comprueba qué queda igual y qué no.</p>
 
         <Quiz titulo="Comprueba lo que entendiste" preguntas={[
             {

@@ -738,7 +738,7 @@ const CronogramaPeticiones = () => {
 const DePortatilAProduccion = () => (
     <figure className="my-8">
         <div className="overflow-x-auto"><svg viewBox="0 0 660 200" className="w-full h-auto" style={{ minWidth: 560 }} role="img"
-            aria-label="Dos filas. Arriba, en tu portátil: la terminal corre uvicorn app:app con --app-dir src y --reload, que escucha en 127.0.0.1:8000, y solo tu navegador llega. Abajo, en producción: un contenedor de Docker de la semana 11 corre uvicorn app.main:app con --host 0.0.0.0 y --port 8000, sin --reload, y Render, en la semana 12, le pasa las peticiones de cualquier cliente.">
+            aria-label="Dos filas. Arriba, en tu portátil: la terminal corre uvicorn app:app con --app-dir src y --reload, que escucha en 127.0.0.1:8000, y solo tu navegador llega. Abajo, en producción: un contenedor de Docker de la semana 11 corre uvicorn app:app con --app-dir src, --host 0.0.0.0 y --port 8000, sin --reload, y Render, en la semana 12, le pasa las peticiones de cualquier cliente.">
             <defs>
                 <marker id="flecha-m5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
                     <path d="M0,0 L10,5 L0,10 z" fill="#3D008D" />
@@ -761,11 +761,11 @@ const DePortatilAProduccion = () => (
             <text x="225" y="171" fontSize="10" textAnchor="middle" fill="#4b5563">semana 12</text>
             <line x1="282" y1="157" x2="296" y2="157" stroke="#B45309" strokeWidth="1.5" markerEnd="url(#flecha-m5)" />
             <rect x="300" y="132" width="350" height="50" rx="8" fill="#FEF3C7" stroke="#B45309" />
-            <text x="475" y="153" fontSize="10.5" textAnchor="middle" fontFamily="monospace">uvicorn app.main:app --host 0.0.0.0 --port 8000</text>
+            <text x="475" y="153" fontSize="9.5" textAnchor="middle" fontFamily="monospace">uvicorn app:app --app-dir src --host 0.0.0.0 --port 8000</text>
             <text x="475" y="171" fontSize="10" textAnchor="middle" fill="#4b5563">dentro de un contenedor de Docker (semana 11) · sin --reload</text>
         </svg></div>
         <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. El mismo servidor y la misma aplicación; cambian el comando y quién llega.</figcaption>
-        <Fuente propia>según el plan del curso; el comando de abajo es el <code>CMD</code> del Dockerfile del capítulo 11</Fuente>
+        <Fuente propia>según el plan del curso; el comando de abajo sale del <code>CMD</code> del <code>Dockerfile</code> de <code>trm-api</code> (capítulo 11)</Fuente>
     </figure>
 );
 
@@ -887,7 +887,7 @@ app = FastAPI()`} />
 uvicorn main:app --reload
 
 # El mismo objeto, cuando el código vive en el paquete app/ (app/main.py).
-# Es lo que usa el proyecto integrador y el Dockerfile de la semana 11.
+# Es lo que usa el proyecto integrador.
 uvicorn app.main:app --reload`} />
         <p>Que el paquete y la variable se llamen los dos <code>app</code> es una coincidencia frecuente, y por eso <code>app.main:app</code> parece un trabalenguas. A la izquierda de los dos puntos está <strong>dónde</strong>; a la derecha, <strong>cómo se llama</strong>.</p>
 
@@ -1230,8 +1230,9 @@ const ProduccionSection = () => (
         <DePortatilAProduccion />
 
         <h3>El comando de producción</h3>
-        <p>En la semana 11, el <code>Dockerfile</code> de tu proyecto termina con esta línea:</p>
-        <CodeBlock title="Dockerfile (semana 11)" lang="dockerfile" code={`CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]`} />
+        <p>En la semana 11, <code>trm-api</code> entra en un contenedor. La primera versión de su <code>Dockerfile</code> que levanta el servicio podría terminar así:</p>
+        <CodeBlock title="Dockerfile" lang="dockerfile" code={`CMD ["uvicorn", "app:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "8000"]`} />
+        <p>El definitivo agrega dos cosas: aplica antes las migraciones de la base y lee el puerto de una variable de entorno. El comando de uvicorn es el mismo:</p>
         <ul>
             <li><strong>Es uvicorn, sin <code>--reload</code>.</strong> En producción el código no cambia mientras corre, y <code>--reload</code> es para el desarrollo local <Cita k='uvicorn-doc-deployment' loc='«Running from the command line»' />.</li>
             <li><strong><code>--host 0.0.0.0</code></strong> hace que el servicio esté disponible en la red, no solo en la máquina donde corre; sin esa opción, uvicorn escucha en <code>127.0.0.1</code> <Cita k='uvicorn-doc-settings' loc='«Socket Binding»' />. Dentro de un contenedor, eso es indispensable: las peticiones llegan de fuera.</li>
