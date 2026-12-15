@@ -517,8 +517,8 @@ with motor.begin() as c:
 const SALIDA_AUTOINC = `sin_autoincrement: ids [1, 2, 3] (la nueva recibió el 3)
 con_autoincrement: ids [1, 2, 4] (la nueva recibió el 4)`;
 
-const CODIGO_CONFIG_DB = `# La base de datos (capítulo 9). Sin prefijo también vale DATABASE_URL, la variable que pone Render (capítulo 12)
-# y la que pide el Taller del Corte II. Si la URL lleva contraseña (PostgreSQL), va en el .env, nunca en el código.
+const CODIGO_CONFIG_DB = `# La base de datos (capítulo 9). Sin prefijo también vale DATABASE_URL, el nombre corriente para esta variable
+# y el que pide el Taller del Corte II. Si la URL lleva contraseña (PostgreSQL), va en el .env, nunca en el código.
 database_url: str = Field(default="sqlite:///trm.db", validation_alias=AliasChoices("TRM_DATABASE_URL", "DATABASE_URL"))`;
 
 const CODIGO_DEP_DB = `def get_fuente(config: Config) -> Iterator[FuenteTRM]:
