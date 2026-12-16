@@ -1025,6 +1025,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-conditional-openapi",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Conditional OpenAPI",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/how-to/conditional-openapi/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-dependencies",
     "type": "webpage",
     "author": [
@@ -1068,6 +1091,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-deploy-concepts",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Deployments concepts",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/deployment/concepts/",
     "language": "en"
   },
   {
@@ -1856,6 +1902,70 @@
     "language": "en"
   },
   {
+    "id": "fowler2013cd",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Fowler",
+        "given": "Martin"
+      }
+    ],
+    "title": "Continuous delivery",
+    "container-title": "martinfowler.com",
+    "issued": {
+      "date-parts": [
+        [
+          "2013",
+          5,
+          30
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://martinfowler.com/bliki/ContinuousDelivery.html",
+    "language": "en"
+  },
+  {
+    "id": "fowler2024ci",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Fowler",
+        "given": "Martin"
+      }
+    ],
+    "title": "Continuous integration",
+    "container-title": "martinfowler.com",
+    "issued": {
+      "date-parts": [
+        [
+          "2024",
+          1,
+          18
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://martinfowler.com/articles/continuousIntegration.html",
+    "language": "en"
+  },
+  {
     "id": "friedman2019newyear",
     "type": "webpage",
     "author": [
@@ -2006,6 +2116,248 @@
     "language": "en"
   },
   {
+    "id": "github-doc-actions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Understanding GitHub Actions",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-billing-actions",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "GitHub Actions billing",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-ci",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Continuous integration",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/get-started/continuous-integration",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-events",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Events that trigger workflows",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-postgres-service",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Creating PostgreSQL service containers",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-protected-branches",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "About protected branches",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-required-checks",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Troubleshooting required status checks",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-rulesets",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "About rulesets",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-runners",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "GitHub-hosted runners reference",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-secrets",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Secrets",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/concepts/security/secrets",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-secure-use",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Secure use reference",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "language": "en"
+  },
+  {
     "id": "github-doc-sensitive-data",
     "type": "webpage",
     "author": [
@@ -2025,6 +2377,28 @@
       ]
     },
     "URL": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+    "language": "en"
+  },
+  {
+    "id": "github-doc-workflow-syntax",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "GitHub"
+      }
+    ],
+    "title": "Workflow syntax for GitHub Actions",
+    "container-title": "GitHub Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
     "language": "en"
   },
   {
@@ -2662,6 +3036,33 @@
     "language": "en"
   },
   {
+    "id": "mell2011nist",
+    "type": "report",
+    "author": [
+      {
+        "family": "Mell",
+        "given": "Peter"
+      },
+      {
+        "family": "Grance",
+        "given": "Timothy"
+      }
+    ],
+    "title": "The NIST definition of cloud computing",
+    "publisher": "National Institute of Standards and Technology",
+    "issued": {
+      "date-parts": [
+        [
+          "2011"
+        ]
+      ]
+    },
+    "number": "Special Publication 800-145",
+    "DOI": "10.6028/NIST.SP.800-145",
+    "URL": "https://doi.org/10.6028/NIST.SP.800-145",
+    "language": "en"
+  },
+  {
     "id": "mueller-spec0",
     "type": "webpage",
     "author": [
@@ -3044,6 +3445,28 @@
       ]
     },
     "URL": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+    "language": "en"
+  },
+  {
+    "id": "owasp-logging",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "OWASP Foundation"
+      }
+    ],
+    "title": "Logging cheat sheet",
+    "container-title": "OWASP Cheat Sheet Series",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
     "language": "en"
   },
   {
@@ -4874,6 +5297,28 @@
     "language": "en"
   },
   {
+    "id": "python-doc-cmdline",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "Command line and environment",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/using/cmdline.html",
+    "language": "en"
+  },
+  {
     "id": "python-doc-compound",
     "type": "webpage",
     "author": [
@@ -5047,6 +5492,28 @@
       ]
     },
     "URL": "https://docs.python.org/3.14/library/json.html",
+    "language": "en"
+  },
+  {
+    "id": "python-doc-logging-lib",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "title": "<span class=\"nocase\">logging</span> — Logging facility for Python",
+    "container-title": "Python documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.python.org/3.14/library/logging.html",
     "language": "en"
   },
   {
@@ -5594,6 +6061,204 @@
     "language": "en"
   },
   {
+    "id": "render-doc-blueprint",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Blueprint YAML reference",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/blueprint-spec",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-configure-env",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Environment variables and secrets",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/configure-environment-variables",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-deploys",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Deploying on Render",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/deploys",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-docker",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Docker on Render",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/docker",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-env-vars",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Default environment variables",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/environment-variables",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-free",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Deploy for free",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/free",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-health-checks",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Health checks",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/health-checks",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-logging",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Logs in the Render Dashboard",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/logging",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-postgres",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Create and connect to Render Postgres",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/postgresql-creating-connecting",
+    "language": "en"
+  },
+  {
     "id": "render-doc-python",
     "type": "webpage",
     "author": [
@@ -5613,6 +6278,50 @@
       ]
     },
     "URL": "https://render.com/docs/python-version",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-rollbacks",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Rollbacks",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/rollbacks",
+    "language": "en"
+  },
+  {
+    "id": "render-doc-troubleshooting",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Render"
+      }
+    ],
+    "title": "Troubleshooting your deploy",
+    "container-title": "Render Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://render.com/docs/troubleshooting-deploys",
     "language": "en"
   },
   {
@@ -6362,6 +7071,28 @@
       ]
     },
     "URL": "https://docs.sqlalchemy.org/en/21/core/pooling.html",
+    "language": "en"
+  },
+  {
+    "id": "sqlalchemy-doc-postgresql",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "SQLAlchemy"
+      }
+    ],
+    "title": "PostgreSQL",
+    "container-title": "SQLAlchemy 2.1 documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          16
+        ]
+      ]
+    },
+    "URL": "https://docs.sqlalchemy.org/en/21/dialects/postgresql.html",
     "language": "en"
   },
   {
