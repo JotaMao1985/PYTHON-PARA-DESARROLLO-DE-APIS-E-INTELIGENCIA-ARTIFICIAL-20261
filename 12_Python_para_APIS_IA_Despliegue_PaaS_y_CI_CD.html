@@ -3550,7 +3550,7 @@ docker rm -f trm trm-pg; docker network rm red-trm      # al terminar`;
                 <h3>La primera petición de la mañana</h3>
                 <p>Con el servicio en línea se esperaron 17 minutos sin hacerle peticiones, y después se le pidieron cuatro seguidas:</p>
                 <CodeBlock lang="shell" code={SALIDA_SUSPENSION} />
-                <p>La primera tardó 34 segundos y las otras, unas décimas. Render habla de cerca de un minuto, así que no cuentes con un valor fijo. Una parte de la espera es el arranque completo, con la migración: en local, con 0,1 de CPU y otro procesador, fueron unos 40 segundos. La exposición creada antes seguía ahí, porque está en PostgreSQL. Un cliente con un tiempo de espera de 10 segundos habría visto una falla en un servicio que estaba sano.</p>
+                <p>La primera tardó 34 segundos y las otras, unas décimas. Render habla de cerca de un minuto, así que no cuentes con un valor fijo. Una parte de la espera es el arranque completo, con la migración: en local, con 0,1 de CPU y otro procesador, fueron unos 16 segundos. La exposición creada antes seguía ahí, porque está en PostgreSQL. Un cliente con un tiempo de espera de 10 segundos habría visto una falla en un servicio que estaba sano.</p>
 
                 <Emparejamiento
                     titulo="¿Dónde miras primero?"
