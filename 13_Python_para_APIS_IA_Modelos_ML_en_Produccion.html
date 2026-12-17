@@ -3542,7 +3542,24 @@ TRM_MODELO=artefactos/volatilidad-2.joblib uvicorn app:app --app-dir src`} />
                 /></Ejercicio>
 
                 <h3>En Render</h3>
-                <p>PENDIENTE</p>
+                <p>Al fusionar <code>cap-13</code> en <code>main</code>, Render desplegó la versión nueva en 1 minuto y 33 segundos. Mientras tanto se le preguntó 50 veces por <code>/health</code>, y todas las veces contestó 200.</p>
+                <p>Lo que más se nota es despertar. Tras 15 minutos sin peticiones Render suspendió el servicio, como en el capítulo 12, y la petición siguiente tardó 48,5 segundos. El registro muestra en qué se fueron:</p>
+                <div className="overflow-x-auto">
+                    <table>
+                        <thead><tr><th>Segundo</th><th>En el registro</th><th>Qué acaba de pasar</th></tr></thead>
+                        <tbody>
+                            <tr><td>0</td><td>Nada todavía</td><td>Llega la petición</td></tr>
+                            <tr><td>25</td><td><code>Context impl PostgresqlImpl</code></td><td>El contenedor arrancó y Alembic se conectó a la base</td></tr>
+                            <tr><td>40</td><td><code>Started server process</code></td><td>Python importó la aplicación, con scikit-learn</td></tr>
+                            <tr><td>47</td><td><code>Application startup complete</code></td><td>El <code>lifespan</code> revisó la base, cargó el modelo y comprobó el caso conocido</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <Fuente propia>con el registro de <code>trm-api</code> en el plan gratuito de Render, una sola vez, el 2026-12-17</Fuente>
+                <p>Con <code>cap-12</code> la misma prueba dio 34 segundos. No le atribuyas los 14 de diferencia al modelo: es una medición de cada versión, en días distintos. En local, con 0,1 CPU y tres arranques por versión, fueron 4.</p>
+                <p>Ya despierto, <code>POST /predict</code> contestó en unos 0,3 segundos. Casi todo es el viaje por la red: en el registro, la ruta tarda entre 13 y 32 milisegundos, y el modelo, menos de medio.</p>
+                <p>La memoria no se puede ver: el panel la muestra solo en los planes de pago. Por eso conviene medirla en local antes de desplegar.</p>
+                <p>Las 45 semanas de la sección 7 dieron en Render lo mismo que en local, <code>no_se_sabe</code>. Esas predicciones viven en la base gratuita, que vence a los 30 días. Si el proyecto las necesita para decidir cuándo reentrenar, hay que exportarlas antes.</p>
             </div>
         );
 
