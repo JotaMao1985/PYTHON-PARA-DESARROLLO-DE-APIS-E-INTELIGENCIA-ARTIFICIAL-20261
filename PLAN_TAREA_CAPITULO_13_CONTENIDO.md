@@ -92,6 +92,8 @@ Al azar parece que conviene el bosque. En orden, el bosque es peor que la regres
 | Memoria en reposo | 79 MB | 135 MB |
 | Primera respuesta con 0,1 CPU | 15,9 s | 19,8 s |
 
+Los tiempos sirven para comparar las dos columnas, no como cifra final: en el 12, otra medición con 0,1 CPU dio cerca de 40 s. Se vuelven a medir en Render.
+
 El modelo son cuatro números. Con ellos y una multiplicación, la respuesta es idéntica a la de scikit-learn.
 
 **4. El arranque protege.** Si al archivo le cambia un byte, el servicio no arranca y dice por qué. El artefacto guardado en el Mac con Python 3.14.4 da la misma respuesta en la imagen con 3.14.10.
