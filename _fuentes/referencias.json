@@ -145,6 +145,28 @@
     "language": "en"
   },
   {
+    "id": "banrep-intervencion",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Banco de la República"
+      }
+    ],
+    "title": "¿Cuáles son los mecanismos de intervención del Banco de la República en el mercado cambiario?",
+    "container-title": "Banco de la República",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://www.banrep.gov.co/es/cuales-son-mecanismos-intervencion-del-banco-republica-el-mercado-cambiario",
+    "language": "es"
+  },
+  {
     "id": "boettiger2015docker",
     "type": "article-journal",
     "author": [
@@ -264,6 +286,52 @@
       ]
     },
     "URL": "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html",
+    "language": "en"
+  },
+  {
+    "id": "corsi2012har",
+    "type": "chapter",
+    "author": [
+      {
+        "family": "Corsi",
+        "given": "Fulvio"
+      },
+      {
+        "family": "Audrino",
+        "given": "Francesco"
+      },
+      {
+        "family": "Renò",
+        "given": "Roberto"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Bauwens",
+        "given": "Luc"
+      },
+      {
+        "family": "Hafner",
+        "given": "Christian"
+      },
+      {
+        "family": "Laurent",
+        "given": "Sébastien"
+      }
+    ],
+    "title": "HAR modeling for realized volatility forecasting",
+    "container-title": "Handbook of volatility models and their applications",
+    "publisher": "Wiley",
+    "issued": {
+      "date-parts": [
+        [
+          "2012"
+        ]
+      ]
+    },
+    "page": "363-382",
+    "DOI": "10.1002/9781118272039.ch15",
+    "URL": "https://doi.org/10.1002/9781118272039.ch15",
     "language": "en"
   },
   {
@@ -1048,6 +1116,29 @@
     "language": "en"
   },
   {
+    "id": "fastapi-doc-cors",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "CORS (Cross-Origin Resource Sharing)",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/cors/",
+    "language": "en"
+  },
+  {
     "id": "fastapi-doc-dependencies",
     "type": "webpage",
     "author": [
@@ -1482,6 +1573,29 @@
       ]
     },
     "URL": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+    "language": "en"
+  },
+  {
+    "id": "fastapi-doc-static",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Ramírez",
+        "given": "Sebastián"
+      }
+    ],
+    "title": "Static files",
+    "container-title": "FastAPI documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://fastapi.tiangolo.com/tutorial/static-files/",
     "language": "en"
   },
   {
@@ -2711,6 +2825,41 @@
     "URL": "https://github.com/encode/httpx"
   },
   {
+    "id": "hyndman2021fpp3",
+    "type": "book",
+    "author": [
+      {
+        "family": "Hyndman",
+        "given": "Rob J."
+      },
+      {
+        "family": "Athanasopoulos",
+        "given": "George"
+      }
+    ],
+    "title": "Forecasting: Principles and practice",
+    "publisher": "OTexts",
+    "issued": {
+      "date-parts": [
+        [
+          "2021"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "edition": "3",
+    "URL": "https://otexts.com/fpp3/",
+    "language": "en"
+  },
+  {
     "id": "hypothesis-doc-api",
     "type": "webpage",
     "author": [
@@ -2752,6 +2901,28 @@
       ]
     },
     "URL": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+    "language": "en"
+  },
+  {
+    "id": "joblib-doc-persistence",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "Joblib developers"
+      }
+    ],
+    "title": "Serialization and memory-mapped loading",
+    "container-title": "<span class=\"nocase\">joblib</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://joblib.readthedocs.io/en/stable/user_guide/persistence.html",
     "language": "en"
   },
   {
@@ -3033,6 +3204,72 @@
     "edition": "3",
     "ISBN": "978-1-0981-0403-0",
     "URL": "https://wesmckinney.com/book/",
+    "language": "en"
+  },
+  {
+    "id": "mdn-doc-cors",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "MDN contributors"
+      }
+    ],
+    "title": "Cross-Origin Resource Sharing (CORS)",
+    "container-title": "MDN Web Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+    "language": "en"
+  },
+  {
+    "id": "mdn-doc-fetch",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "MDN contributors"
+      }
+    ],
+    "title": "Window: <span class=\"nocase\">fetch()</span> method",
+    "container-title": "MDN Web Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+    "language": "en"
+  },
+  {
+    "id": "mdn-doc-same-origin",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "MDN contributors"
+      }
+    ],
+    "title": "Same-origin policy",
+    "container-title": "MDN Web Docs",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
     "language": "en"
   },
   {
@@ -6691,6 +6928,96 @@
     "language": "en"
   },
   {
+    "id": "sculley2015debt",
+    "type": "paper-conference",
+    "author": [
+      {
+        "family": "Sculley",
+        "given": "D."
+      },
+      {
+        "family": "Holt",
+        "given": "Gary"
+      },
+      {
+        "family": "Golovin",
+        "given": "Daniel"
+      },
+      {
+        "family": "Davydov",
+        "given": "Eugene"
+      },
+      {
+        "family": "Phillips",
+        "given": "Todd"
+      },
+      {
+        "family": "Ebner",
+        "given": "Dietmar"
+      },
+      {
+        "family": "Chaudhary",
+        "given": "Vinay"
+      },
+      {
+        "family": "Young",
+        "given": "Michael"
+      },
+      {
+        "family": "Crespo",
+        "given": "Jean-François"
+      },
+      {
+        "family": "Dennison",
+        "given": "Dan"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Cortes",
+        "given": "C."
+      },
+      {
+        "family": "Lawrence",
+        "given": "N."
+      },
+      {
+        "family": "Lee",
+        "given": "D."
+      },
+      {
+        "family": "Sugiyama",
+        "given": "M."
+      },
+      {
+        "family": "Garnett",
+        "given": "R."
+      }
+    ],
+    "title": "Hidden technical debt in machine learning systems",
+    "publisher": "Curran Associates, Inc.",
+    "issued": {
+      "date-parts": [
+        [
+          "2015"
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "volume": "28",
+    "event-title": "Advances in Neural Information Processing Systems",
+    "URL": "https://proceedings.neurips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+    "language": "en"
+  },
+  {
     "id": "sfc-trm-datos",
     "type": "dataset",
     "author": [
@@ -6741,6 +7068,73 @@
       ]
     },
     "URL": "https://scikit-learn.org/stable/model_persistence.html",
+    "language": "en"
+  },
+  {
+    "id": "sklearn-doc-pitfalls",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "scikit-learn developers"
+      }
+    ],
+    "title": "Common pitfalls and recommended practices",
+    "container-title": "<span class=\"nocase\">scikit-learn</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "language": "en"
+  },
+  {
+    "id": "sklearn-doc-timeseriessplit",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "scikit-learn developers"
+      }
+    ],
+    "title": "<span class=\"nocase\">TimeSeriesSplit</span>",
+    "container-title": "<span class=\"nocase\">scikit-learn</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+    "language": "en"
+  },
+  {
+    "id": "skops-doc-persistence",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Jalali",
+        "given": "Adrin"
+      }
+    ],
+    "title": "Secure persistence with skops",
+    "container-title": "<span class=\"nocase\">skops</span> documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://skops.readthedocs.io/en/stable/persistence.html",
     "language": "en"
   },
   {
@@ -7345,6 +7739,29 @@
       ]
     },
     "URL": "https://starlette.dev/",
+    "language": "en"
+  },
+  {
+    "id": "starlette-doc-applications",
+    "type": "webpage",
+    "author": [
+      {
+        "family": "Christie",
+        "given": "Tom"
+      }
+    ],
+    "title": "Applications",
+    "container-title": "Starlette documentation",
+    "accessed": {
+      "date-parts": [
+        [
+          "2026",
+          12,
+          17
+        ]
+      ]
+    },
+    "URL": "https://starlette.dev/applications/",
     "language": "en"
   },
   {
