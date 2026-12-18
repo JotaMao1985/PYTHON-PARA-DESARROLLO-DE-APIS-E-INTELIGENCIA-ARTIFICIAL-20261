@@ -3,81 +3,100 @@
   "piezas": "build/migracion/m12",
   "salida": "12_Python_para_APIS_IA_Despliegue_PaaS_y_CI_CD.html",
   "titulo_html": "Semana 12 — Despliegue, PaaS y CI/CD · Python para APIs e IA",
-  "descripcion": "Semana 12 del curso Python para Desarrollo de APIs e Inteligencia Artificial: plataformas como servicio, variables de entorno en producción, GitHub Actions y lectura de logs. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
+  "descripcion": "Semana 12 del curso Python para Desarrollo de APIs e Inteligencia Artificial: trm-api sale de la máquina. Qué pone una plataforma como servicio y qué pones tú; integración continua con GitHub Actions, con PostgreSQL y con la imagen; un cambio en rojo que no llega a producción; render.yaml, variables y secretos; dónde quedan los datos; un registro que se puede leer, y cómo se diagnostica un despliegue que falla. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
   "config": {
     "asignatura": "Python para Desarrollo de APIs e IA",
     "docente": "Javier Mauricio Sierra",
     "numero": "12",
     "titulo": "Despliegue, PaaS y CI/CD",
-    "subtitulo": "Publicar la API containerizada y verificarla en cada cambio",
-    "lema": "Desplegar a mano una vez es una anécdota; desplegar a mano cada vez es una deuda.",
+    "subtitulo": "De un commit a una dirección pública: dónde se puede detener y quién se entera",
+    "lema": "Un 200 dice que hay un servicio. No dice que sea el tuyo, ni que tenga tus datos.",
     "notaPie": "Material de la Semana 12. Pregrado en Estadística · 2026-II.",
     "horas": 4,
     "ra": "Publicar la API containerizada en internet y automatizar su verificación en cada cambio.",
     "contenidoSyllabus": "El concepto de plataforma como servicio. Variables de entorno en producción frente a desarrollo. Integración continua con GitHub Actions. Lectura de logs.",
     "temas": [
-      "Render",
-      "GitHub Actions",
-      "Variables de entorno",
-      "Logs"
+      "Plataforma como servicio",
+      "Integración continua",
+      "Un cambio en rojo",
+      "Configuración y secretos",
+      "Dónde quedan los datos",
+      "Leer un registro"
     ],
-    "stack": "Render · GitHub Actions · Docker",
-    "storageKey": "usta_2026i_apis_cap12_v2"
+    "stack": "Render · GitHub Actions · PostgreSQL 16 · FastAPI 0.165.2 · Docker",
+    "storageKey": "usta_2026i_apis_cap12_v3"
   },
   "secciones": [
     {
       "id": "portada",
       "componente": "AperturaSection",
       "titulo": "1. Antes de empezar",
-      "icono": "BookOpen"
+      "icono": "BookOpen",
+      "propia": true
     },
     {
-      "id": "intro",
-      "componente": "IntroSection",
-      "titulo": "2. Introducción",
-      "icono": "BookOpen"
+      "id": "plataforma",
+      "componente": "PlataformaSection",
+      "titulo": "2. Qué pone la plataforma",
+      "icono": "Layers",
+      "propia": true
     },
     {
-      "id": "paas",
-      "componente": "PaasSection",
-      "titulo": "3. Concepto de PaaS",
-      "icono": "Layers"
+      "id": "ci",
+      "componente": "CiSection",
+      "titulo": "3. La integración continua",
+      "icono": "Repeat",
+      "propia": true
     },
     {
-      "id": "env",
-      "componente": "EnvSection",
-      "titulo": "4. Variables de entorno",
-      "icono": "Grid"
+      "id": "rojo",
+      "componente": "RojoSection",
+      "titulo": "4. Un cambio en rojo",
+      "icono": "Bug",
+      "propia": true
     },
     {
-      "id": "cicd",
-      "componente": "CicdSection",
-      "titulo": "5. CI/CD con GitHub Actions",
-      "icono": "GitBranch"
+      "id": "despliegue",
+      "componente": "DespliegueSection",
+      "titulo": "5. Configurar y desplegar",
+      "icono": "Workflow",
+      "propia": true
     },
     {
-      "id": "logs",
-      "componente": "LogsSection",
-      "titulo": "6. Logs de producción",
-      "icono": "FileCode"
+      "id": "datos",
+      "componente": "DatosSection",
+      "titulo": "6. Dónde quedan los datos",
+      "icono": "Table",
+      "propia": true
     },
     {
-      "id": "railway",
-      "componente": "RailwaySection",
-      "titulo": "7. Render y el Dockerfile",
-      "icono": "Workflow"
+      "id": "registros",
+      "componente": "RegistrosSection",
+      "titulo": "7. El registro",
+      "icono": "FileCode",
+      "propia": true
     },
     {
-      "id": "autoevaluacion",
-      "componente": "AutoevaluacionSection",
-      "titulo": "8. Autoevaluación",
-      "icono": "Award"
+      "id": "fallas",
+      "componente": "FallasSection",
+      "titulo": "8. Cuando sale mal",
+      "icono": "ArrowDownUp",
+      "propia": true
     },
     {
-      "id": "resumen",
-      "componente": "ResumenSection",
-      "titulo": "9. Resumen y referencias",
-      "icono": "Binary"
+      "id": "autonomo",
+      "componente": "AutonomoSection",
+      "titulo": "9. El trabajo autónomo",
+      "icono": "Award",
+      "propia": true
+    },
+    {
+      "id": "sintesis",
+      "componente": "SintesisSection",
+      "titulo": "10. Síntesis",
+      "icono": "GitBranch",
+      "propia": true
     }
-  ]
+  ],
+  "componentes": "scripts/migracion/componentes/modulo_12.jsx"
 }

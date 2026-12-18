@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Curso intensivo de Python 3.11 para estadísticos: Protocolos HTTP, JSON vs Pickle, Pydantic y Entornos Virtuales.">
+        content="Curso intensivo de Python 3.14 para estadísticos: Protocolos HTTP, JSON vs Pickle, Pydantic y Entornos Virtuales.">
     <meta name="author" content="Javier Mauricio Sierra">
     <meta name="keywords" content="Python, estadística, data science, APIs, HTTP, JSON, Pickle, Pydantic, venv, Docker">
     <title>Semana 2 — Serialización y el protocolo HTTP · Python para APIs e IA</title>
@@ -14,7 +14,7 @@
     <meta name="course.subject" content="Python para Desarrollo de APIs e Inteligencia Artificial">
     <meta name="course.institution" content="Universidad Santo Tomás · Estadística">
     <meta property="og:title" content="Semana 2 — Serialización y el protocolo HTTP · Python para APIs e IA">
-    <meta property="og:description" content="Curso intensivo de Python 3.11 para estadísticos: Protocolos HTTP, JSON vs Pickle, Pydantic y Entornos Virtuales.">
+    <meta property="og:description" content="Curso intensivo de Python 3.14 para estadísticos: Protocolos HTTP, JSON vs Pickle, Pydantic y Entornos Virtuales.">
     <meta property="og:type" content="article">
 
     <!-- Preconnect for performance -->
@@ -434,7 +434,7 @@
     <footer class="usta-header mt-auto">
         <div class="max-w-7xl mx-auto px-4 py-6 text-center text-sm text-white/80">
             <p class="font-medium">Diseñado por <span class="text-white">Javier Mauricio Sierra</span></p>
-            <p class="text-xs mt-1 text-white/60">Python 3.11.9 • Enfoque Data-Driven • USTA</p>
+            <p class="text-xs mt-1 text-white/60">Python 3.14.10 • Enfoque Data-Driven • USTA</p>
         </div>
     </footer>
 
@@ -1088,14 +1088,14 @@ source .venv/bin/activate
 # (Verás que tu terminal cambia: "(.venv) user@mac:~$")
 
 # 3. INSTALAR librerías (Se guardan en .venv, no en el sistema)
-pip install pandas==2.0.3 numpy scikit-learn
+pip install pandas==2.3.3 numpy scikit-learn
 
 # 4. CONGELAR versiones para compartir
 pip freeze > requirements.txt
 
 # --- Contenido generado en requirements.txt ---
-# numpy==1.24.3
-# pandas==2.0.3
+# numpy==2.5.4
+# pandas==2.3.3
 # ...`,
                             output: "(.venv) $ pip freeze > requirements.txt\n(Se crea el archivo con las versiones exactas)"
                         },
@@ -1223,7 +1223,7 @@ print(f"El resultado es: {nuevo_numero}")`,
                             warning: " <strong>Checklist antes de entregar cualquier análisis:</strong><br>☐ ¿El código corre desde cero en un entorno limpio?<br>☐ ¿Existe requirements.txt o environment.yml actualizado?<br>☐ ¿Los datos sensibles están en .gitignore?<br>☐ ¿Hay commits descriptivos (no 'cambios finales')?<br>☐ ¿Se verifican supuestos estadísticos antes de cada test?<br>☐ ¿El repositorio está sincronizado con GitHub?"
                         },
                         comparison: [
-                            { tool: "Python 3.11+", use: "Rendimiento", detail: "Pattern matching, mejor velocidad, mensajes de error claros. Base sólida para análisis modernos.", icon: "🐍" },
+                            { tool: "Python 3.14.10", use: "Versión fijada", detail: "La misma en tu máquina y en el despliegue: el código se ejecuta igual. match desde 3.10, anotaciones de tipo.", icon: "🐍" },
                             { tool: "venv/conda", use: "Aislamiento", detail: "Entornos reproducibles. requirements.txt para compartir. Evita conflictos de dependencias.", icon: "📦" },
                             { tool: "Docker", use: "Reproducibilidad Total", detail: "Empaqueta SO + Python + libs. Ideal para papers y producción.", icon: "🐳" },
                             { tool: "Git + GitHub", use: "Versionado y Respaldo", detail: "Historial de cambios, colaboración, respaldo en nube. Esencial para cualquier proyecto.", icon: "📋" },
@@ -1483,7 +1483,7 @@ echo "✅ Proyecto listo para trabajar"`,
                                     <span class="text-gray-300 text-xs font-mono">main.py</span>
                                     <span class="text-xs text-gray-500 ml-2">${mod.content.code.title}</span>
                                 </div>
-                                <span class="text-xs text-gray-500">Python 3.11</span>
+                                <span class="text-xs text-gray-500">Python 3.14</span>
                             </summary>
                             <div class="p-6 overflow-x-auto code-scroll">
                                 <pre class="!m-0 !p-0 !bg-transparent"><code id="code-block" class="language-python hljs">${escapeHtml(mod.content.code.snippet)}</code></pre>

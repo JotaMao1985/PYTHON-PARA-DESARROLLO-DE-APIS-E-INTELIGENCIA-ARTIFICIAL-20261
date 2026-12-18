@@ -723,7 +723,7 @@
                 <p class="subtitle">Pirámide de testing, pytest, TestClient de FastAPI, fixtures y entornos
                     reproducibles sin Docker. Material de estudio autónomo para pregrado en Estadística.</p>
                 <div class="meta">
-                    <span>Python 3.11.9</span>
+                    <span>Python 3.14.10</span>
                     <span>FastAPI ≥ 0.100</span>
                     <span>pytest ≥ 8.0</span>
                     <span>Duración estimada: 4 h</span>
@@ -738,7 +738,7 @@
     <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#3D008D;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Exposición</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">60 min</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">La pirámide de testing</li><li style="margin:0 0 .3rem 0;">pytest y el TestClient de FastAPI</li><li style="margin:0 0 .3rem 0;">Fixtures: preparar el estado sin repetirse</li><li style="margin:0 0 .3rem 0;">Qué significa que un resultado sea reproducible</li></ul></div>
     <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#ED1E79;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Práctica guiada</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">180 min</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Escribir pruebas para las respuestas correctas</li><li style="margin:0 0 .3rem 0;">Escribir una prueba por cada modo de fallo previsto</li><li style="margin:0 0 .3rem 0;">Cubrir al menos tres endpoints del proyecto</li><li style="margin:0 0 .3rem 0;">Documentar cómo clonar el proyecto y ejecutarlo desde cero</li></ul></div>
     <div style="flex:1 1 220px;min-width:0;"><div style="font-weight:700;color:#0E7490;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem;">Material de consulta</div><div style="font-size:1.35rem;font-weight:800;color:#001A4D;line-height:1.1;margin-bottom:.4rem;">fuera de sesión</div><ul style="margin:0;padding-left:1.1rem;font-size:.86rem;color:#334155;line-height:1.45;"><li style="margin:0 0 .3rem 0;">Cobertura y sus límites</li><li style="margin:0 0 .3rem 0;">Bibliografía y fuentes consultadas</li></ul></div>
-  </div><p style="margin:.9rem 0 0 0;padding-top:.7rem;border-top:1px solid #E2E8F0;font-size:.83rem;color:#475569;line-height:1.5;">«Cada modo de fallo previsto» es la parte que se suele saltar y la que la rúbrica mira: una API que sólo tiene pruebas del camino feliz no está probada. Entorno: Python 3.11.9 con pytest, httpx y TestClient.</p>
+  </div><p style="margin:.9rem 0 0 0;padding-top:.7rem;border-top:1px solid #E2E8F0;font-size:.83rem;color:#475569;line-height:1.5;">«Cada modo de fallo previsto» es la parte que se suele saltar y la que la rúbrica mira: una API que sólo tiene pruebas del camino feliz no está probada. Entorno: Python 3.14.10 con pytest, httpx y TestClient.</p>
 </section>
 
 
@@ -1484,7 +1484,7 @@ pytest-asyncio&gt;=0.23,&lt;0.25</code></pre>
                         herramientas adicionales:</p>
 
                     <pre><code><span class="cm"># Crear y activar un entorno virtual limpio.</span>
-python3.11 -m venv .venv
+python3.14 -m venv .venv
 <span class="builtin">source</span> .venv/bin/activate         <span class="cm"># macOS / Linux</span>
 <span class="cm"># .venv\Scripts\activate         # Windows</span>
 
@@ -1517,10 +1517,10 @@ pip-sync requirements.txt</code></pre>
 [project]
 name = <span class="str">"encuestas-api"</span>
 version = <span class="str">"1.0.0"</span>
-requires-python = <span class="str">"==3.11.9"</span></code></pre>
+requires-python = <span class="str">"==3.14.10"</span></code></pre>
 
                     <pre><code><span class="cm"># .python-version  (lo lee pyenv para activar el intérprete correcto)</span>
-3.11.9</code></pre>
+3.14.10</code></pre>
 
                     <p>El test reproducible verifica esta condición al iniciar la suite:</p>
 
@@ -1848,7 +1848,7 @@ pytest --fixtures</code></pre>
                     <p>Material académico — Programa de Estadística · Semana 10 · Python para APIs.</p>
                     <p class="small">Documento autocontenido (gráficos por Plotly CDN). Versión del material: 2026-04
                         rev. 2 · Compatible con Python
-                        3.11.9, FastAPI ≥ 0.100, pytest ≥ 8.0.</p>
+                        3.14.10, FastAPI ≥ 0.100, pytest ≥ 8.0.</p>
                 </footer>
 
             </div><!-- /.content-inner -->

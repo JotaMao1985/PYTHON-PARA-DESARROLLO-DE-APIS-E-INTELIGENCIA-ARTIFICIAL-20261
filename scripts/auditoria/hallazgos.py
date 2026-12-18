@@ -132,9 +132,14 @@ def p_react_produccion():
     return not malos, f"React en desarrollo o Babel sin pinear en: {malos or 'ninguno'}"
 
 
+# El hallazgo I7/P16 se escribió cuando la versión del curso era 3.11.9; desde
+# la decisión D11 (2026-11-11) es 3.14.10, y es la que se comprueba.
+VERSION_CURSO = "3.14.10"
+
+
 def p_python3119():
-    malos = [n for n in range(3, 10) if "3.11.9" not in mod(n)]
-    return not malos, f"sin mencionar 3.11.9: {malos or 'ninguno'}"
+    malos = [n for n in range(3, 10) if VERSION_CURSO not in mod(n)]
+    return not malos, f"sin mencionar {VERSION_CURSO}: {malos or 'ninguno'}"
 
 
 def p_flask_modulo5():

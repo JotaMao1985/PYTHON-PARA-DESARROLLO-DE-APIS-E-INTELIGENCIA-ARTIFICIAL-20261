@@ -143,6 +143,7 @@ siguen vivas, y `montar.py` necesita las piezas.
 | `deduplicar.py` | Un componente de sección del heredado → un componente de sección de LP-CORE, quitándole lo que la plantilla ya pone. Saca los `usePlotly` a `graficas.jsx` y pega las constantes de código en su `CodeBlock`. Ver abajo. |
 | `estilos.py` | Rescata del `<style>` original sólo las reglas de los diagramas propios que LP-CORE no cubre, con las variables resueltas. Mira las secciones **y** `graficas.jsx`, y cuenta como clase el `height` de un `ChartFrame`: es lo que el componente pone en el `div` de la gráfica, y sin su regla el marco mide cero sin que Plotly se queje. |
 | `montar.py` | Arma el archivo sobre `lp-base.html`: `<head>`, `CONFIG`, CSS, gráficas, secciones y `curriculum`. Poda lo que quede de la demo de LPF. |
+| `parche_cabecera_codigo.py` | Hace que la cabecera de `CodeBlock` se parta a 375 px (`flex-wrap` en `.lp-code-header`; `min-width: 0` y `overflow-wrap: anywhere` en `.lp-code-title`), que LP-CORE dejaba rígida y con los botones fuera de la pantalla. `montar.py` lo aplica a la plantilla; sin argumentos, el guion lo aplica en el sitio a los capítulos y talleres ya montados, sin remontarlos. Idempotente. |
 | `auditar.py` | Comprueba que no se perdió contenido: cada palabra del origen, con su frecuencia, tiene que estar en el JSX. |
 
 ## La familia `courseData`
@@ -470,6 +471,26 @@ estaban publicados sin él— y, en los módulos sin gráficas, el
 `=== SECCIONES INICIO ===`. No rompía nada porque `montar.py` siempre parte de
 `lp-base.html`, pero dejaba el archivo con un centinela de cierre y ninguno de
 apertura. Ahora los centinelas cortan también.
+
+## Dónde está la plantilla, y las citas
+
+`montar.py` busca `lp-base.html` en este orden: la variable `LP_BASE` (si está puesta,
+es la única que se prueba), la ruta de la receta contra este checkout y la misma ruta
+contra la carpeta principal del repositorio. La receta la nombra relativa a la raíz
+(`../../Usta 2026II/…`), que desde un worktree cae dentro de `.claude/`; desde la
+carpeta principal no cambia nada.
+
+```bash
+LP_BASE="/ruta/a/_plantilla/lp-base.html" python3 scripts/migracion/montar.py scripts/migracion/recetas/modulo_1.json
+```
+
+Desde noviembre de 2026 `lp-base.html` trae `Cita`, `Referencias` y `Fuente`, y también
+la isla de referencias de su demo. `montar.py` quita esa isla y **conserva la del
+capítulo** si ya tenía una, para que remontar sin cambios siga sin cambiar el archivo.
+Si las citas cambiaron, después de montar va
+`python3 scripts/fuentes/estampar_referencias.py N`. Cómo se cita en el `courseData`
+—`<Cita k='…' loc='…'/>` en la prosa o en el pie de una gráfica, y `referencias: true`
+en la última lección— está en `scripts/fuentes/README.md`.
 
 ## Lo que no se automatiza, y por qué
 

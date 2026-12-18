@@ -69,3 +69,9 @@ taller_corte2/build/
 scripts/taller_corte2/
 PLAN_TALLER_CORTE_II.md
 INFORME_AUDITORIA_TALLER_II.md
+
+# Gestión documental (plan del 2026-11-11). El vault de Obsidian es privado
+# —trae los extractos de las fuentes, que son obra ajena— y lleva su propio
+# git local; el repositorio es público y Pages publica path: '.'.
+Vault/
+.obsidian/
