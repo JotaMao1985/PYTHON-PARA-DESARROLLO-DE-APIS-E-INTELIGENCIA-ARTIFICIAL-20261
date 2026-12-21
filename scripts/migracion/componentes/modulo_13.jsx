@@ -863,7 +863,7 @@ const CostoSection = () => (
             </table>
         </div>
         <Fuente propia>con Docker 29.8.2 en un Mac arm64, mediana de tres arranques por condición, el 2026-12-17</Fuente>
-        <p>Hay tres tamaños para la misma imagen, y los tres son correctos. Cuando un enunciado pida «menos de 200 MB», como el del proyecto, pregunta cuál. De estos, solo el comprimido baja de 200. El de <code>docker images</code> es el mayor porque, en esta versión de Docker, cuenta las capas ya descomprimidas y también su copia comprimida. Si informas un tamaño, di con qué comando lo mediste. Ese enunciado calcula unos 30 MB para scikit-learn y joblib; aquí fueron 218 sin comprimir y 61 comprimidos.</p>
+        <p>Hay tres tamaños para la misma imagen, y los tres son correctos. Cuando te pidan una imagen «de menos de tantos megas», pregunta cuál. El de <code>docker images</code> es el mayor porque, en esta versión de Docker, cuenta las capas ya descomprimidas y también su copia comprimida. Si informas un tamaño, di con qué comando lo mediste. El proyecto pide el tamaño sin comprimir, medido con <code>docker export</code>, y qué lo hace pesar: aquí, el modelo agregó 218 MB sin comprimir y 61 comprimidos, casi todo por scipy y scikit-learn.</p>
 
         <h3>La alternativa: cuatro números</h3>
         <p>Una regresión se puede servir sin scikit-learn. La ficha ya tiene el intercepto y los coeficientes:</p>

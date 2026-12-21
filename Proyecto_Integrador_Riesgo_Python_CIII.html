@@ -1380,8 +1380,8 @@ def predict(
 
 <h4 className="font-semibold text-sm text-secondary mt-4 mb-2">Consideraciones de tama&#241;o y performance</h4>
 <ul className="list-disc pl-5 space-y-2 text-sm mb-4">
-<li><strong>scikit-learn + joblib</strong> agrega ~30 MB a la imagen Docker &#8212; manejable con base <code className="bg-gray-100 px-1 rounded">slim-bookworm</code>.</li>
-<li>El modelo serializado (<code className="bg-gray-100 px-1 rounded">.joblib</code>) deber&#237;a pesar &lt;10 MB para un Random Forest razonable. Versionar el archivo con sufijo (<code className="bg-gray-100 px-1 rounded">model_v1.joblib</code>) y llevar registro en README.</li>
+<li><strong>scikit-learn</strong> necesita scipy, y entre los dos ocupan unos 200 MB de la imagen sin comprimir (medido con Python 3.14.10 en arm64, en diciembre de 2026). El peso viene de las bibliotecas, no del modelo.</li>
+<li>Lo que pesa el modelo serializado (<code className="bg-gray-100 px-1 rounded">.joblib</code>) depende del modelo: la regresi&#243;n de <code className="bg-gray-100 px-1 rounded">trm-api</code> y su ficha ocupan unos 2 KB, y un bosque de 100 &#225;rboles sobre 6500 filas pes&#243; 85 MB. Midan el suyo, rep&#243;rtenlo en el README y versionen el archivo con sufijo (<code className="bg-gray-100 px-1 rounded">model_v1.joblib</code>).</li>
 <li><strong>Inferencia en CPU:</strong> medir el tiempo de respuesta del endpoint <code className="bg-gray-100 px-1 rounded">/predict</code> con un decorador propio (Semana 1) que loguee duraci&#243;n. Si pasa de 200 ms, considerar batch o cache.</li>
 <li><strong>Preprocesamiento:</strong> los features deben llegar al modelo ya transformados (StandardScaler, etc.). Persistir el scaler junto con el modelo (mismo <code className="bg-gray-100 px-1 rounded">.joblib</code> o <code className="bg-gray-100 px-1 rounded">Pipeline</code> de sklearn).</li>
 </ul>
@@ -1484,7 +1484,13 @@ COPY backend/app ./app
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]`}</pre>
 </div>
-<p className="text-sm mb-4">El multi-stage es lo que hace la diferencia: la imagen final no incluye compiladores ni cache de pip, lo que la lleva de ~600 MB a ~150 MB. Esto importa para cold-starts en Render free-tier.</p>
+<p className="text-sm mb-4">El multi-stage deja atr&#225;s los compiladores y la cach&#233; de pip. Con las bibliotecas de este proyecto (incluido cvxpy), la imagen de una sola etapa con compiladores ocup&#243; 1096 MB sin comprimir y la de dos etapas, 810 MB (Python 3.14.10, arm64, diciembre de 2026). Casi todo lo que queda son las bibliotecas de an&#225;lisis. El proyecto no fija un l&#237;mite: midan su imagen sin comprimir, rep&#243;rtenla en el README y expliquen qu&#233; la hace pesar. As&#237; se mide:</p>
+<div className="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs font-mono mb-4 overflow-x-auto">
+<pre>{`docker create --name medir riesgo-backend
+docker export medir | wc -c    # bytes sin comprimir
+docker rm medir`}</pre>
+</div>
+<p className="text-sm mb-4"><code className="bg-gray-100 px-1 rounded">docker images</code> muestra otra cifra, que en las versiones recientes de Docker suma tambi&#233;n la copia comprimida de las capas (Semana 11). En el README digan con qu&#233; comando midieron.</p>
 
 <h4 className="font-semibold text-sm text-secondary mt-4 mb-2">docker-compose para desarrollo local</h4>
 <div className="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs font-mono mb-4 overflow-x-auto">
@@ -1606,7 +1612,7 @@ jobs:
 
 <p className="mb-2 font-bold text-green-700 text-sm">13. &#9733;&#9733; Docker + deploy PaaS + CI (7%)</p>
 <table className="rtable mb-6"><thead><tr><th>5.0</th><th>4.5&#8211;4.9</th><th>4.0&#8211;4.4</th><th>3.5&#8211;3.9</th><th>Menos de 3.5</th></tr></thead><tbody>
-<tr><td>Dockerfile <strong>multi-stage</strong> con <code>python:3.14.10-slim-bookworm</code>. Imagen final &lt; 200 MB. <code>docker-compose.yml</code> para dev. <strong>Backend deployado en Render</strong> con URL p&#250;blica funcional en README (incluye <code>/docs</code>). GitHub Actions ejecuta <code>pytest</code> en cada push y pasa.</td><td>Multi-stage + deploy + CI. Detalle menor.</td><td>Dockerfile simple (no multi-stage) + deploy + CI b&#225;sico. Imagen pesa de m&#225;s.</td><td>Dockerfile presente y corre localmente. Sin deploy o sin CI.</td><td>Sin Docker o no funciona en otro entorno.</td></tr>
+<tr><td>Dockerfile <strong>multi-stage</strong> con <code>python:3.14.10-slim-bookworm</code>. Tama&#241;o de la imagen sin comprimir medido y reportado en el README, con lo que la hace pesar. <code>docker-compose.yml</code> para dev. <strong>Backend deployado en Render</strong> con URL p&#250;blica funcional en README (incluye <code>/docs</code>). GitHub Actions ejecuta <code>pytest</code> en cada push y pasa.</td><td>Multi-stage + deploy + CI. Detalle menor.</td><td>Dockerfile simple (no multi-stage) + deploy + CI b&#225;sico.</td><td>Dockerfile presente y corre localmente. Sin deploy o sin CI.</td><td>Sin Docker o no funciona en otro entorno.</td></tr>
 </tbody></table>
 
 <p className="mb-2 font-bold text-primary text-sm">14. Tablero (frontend) (3%)</p>
@@ -1694,7 +1700,7 @@ jobs:
 </div>
 </div>
 <ul className="list-disc pl-5 space-y-1 text-sm text-gray-600">
-<li><code className="bg-gray-100 px-1 rounded">Dockerfile</code> <strong>multi-stage</strong> con base <code className="bg-gray-100 px-1 rounded">python:3.14.10-slim-bookworm</code>. Imagen final &lt; 200 MB.</li>
+<li><code className="bg-gray-100 px-1 rounded">Dockerfile</code> <strong>multi-stage</strong> con base <code className="bg-gray-100 px-1 rounded">python:3.14.10-slim-bookworm</code>. En el README, el tama&#241;o de la imagen sin comprimir, el comando con que se midi&#243; y qu&#233; la hace pesar.</li>
 <li><code className="bg-gray-100 px-1 rounded">docker-compose.yml</code> que permita levantar el backend localmente con <code className="bg-gray-100 px-1 rounded">docker compose up</code>.</li>
 <li><strong>URL p&#250;blica del backend deployado</strong> en Render (free tier) accesible al evaluador. La URL debe estar en el README junto con el enlace a <code className="bg-gray-100 px-1 rounded">/docs</code>.</li>
 <li>Workflow de GitHub Actions (<code className="bg-gray-100 px-1 rounded">.github/workflows/ci.yml</code>) que ejecuta <code className="bg-gray-100 px-1 rounded">pytest</code> en cada push.</li>
@@ -1809,7 +1815,7 @@ jobs:
 <h4 className="font-semibold text-sm text-secondary mt-4 mb-2"><i className="fab fa-docker mr-1"></i> Sobre Docker y deploy</h4>
 <ul className="list-disc pl-5 space-y-1 text-sm mb-4">
 <li className="text-green-700 font-semibold">&#9733;&#9733; Probar la imagen Docker localmente antes de pushear (<code className="bg-gray-100 px-1 rounded">docker compose up</code>) para detectar dependencias faltantes en <code className="bg-gray-100 px-1 rounded">requirements.txt</code>.</li>
-<li>El multi-stage es lo que reduce la imagen de ~600 MB a ~150 MB. Sin multi-stage el cold start de Render se vuelve muy lento.</li>
+<li>El multi-stage deja fuera los compiladores: con las bibliotecas de este proyecto, la imagen pas&#243; de 1096 a 810 MB sin comprimir. Lo dem&#225;s son las bibliotecas; para una imagen m&#225;s liviana, revisen cu&#225;les usa de verdad el backend.</li>
 <li>Render free-tier <strong>duerme el servicio tras 15 min sin tr&#225;fico</strong>. Antes de la sustentaci&#243;n hacer una llamada de calentamiento (<code className="bg-gray-100 px-1 rounded">curl &lt;url&gt;/docs</code>).</li>
 </ul>
 
