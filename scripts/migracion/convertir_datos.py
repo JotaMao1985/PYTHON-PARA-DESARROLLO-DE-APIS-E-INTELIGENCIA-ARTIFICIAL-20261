@@ -567,14 +567,27 @@ def grafica_jsx(chart, sid, avisos):
 
     cid = f"chart-{sid}"
     comp = "Grafica" + "".join(p.capitalize() for p in re.split(r"[-_]", sid))
-    fuente = (f"        const {comp} = ({{ caption }}) => {{\n"
+    fuente = (f"        const {comp} = ({{ caption, descripcion }}) => {{\n"
               f"            usePlotly('{cid}',\n"
               f"                () => {a_js(data, 4)},\n"
               f"                () => ({a_js(disposicion, 4)}), []);\n"
-              f'            return <ChartFrame id="{cid}" height="chart-h-360" caption={{caption}} />;\n'
+              f'            return <ChartFrame id="{cid}" height="chart-h-360" caption={{caption}} '
+              f"descripcion={{descripcion}} />;\n"
               f"        }};")
-    pie = " ".join(re.sub(r"<[^>]+>", "", chart.get("description") or "").split())
-    uso = f'<{comp} caption="{atributo(pie)}" />' if pie else f"<{comp} />"
+    bruto = chart.get("description") or ""
+    pie = " ".join(re.sub(r"<[^>]+>", "", bruto).split())
+    if re.search(r"<Cita\b", bruto):
+        # Un pie que cita no cabe en un atributo de texto: el `<Cita/>` tiene
+        # que llegar como elemento. Va como fragmento JSX, y su texto llano a
+        # `descripcion`, que es el `aria-label` de la figura —sin él,
+        # `ChartFrame` pondría ahí el fragmento y el lector de pantalla diría
+        # «[object Object]»—.
+        # Quitar la cita deja un espacio delante de la puntuación que la seguía.
+        llano = re.sub(r"\s+([.,;:])", r"\1", pie)
+        uso = (f"<{comp} descripcion=\"{atributo(llano)}\"\n"
+               f"    caption={{<>{prosa(' '.join(bruto.split()))}</>}} />")
+    else:
+        uso = f'<{comp} caption="{atributo(pie)}" />' if pie else f"<{comp} />"
     return fuente, uso
 
 
@@ -585,7 +598,7 @@ def grafica_jsx(chart, sid, avisos):
 # sección: se explica, se ilustra, se compara, se muestra el código, se
 # comprueba lo aprendido y se deja lo accesorio al final.
 ORDEN = ("concept", "chartData", "comparison", "code", "codeExplanation",
-         "quiz", "quizzes", "glossary", "bonus", "resources")
+         "quiz", "quizzes", "glossary", "bonus", "referencias", "resources")
 
 
 def seccion_jsx(modulo, avisos, grafica=None):
@@ -613,6 +626,15 @@ def seccion_jsx(modulo, avisos, grafica=None):
             partes += bloque_glossary(c["glossary"], avisos)
         elif clave == "bonus":
             partes += bloque_bonus(c["bonus"], avisos)
+        elif clave == "referencias":
+            # La lista de referencias del capítulo, que genera
+            # `scripts/fuentes/estampar_referencias.py`. Va en la última
+            # lección —las citas llevan ahí— y antes de «Para seguir
+            # leyendo»: primero lo que se citó, después lo que se recomienda.
+            if c["referencias"] is True:
+                partes.append("<Referencias />")
+            else:
+                avisos.append("«referencias» solo admite `true`")
         elif clave == "resources":
             partes += bloque_resources(c["resources"])
         emitido.add(clave)

@@ -1,97 +1,94 @@
 {
-  "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
-  "piezas": "build/migracion/m5",
-  "componentes": "scripts/migracion/componentes/modulo_5.jsx",
-  "salida": "5_Python_para_APIS_Del_Modelo_al_Servicio_Web.html",
-  "titulo_html": "Semana 5 — Del modelo estadístico al servicio web · Python para APIs e IA",
-  "descripcion": "Semana 5 del curso Python para Desarrollo de APIs e Inteligencia Artificial: servidor web, WSGI y ASGI, routing, Flask frente a FastAPI y el contraste entre síncrono y asíncrono. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
-  "config": {
-    "asignatura": "Python para Desarrollo de APIs e IA",
-    "docente": "Javier Mauricio Sierra",
-    "numero": "5",
-    "titulo": "Del modelo estadístico al servicio web",
-    "subtitulo": "Situar un análisis estadístico dentro de una arquitectura de servicio",
-    "lema": "Un modelo que sólo corre en tu portátil no es un servicio: es una promesa.",
-    "notaPie": "Material de la Semana 5. Pregrado en Estadística · 2026-II.",
-    "horas": 4,
-    "ra": "Explicar el ciclo petición-respuesta y situar un análisis estadístico dentro de una arquitectura de servicio.",
-    "contenidoSyllabus": "Servidor web, WSGI y ASGI. Routing. Flask frente a los frameworks modernos. Síncrono frente a asíncrono.",
-    "temas": [
-      "WSGI",
-      "ASGI",
-      "Routing",
-      "FastAPI"
-    ],
-    "stack": "WSGI · ASGI · HTTP",
-    "storageKey": "usta_2026i_apis_cap05_v2"
+ "base": "../../Usta 2026II/Logica de programacion/Material html/_plantilla/lp-base.html",
+ "piezas": "build/migracion/m5",
+ "componentes": "scripts/migracion/componentes/modulo_5.jsx",
+ "salida": "5_Python_para_APIS_Del_Modelo_al_Servicio_Web.html",
+ "titulo_html": "Semana 5 — Del modelo estadístico al servicio web · Python para APIs e IA",
+ "descripcion": "Semana 5 del curso Python para Desarrollo de APIs e Inteligencia Artificial: el primer servicio de trm-api con FastAPI y uvicorn. Servidor web, WSGI y ASGI; la aplicación y cómo se levanta; rutas y parámetros de consulta con un modelo; 422, 404 y 502; Flask frente a FastAPI con la misma ruta; def o async def, con mediciones; y el comando de producción. Universidad Santo Tomás, Pregrado en Estadística, 2026-II.",
+ "config": {
+  "asignatura": "Python para Desarrollo de APIs e IA",
+  "docente": "Javier Mauricio Sierra",
+  "numero": "5",
+  "titulo": "Del modelo estadístico al servicio web",
+  "subtitulo": "El primer servicio de trm-api: servidor, rutas y concurrencia",
+  "lema": "Un modelo que solo corre en tu portátil no es un servicio: es una promesa.",
+  "notaPie": "Material de la Semana 5. Pregrado en Estadística · 2026-II.",
+  "horas": 4,
+  "ra": "Explicar el ciclo petición-respuesta y situar un análisis estadístico dentro de una arquitectura de servicio.",
+  "contenidoSyllabus": "Servidor web, WSGI y ASGI. Routing. Flask frente a los frameworks modernos. Síncrono frente a asíncrono.",
+  "temas": [
+   "WSGI y ASGI",
+   "uvicorn",
+   "Rutas y parámetros",
+   "Flask frente a FastAPI",
+   "def o async def"
+  ],
+  "stack": "Python 3.14.10 · FastAPI 0.165.2 · uvicorn 0.56.0",
+  "storageKey": "usta_2026i_apis_cap05_v3"
+ },
+ "secciones": [
+  {
+   "id": "portada",
+   "componente": "AperturaSection",
+   "titulo": "1. Antes de empezar",
+   "icono": "BookOpen",
+   "propia": true
   },
-  "secciones": [
-    {
-      "id": "portada",
-      "componente": "AperturaSection",
-      "titulo": "1. Antes de empezar",
-      "icono": "BookOpen"
-    },
-    {
-      "id": "modulo-0",
-      "componente": "IntroSection",
-      "titulo": "2. Introducción: por qué necesitas saber esto",
-      "icono": "Workflow"
-    },
-    {
-      "id": "modulo-1",
-      "componente": "ServidorWebSection",
-      "titulo": "3. El servidor web y WSGI",
-      "icono": "Layers"
-    },
-    {
-      "id": "arrancar",
-      "componente": "ArrancarSection",
-      "titulo": "4. La aplicación: qué es y cómo se levanta",
-      "icono": "FileCode",
-      "propia": true
-    },
-    {
-      "id": "modulo-2",
-      "componente": "RoutingSection",
-      "titulo": "5. Routing básico y avanzado",
-      "icono": "ArrowDownUp"
-    },
-    {
-      "id": "modulo-3",
-      "componente": "FrameworksSection",
-      "titulo": "6. Flask frente a frameworks modernos",
-      "icono": "Repeat"
-    },
-    {
-      "id": "modulo-4",
-      "componente": "AsincroniaSection",
-      "titulo": "7. Síncrono frente a asíncrono",
-      "icono": "Cpu"
-    },
-    {
-      "id": "modulo-5",
-      "componente": "AutoevalSection",
-      "titulo": "8. Ejercicios de autoevaluación",
-      "icono": "Award"
-    },
-    {
-      "id": "modulo-6",
-      "componente": "CierreSection",
-      "titulo": "9. Resumen y mejores prácticas",
-      "icono": "GitBranch"
-    },
-    {
-      "id": "preguntas-sustentacion",
-      "componente": "SustentacionSection",
-      "titulo": "10. Preguntas de sustentación",
-      "icono": "Calculator"
-    },
-    {
-      "id": "modulo-7",
-      "componente": "BibliografiaSection",
-      "titulo": "11. Bibliografía y fuentes consultadas",
-      "icono": "Table"
-    }
-  ]
+  {
+   "id": "servidor",
+   "componente": "ServidorSection",
+   "titulo": "2. El servidor web, WSGI y ASGI",
+   "icono": "Layers",
+   "propia": true
+  },
+  {
+   "id": "arrancar",
+   "componente": "ArrancarSection",
+   "titulo": "3. La aplicación: qué es y cómo se levanta",
+   "icono": "FileCode",
+   "propia": true
+  },
+  {
+   "id": "servicio",
+   "componente": "ServicioSection",
+   "titulo": "4. El primer servicio de trm-api",
+   "icono": "Workflow",
+   "propia": true
+  },
+  {
+   "id": "flask",
+   "componente": "FlaskSection",
+   "titulo": "5. Flask frente a FastAPI",
+   "icono": "Repeat",
+   "propia": true
+  },
+  {
+   "id": "asincronia",
+   "componente": "AsincroniaSection",
+   "titulo": "6. Síncrono y asíncrono",
+   "icono": "Cpu",
+   "propia": true
+  },
+  {
+   "id": "produccion",
+   "componente": "ProduccionSection",
+   "titulo": "7. Del portátil a producción",
+   "icono": "GitBranch",
+   "propia": true
+  },
+  {
+   "id": "practica",
+   "componente": "PracticaSection",
+   "titulo": "8. El reto de la semana",
+   "icono": "Award",
+   "propia": true
+  },
+  {
+   "id": "sintesis",
+   "componente": "SintesisSection",
+   "titulo": "9. Síntesis",
+   "icono": "Table",
+   "propia": true
+  }
+ ]
 }

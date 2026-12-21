@@ -29,7 +29,11 @@ TERMINOS: list[tuple[str, str, str, str]] = [
     ("PaaS",       "Fly.io",          r"\bFly\.io\b",                  "neutro"),
     ("PaaS",       "Vercel",          r"\bVercel\b",                   "neutro"),
 
-    ("Python",     "3.11.9",          r"3\.11\.9",                     "canonico"),
+    # Desde la decisión D11 (2026-11-11) la versión del curso es 3.14.10;
+    # 3.11.9 fue la de 2026-I y cuenta como divergente donde aparezca.
+    ("Python",     "3.14.10",         r"3\.14\.10",                    "canonico"),
+    ("Python",     "3.14 (sin patch)", r"(?<!\.)3\.14(?!\.10)(?![\d])", "neutro"),
+    ("Python",     "3.11.9",          r"3\.11\.9",                     "divergente"),
     ("Python",     "3.11 (sin patch)", r"(?<!\.)3\.11(?!\.9)(?![\d])", "neutro"),
     ("Python",     "3.12",            r"(?<!\.)3\.12(?![\d])",         "divergente"),
     ("Python",     "3.10",            r"(?<!\.)3\.10(?![\d])",         "divergente"),

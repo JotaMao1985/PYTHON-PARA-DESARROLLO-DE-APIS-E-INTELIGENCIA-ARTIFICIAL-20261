@@ -315,6 +315,7 @@
 
         .lp-code-header {
             display: flex;
+            flex-wrap: wrap;   /* a 320 px el título y los dos botones no caben en una fila */
             justify-content: space-between;
             align-items: center;
             gap: 0.5rem;
@@ -324,6 +325,8 @@
         }
 
         .lp-code-title {
+            min-width: 0;   /* sin esto el título no encoge por debajo de su palabra más larga */
+            overflow-wrap: anywhere;   /* las rutas de archivo no tienen espacios donde partirse */
             font-size: 0.72rem;
             font-weight: 600;
             color: #94A3B8;
