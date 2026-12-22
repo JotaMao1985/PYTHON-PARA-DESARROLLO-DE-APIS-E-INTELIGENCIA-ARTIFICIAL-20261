@@ -1,810 +1,768 @@
 ---
 modulo: ../../11_Python_para_APIS_IA_Contenedores_y_Docker.html
 agenda: si
+duracion: 90
 ---
 
 <!--
-  Semana 11 · Contenedores y Docker. Rehecha el 2026-10-01 sobre el capítulo revisado
-  (numeración 2.x…12.x, Dockerfile sin --chown ni useradd --system, tamaños medidos).
-  Exposición (60 min del reparto): del entorno virtual al contenedor 10, contenedores
-  frente a VM 8, Dockerfile e imagen base 14, multietapa 8 y buenas prácticas 20.
-  El reparto deja el contexto y la caché de capas como consulta; aquí van en buenas
-  prácticas, a pedido. El ejemplo guiado (lección 10) abre la práctica guiada de 180 min:
-  se hace en vivo, paso a paso.
-  Código verificado: pytest y uvicorn en un entorno con las versiones fijadas del
-  material (FastAPI 0.111.0, Uvicorn 0.30.1, Pydantic 2.7.4); la imagen del ejemplo,
-  construida y ejecutada con Docker 29 (OrbStack, arm64), y la comparación con diff
-  del apartado 10.11, que da «Respuestas idénticas».
+  Semana 11 · Contenedores y Docker. Rehecha desde cero el 2026-12-21 sobre el capítulo reescrito
+  (trm-api en la etiqueta cap-11). 90 minutos de exposición, decisión del docente; la práctica de
+  las secciones 3 a 7 y el reto de la sección 6 van con el tiempo restante de la sesión.
+
+  El arco:
+  · La pregunta: mismo código y mismos paquetes, ¿por qué el contenedor respondió otra cifra?
+    En general: ¿qué fija una imagen, qué no, y cómo se comprueba?
+  · Lo que hace falta: qué es un contenedor y qué fija (2), escribir la receta (3), ordenar las
+    capas y decidir qué entra (4), separar etapas y quitar privilegios (5), ponerlo en marcha y
+    guardar los datos (6), comparar respuestas (7) y saber qué se puede repetir mañana (8).
+  · La respuesta, en el cierre: la imagen fija los archivos; la hora, el procesador, el núcleo y
+    los datos los pone la máquina. El contenedor vivía en UTC y ya era mañana; se arregla en el
+    código y lo vigila una prueba.
+
+  Quedan en el material: el guion buscar_en_capas.py (§4), los tres archivos de requisitos y la
+  prueba del lock (§5), --env-file con comillas en detalle, Compose, solo lectura y capacidades
+  (§6), el guion comparar.py completo (§7), las ordenaciones y emparejamientos interactivos y la
+  lista de referencias.
 -->
 
-# Del entorno virtual al contenedor {seccion=repaso}
+## Mismo código y mismos paquetes: ¿por qué el contenedor dio 3502,50 y el portátil 3507,07? {.gancho etiqueta="La pregunta de hoy" fuente="Capítulo 11, §1: las mismas peticiones a trm-api, el 14 de diciembre de 2026"}
 
-> ¿Cómo se entrega la API a otra máquina sin que la regresión devuelva otros números por culpa de otra versión de NumPy?
-
-???
-Unos 10 minutos. Es la pregunta con que abre el capítulo (lección 2). Aquí se cierra el adelanto de la semana 1, que solo pedía saber cuándo elegir un contenedor; el `Dockerfile` que salga de hoy es el que se despliega en la semana 12.
-
-## `venv` y `requirements.txt` fijan los paquetes, no la máquina
-
-| Pregunta | ¿La resuelve `venv` + `requirements.txt`? |
-|---|---|
-| ¿Qué versión de Python corre? | **Solo en parte.** Se puede declarar, pero `venv` usa la de cada máquina |
-| ¿Qué bibliotecas del sistema hay (`libopenblas`, `tzdata`)? | **No.** Dependen de cada computador |
-| ¿En qué orden arrancan Uvicorn y la base de datos? | **No.** Es cosa del despliegue |
-
-La imagen responde las dos primeras; la tercera es de un orquestador como Docker Compose.
+Nueve peticiones a `trm-api`, en un portátil y en un contenedor dentro de él. Ocho coincidieron. Las 142 pruebas pasaban en los dos.
 
 ???
-Recordar la semana 10: fijar versiones, semillas y configuración resuelve la reproducibilidad dentro de una misma máquina. La tabla es la de la lección 3: un `.python-version` puede declarar y verificar la versión, pero no la provee. Lo que queda abierto es justo lo que no vive en Python.
+La cifra que difiere es la de `GET /trm/ultima`, en pesos. Leer la historia y pedir hipótesis rápidas: «la red», «la base», «los decimales», «otra versión». Anotarlas en el tablero; la sección 7 las pone a prueba y el cierre vuelve a ellas. No adelantar la respuesta.
 
-## El `Dockerfile` es a la imagen lo que `requirements.txt` al entorno virtual
+Transición: antes de explicar la diferencia hay que saber qué es un contenedor y qué lleva dentro.
 
-| Entorno virtual | Docker |
-|---|---|
-| `requirements.txt`: declara las dependencias | `Dockerfile`: declara la imagen |
-| `python -m venv .venv`: crea el entorno | `docker build`: crea la imagen |
-| `source .venv/bin/activate`: lo activa | `docker run`: lanza un contenedor |
-| La carpeta `.venv/` | La imagen: inmutable, identificada por un *hash* |
-| Una terminal con el entorno activo | Un contenedor en ejecución |
+# Del entorno al contenedor {seccion=contenedor}
+
+> El entorno virtual aísla los paquetes. ¿Y lo que hay debajo?
 
 ???
-La «Analogía conceptual» de la lección 3: si `requirements.txt` describe cómo reconstruir un entorno, el `Dockerfile` describe cómo reconstruir una máquina, capa por capa. El material advierte que el paralelismo es útil pero no exacto: un entorno virtual se puede modificar; una imagen, no.
+Unos 9 minutos.
 
-## Una imagen es la clase; un contenedor, su instancia {.idea}
+Transición: mirarlo con un guion de quince líneas.
 
-La imagen es una plantilla que no cambia. Cada `docker run` crea una instancia nueva, como un objeto de una clase o una muestra extraída de una distribución.
+## Con el mismo `requirements.txt`, casi todo lo de debajo cambia {.denso fuente="Capítulo 11, §2: salida de entorno.py en el portátil y en la imagen de trm-api"}
+
+| `entorno.py` | El portátil | El contenedor |
+|---|---|---|
+| Sistema | Darwin 27.2.0 | Linux 7.2.12-orbstack |
+| Procesador | arm64 | aarch64 |
+| Python | 3.14.4 | 3.14.10 |
+| Biblioteca C | la de macOS | glibc 2.36 |
+| SQLite | 3.53.0 | 3.40.1 |
+| OpenSSL | 3.6.2 | 3.0.22 |
+| Zona horaria | -05 | UTC |
+| Proceso y usuario | 44169, 501 | 1, 1001 |
 
 ???
-Es la «Idea central» de la lección 3. Preguntar: si dos personas lanzan la misma imagen, ¿comparten el contenedor? No: cada una tiene su instancia.
+Tabla resumida de la salida: el nombre del núcleo del contenedor va recortado. `arm64` y `aarch64` son dos nombres del mismo tipo de procesador. Un entorno virtual se crea sobre una instalación de Python que ya existe y solo aísla los paquetes. En vivo: `docker run --rm -i trm-api:cap-11 python - < entorno.py`.
 
-## Mismo `requirements.txt`, distinto Python: ¿mismo entorno? {.pregunta tipo=E2}
+Transición: una de esas filas sirve para preguntar.
 
-Usted trabaja con Python 3.14.10; su compañero, con 3.12. Los dos corren `pip install -r requirements.txt`, con todas las versiones fijadas con `==`.
+## Mismos paquetes, SQLite 3.53.0 aquí y 3.40.1 allá. ¿Qué le dice eso? {.pregunta tipo=E7 fuente="Capítulo 11, §2: salida de entorno.py"}
 
-¿Obtienen el mismo entorno?
+- Que requirements.txt tiene un error: le falta la línea sqlite3==3.53.0
+- Que el contenedor instaló una versión vieja y hay que correr pip install --upgrade
+- Que SQLite no es un paquete de pip: llega con el sistema o con Python
+- Que las dos salidas no se pueden comparar, porque una es de macOS y la otra de Linux
 
-::: respuesta No
-`venv` usa el Python que tenga cada máquina, y `requirements.txt` no dice nada del intérprete ni de las bibliotecas del sistema. La imagen sí: los dos ejecutarían `python:3.14.10-slim-bookworm`.
+::: respuesta
+**Que SQLite no es un paquete de pip.** `sqlite3` usa la biblioteca que encontró el Python instalado. La imagen sí la fija.
 :::
 
 ???
-Es la primera fila de la tabla de la lección 3, puesta como caso. Si alguien responde «sí, porque las versiones están fijadas»: los paquetes pedidos coinciden, el intérprete no, y pip descarga *wheels* distintas para 3.12. Además, `==` no fija las dependencias de esas dependencias (apartado 10.7).
+Pedir voto antes de revelar. La idea que hay que dejar: `requirements.txt` solo alcanza a los paquetes de Python.
 
-## Producción ejecuta, byte a byte, la imagen que construyó el flujo
+Transición: entonces, ¿qué es esa cosa que trae su propio SQLite?
 
-::: flujo
-1. **git push** — el código y su `Dockerfile`
-2. **Integración continua** — pytest sobre el código y, si pasa, `docker build`
-3. **Registro** — la imagen, etiquetada con el *hash* del commit
-4. **Producción** — descarga esa misma imagen y la ejecuta
-:::
+## Un contenedor es un proceso aislado; no arranca otro núcleo {fuente="Docker (s. f.-p), «What is a container?»; Linux man-pages project (s. f.-a) y (s. f.-b), «DESCRIPTION»"}
 
-La misma imagen en el portátil, en el servidor de pruebas y en producción.
-
-???
-El flujo de la lección 5 (5.2); la integración continua llega en la semana 12, hoy basta con la idea de paridad. Lo que Docker no resuelve (5.3): no corrige un modelo mal especificado, no reemplaza a pytest ni al README, y no congela lo que no se fijó.
-
-# Contenedores frente a máquinas virtuales {seccion=vms}
-
-> Las dos aíslan aplicaciones en un mismo computador. La diferencia está en dónde se traza la línea.
-
-???
-Unos 8 minutos.
-
-## La VM carga un kernel por aplicación; el contenedor comparte el del anfitrión
-
-::: html
-<div class="grid grid-cols-2 gap-10 max-w-5xl mx-auto mb-6">
-  <div class="rounded-xl overflow-hidden border border-slate-200 divide-y divide-slate-200 text-center text-lg font-medium [&>div]:px-4">
-    <div class="bg-navy text-white font-semibold py-2">Máquinas virtuales</div>
-    <div class="bg-white text-slate-800 py-2">App 1 + dependencias</div>
-    <div class="bg-gold text-slate-900 py-2">SO huésped 1 (kernel completo)</div>
-    <div class="bg-white text-slate-800 py-2">App 2 + dependencias</div>
-    <div class="bg-gold text-slate-900 py-2">SO huésped 2 (kernel completo)</div>
-    <div class="bg-secondary text-white py-2">Hipervisor (VMware, KVM, Hyper-V)</div>
-    <div class="bg-slate-600 text-white py-2">Sistema operativo anfitrión</div>
-    <div class="bg-slate-800 text-white py-2">Hardware físico</div>
-  </div>
-  <div class="rounded-xl overflow-hidden border border-slate-200 divide-y divide-slate-200 text-center text-lg font-medium [&>div]:px-4">
-    <div class="bg-navy text-white font-semibold py-2">Contenedores</div>
-    <div class="bg-white text-slate-800 py-2">App 1</div>
-    <div class="bg-teal text-white py-2">Contenedor 1 (binarios + libs)</div>
-    <div class="bg-white text-slate-800 py-2">App 2</div>
-    <div class="bg-teal text-white py-2">Contenedor 2 (binarios + libs)</div>
-    <div class="bg-primary text-white py-2">Motor de contenedores (Docker Engine)</div>
-    <div class="bg-slate-600 text-white py-2">Sistema operativo anfitrión (kernel único)</div>
-    <div class="bg-slate-800 text-white py-2">Hardware físico</div>
-  </div>
-</div>
-:::
-
-La VM virtualiza el hardware; el contenedor, solo el espacio de usuario.
-
-???
-Es la figura 4.1 del material, con sus colores y su orden. La contracara está en la tabla 4.3: el aislamiento del contenedor es fuerte pero menor, porque una vulnerabilidad del kernel compartido afecta a todos los contenedores.
-
-## Arranque, disco y memoria: la distancia es de órdenes de magnitud
-
-![Contenedor: medido con la imagen del ejemplo. VM: valores típicos](recursos/m11/chart-vms.json){alto=430}
-
-???
-Figura 4.2. El contenedor está medido con la imagen del ejemplo integrador (Apple Silicon, Docker 29): responde en ≈ 0,5 s, ocupa ≈ 260 MB y usa ≈ 60 MB de RAM. La VM, con valores típicos: ≈ 45 s, ≈ 4 GB de disco y ≈ 1 GB de RAM.
-
-## Los namespaces aíslan lo que el proceso ve; los cgroups limitan lo que consume
-
-::: tarjetas {columnas=2}
-### Namespaces: lo que ve
-Cada contenedor tiene su propia vista de procesos (PID), red (NET), montajes (MNT) y usuarios (USER). No ve los procesos de otro.
-### cgroups: lo que consume
-Ponen techo a CPU, memoria, disco y número de procesos. Docker no los aplica por defecto: se piden con `--memory` y `--cpus`.
-:::
-
-::: info En macOS y Windows
-Hay una pequeña VM Linux por debajo. Y un Mac con procesador Apple construye imágenes `arm64`: para un servidor x86, `docker build --platform linux/amd64`.
+::: tarjetas {columnas=3}
+### Imagen
+Los archivos del sistema, Python, las dependencias, el código y el comando. Ya construida, no cambia. De una salen muchos contenedores.
+### Contenedor
+Un proceso corriente, con su sistema de archivos, sus procesos y su red. En Linux lo aíslan los *namespaces*; los *cgroups* limitan y miden cuánto usa.
+### Máquina virtual
+Arranca un sistema operativo completo, con su núcleo. Aísla más; el contenedor comparte el núcleo y arranca en más o menos un segundo.
 :::
 
 ???
-Lección 4, 4.2. Las dos primitivas son del kernel de Linux; por eso, fuera de Linux, hay una VM de por medio. Lo de la arquitectura importa en la semana 12: la mayoría de los servidores en la nube son `amd64`, y una imagen sirve para una sola arquitectura.
+La imagen es a un contenedor lo que una clase a sus objetos. Preguntar: ¿cómo corre un contenedor de Linux en un Mac? Dentro de una máquina virtual pequeña con Linux, que Docker Desktop administra en macOS y en Windows. El capítulo se ejecutó con OrbStack: por eso el sistema dice `orbstack`, y ese número de núcleo no lo pone la imagen.
 
-## ¿Máquina virtual o contenedor? {.pregunta tipo=E8}
+Transición: resumido en una tabla, lo que fija cada herramienta.
 
-1. Correr Windows en el servidor Linux del laboratorio
-2. Reproducir exactamente el experimento de un compañero
-3. Aislar en la misma nube los sistemas de dos organizaciones
+## La imagen fija más que el entorno virtual, pero no todo {fuente="Capítulo 11, §2: criterio del docente, a partir de entorno.py y las ejecuciones"}
 
-::: respuesta VM · contenedor · VM
-Otro sistema operativo exige otro kernel (1); reproducir un entorno es justo lo que hace una imagen (2); separar organizaciones pide el aislamiento fuerte de un kernel propio (3).
-:::
-
-???
-Los tres casos son los de la lección 4 (4.4). Cerrar con la caja «Convivencia, no exclusión»: en la nube, las VM hospedan decenas de contenedores; las dos tecnologías viven en capas distintas.
-
-# El Dockerfile y su imagen base {seccion=dockerfile}
-
-> Un `Dockerfile` es un manual de cocina: cada paso recibe el resultado del anterior y le agrega algo encima.
+| Lo que puede cambiar | `requirements.txt` | Imagen |
+|---|---|---|
+| Los paquetes que usted nombra | Sí | Sí |
+| Los que esos arrastran | No, salvo con bloqueo | Los de esa imagen; la próxima, solo con bloqueo |
+| La versión de Python | No | Sí |
+| SQLite, OpenSSL, biblioteca C | No | Sí |
+| Núcleo y procesador | No | No: los pone la máquina |
+| Reloj, datos y datos.gov.co | No | No |
 
 ???
-Unos 14 minutos: el centro de la exposición. Incluye la lección 7, la imagen base.
+La segunda columna es el entorno virtual con `requirements.txt`. Las dos últimas filas son el tema de las secciones 7 y 8. La documentación de Docker lo dice sobre el procesador: empaquetar resuelve solo una parte del «en mi máquina funciona», porque el contenedor comparte el núcleo del anfitrión.
 
-## Siete instrucciones describen la máquina entera {columnas=2:1}
+Transición: para fijar algo hay que escribir la receta.
 
-```dockerfile Dockerfile
+# El primer Dockerfile {seccion=primero}
+
+> ¿Cuántas líneas hacen falta para correr la suite en una máquina sin Python?
+
+???
+Unos 7 minutos.
+
+Transición: seis.
+
+## Seis líneas bastan para correr la suite dentro de una imagen {columnas=3:2 fuente="Docker (s. f.-h), «RUN» y «CMD»; capítulo 11, §3: ejecución con trm-api"}
+
+```dockerfile Dockerfile.primero
 FROM python:3.14.10-slim-bookworm
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY app/ ./app/
-
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+WORKDIR /srv/trm-api
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY . .
+CMD ["python", "-m", "pytest"]
 ```
 
 |||
 
 - `FROM`: de qué imagen se parte
-- `WORKDIR`, `COPY`, `RUN`: qué se le agrega
-- `CMD`: qué se ejecuta al lanzar el contenedor
+- `WORKDIR`: crea la carpeta y se para en ella
+- `COPY`: trae archivos de su carpeta
+- `RUN`: ejecuta **al construir** y guarda una capa
+- `CMD`: **no ejecuta nada al construir**; anota qué correrá el contenedor
 
 ???
-La versión didáctica mínima de la lección 6 (6.1), sin el comentario inicial. El archivo se llama `Dockerfile`, sin extensión. `FROM` es la primera instrucción: solo un `ARG` puede ir antes.
+Construir da una imagen y correrla da un contenedor: `docker build -f Dockerfile.primero -t trm-api:primero .` y `docker run --rm trm-api:primero`. Salieron 147 pruebas pasadas: las 142 del capítulo 10 y cinco de esta semana. `--rm` borra el contenedor al terminar.
 
-## `ENV` persiste, `ARG` no sale de la construcción y `EXPOSE` no publica nada
+Transición: ¿qué pasa si se le pide otra cosa?
 
-| Instrucción | Qué hace |
+## Usted corre `docker run --rm trm-api:primero python --version`. ¿Qué pasa? {.pregunta tipo=E2}
+
+- Corre la suite y después imprime la versión de Python
+- Imprime Python 3.14.10 y no corre la suite
+- Falla, porque la imagen solo puede correr su CMD
+- Imprime la versión de Python instalada en su máquina
+
+::: respuesta
+**Imprime Python 3.14.10 y no corre la suite.** Lo que va después del nombre de la imagen reemplaza el `CMD`. Sirve para mirar una imagen sin cambiarla.
+:::
+
+???
+Ejemplo para probar en vivo: `docker run --rm trm-api:primero ls`. Solo vale el último `CMD`.
+
+Transición: falta justificar la primera línea, la base.
+
+## La base es `slim`: menos peso, a cambio de no traer con qué compilar {fuente="Docker (s. f.-m), «python:<version>-slim»; Debian (s. f.), «Debian Long Term Support»; capítulo 11, §3"}
+
+- `3.14.10-slim-bookworm`: Python 3.14.10 sobre Debian 12
+- `slim` trae solo lo mínimo para Python; con ella puede fallar `pip install` de un paquete que haya que compilar
+- Los 26 paquetes del servicio tienen *rueda* para Linux arm64 y amd64: no hace falta compilador
+- Debian 12 está en soporte de largo plazo desde el 11 de junio de 2026, hasta el 30 de junio de 2028
+
+???
+La documentación de la imagen recomienda la variante completa, salvo que el espacio sea una restricción y la máquina solo tenga esa imagen; el curso usa `slim` porque la imagen viaja a un servidor. Nombrar la versión de Debian ayuda si se instalan paquetes del sistema. Un proyecto que empiece en 2028 debería partir de otra base.
+
+Transición: la receta funciona; ahora, cuánto se demora en repetirla.
+
+# Capas, caché y contexto {seccion=capas}
+
+> Cambió una línea de código. ¿Por qué habría que instalar otra vez todos los paquetes?
+
+???
+Unos 11 minutos.
+
+Transición: porque depende del orden de las líneas.
+
+## Copiar los requisitos antes que el código: 1,2 s en vez de 13,4 s {columnas=1:1 fuente="Docker (s. f.-a), «General rules»; capítulo 11, §4: ejecución del 2026-12-15"}
+
+| Orden | Reconstruir tras cambiar `src/app.py` |
 |---|---|
-| `ENV PYTHONUNBUFFERED=1` | Variable que persiste en la imagen **y** en el contenedor |
-| `ARG APP_VERSION=0.1.0` | Variable que existe **solo** mientras se construye |
-| `EXPOSE 8000` | **Documenta** el puerto; publicarlo es `docker run -p` |
-| `USER appuser` | Cambia el usuario de lo que sigue y del proceso final |
-| `HEALTHCHECK CMD …` | Marca el contenedor `healthy` o `unhealthy`; **no** lo reinicia |
-
-???
-Son las filas de la tabla 6.2 que más se confunden; `FROM`, `WORKDIR`, `COPY`, `RUN` y `CMD` ya salieron en la diapositiva anterior, y `ENTRYPOINT` queda para la lectura. La de `EXPOSE` es la que se pregunta enseguida.
-
-## `EXPOSE 8000` y sin `-p`: ¿responde la API? {.pregunta tipo=E2}
-
-La imagen del ejemplo declara `EXPOSE 8000`. Usted la lanza así:
-
-```shell Terminal
-docker run --rm regresion-api:0.1.0
-```
-
-Desde otra terminal pide `curl http://localhost:8000/health`. ¿Qué obtiene?
-
-::: respuesta Nada: no hay conexión
-`EXPOSE` solo **documenta** el puerto. Hacen falta dos cosas: publicarlo con `docker run -p 8000:8000` y que Uvicorn escuche en `0.0.0.0`, que es lo que hace el `--host` del `CMD`.
-:::
-
-???
-Es la caja «Del contenedor al navegador» de la lección 6. Comprobado con la imagen del ejemplo: sin `-p`, curl no conecta; con `-p` pero con Uvicorn en `127.0.0.1` (su valor por defecto), curl recibe una respuesta vacía; con las dos cosas, `{"status":"ok"}`.
-
-## Cada instrucción con contenido agrega una capa inmutable
-
-::: flujo
-1. **FROM** — la imagen base
-2. **WORKDIR** — `/app`
-3. **COPY** — las dependencias
-4. **RUN** — `pip install`
-5. **COPY** — el código
-6. **Contenedor** — capa de escritura; se va con `docker rm`
-:::
-
-Docker calcula un *hash* de la entrada de cada capa. Si coincide con uno guardado, **reutiliza** la capa en vez de reconstruirla.
-
-???
-La figura 6.1 de la lección 6 (6.3): `ENV`, `USER`, `EXPOSE` y `CMD` solo anotan metadatos. La capa del contenedor explica por qué lo que se escribe dentro se pierde con `docker rm` (vuelve en el apartado 10.12, con SQLite). La consecuencia del *hash*, el orden de las instrucciones, es la primera buena práctica.
-
-## `python:3.14.10-slim-bookworm` se lee en cuatro partes
-
-| Parte | Qué fija |
-|---|---|
-| `python` | El repositorio oficial, con CPython instalado |
-| `3.14.10` | La versión exacta, mayor, menor **y parche**: la del curso |
-| `slim` | Una variante recortada: Python y `pip`, sin extras de Debian |
-| `bookworm` | Debian 12: hoy *oldstable*, con soporte hasta junio de 2028 |
-
-???
-Tabla 7.1 (lección 7). El repositorio `python` lo mantiene la comunidad de Docker; CPython es de la Python Software Foundation. `slim` deja fuera compiladores (`gcc`, `build-essential`), cabeceras y herramientas como `git` o `curl`: si una dependencia exige compilar, eso se resuelve con multi-stage.
-
-## `slim` pesa un séptimo de la imagen completa y conserva las *wheels* científicas
-
-![](recursos/m11/chart-imagen-base.json){alto=370}
-
-`alpine` es aún más pequeña, pero usa `musl`: scikit-learn o PyTorch no publican *wheels* para ella, y hay que compilar.
-
-???
-Tabla 7.2 y figura 7.1: tamaños descomprimidos para `linux/amd64`. Docker Hub anuncia el comprimido, mucho menor (unos 50 MB para `slim`), y en un Mac con procesador Apple la imagen es `arm64` y algo mayor (unos 170 MB para `slim`).
-
-# Construcción multietapa {seccion=multistage}
-
-> Los compiladores que hacen falta para construir no tienen nada que hacer en producción.
-
-???
-Unos 8 minutos.
-
-## Construir necesita compiladores; ejecutar, no
-
-::: tarjetas {columnas=2}
-### builder: construir
-`build-essential`, cabeceras, la caché de `apt` y la de `pip`. Se usan para instalar y se descartan.
-### runtime: ejecutar
-El intérprete, el entorno virtual con los paquetes y el código. Es lo único que se entrega.
-:::
-
-Sin compiladores en producción: menos **superficie de ataque**, y menos peso cuando hubo que compilar.
-
-???
-Lección 9, 9.2: cinco ventajas; aquí van las dos que más pesan. Las otras tres: dependencias de construcción y de ejecución separadas, una etapa builder que alimenta varias imágenes (API, *worker*, job batch) y construcción en paralelo con BuildKit.
-
-## Cada `FROM` abre una etapa, y solo la última se entrega
-
-```dockerfile Dockerfile {resaltar=2,6-7}
-# Etapa 1: builder — todo lo que solo hace falta durante la construcción
-FROM python:3.14.10-slim-bookworm AS builder
-# ... instalar compiladores, descargar dependencias, compilar wheels ...
-
-# Etapa 2: runtime — la imagen final que se entrega a producción
-FROM python:3.14.10-slim-bookworm AS runtime
-COPY --from=builder /opt/venv /opt/venv
-# ... copiar el código y arrancar la aplicación ...
-```
-
-La imagen final es la base de su etapa más lo que se copia con `COPY --from`: aquí, el entorno virtual.
-
-???
-El esquema general de la lección 9 (9.1). Para depurar, `docker build --target builder` construye hasta esa etapa y permite abrir una shell dentro sin tocar la imagen de producción (9.5).
-
-## Dejar el compilador fuera de la imagen ahorra unos 300 MB
-
-![](recursos/m11/chart-multistage.json){alto=400}
-
-Sin nada que compilar, un mono-etapa pesa lo mismo: el multi-stage permite compilar sin cargar con el compilador.
-
-???
-Tabla 9.4 y figura 9.1: estimados para `linux/amd64` con numpy, scipy y scikit-learn. Medido con el ejemplo integrador en un Mac (`arm64`, suma de `docker history`): mono-etapa con compilador ≈ 560 MB, sin compilador ≈ 235, multi-stage ≈ 260 (hoy dio 262). El multi-stage se mantiene por la separación entre construir y ejecutar, no porque adelgace siempre.
-
-## ¿Qué se queda en el builder y no llega a la imagen final? {.pregunta tipo=E2}
-
-En el ejemplo del curso, el builder instala `build-essential` con `apt-get` y crea el entorno virtual en `/opt/venv`; el runtime copia ese entorno y el código.
-
-¿Qué parte del trabajo del builder llega a la imagen final?
-
-::: respuesta Solo /opt/venv
-Todo lo demás se descarta con la etapa, en particular `build-essential`: el compilador y sus cabeceras. Menos tamaño y menos superficie de ataque.
-:::
-
-???
-Es el ejercicio 11.5 de la autoevaluación. Su solución advierte que borrar `/var/lib/apt/lists/` o instalar con `--no-cache-dir` es otra técnica, ortogonal: ahorra espacio dentro de una misma etapa.
-
-# Buenas prácticas {seccion=cierre}
-
-> Una imagen que construye y responde todavía no es una imagen que se pueda entregar.
-
-???
-Unos 20 minutos. Reúne las prácticas que el material reparte entre las lecciones 6 a 9 con las «Buenas prácticas de seguridad» de la lección 12 (12.2). Los tiempos que se citan son de la imagen del ejemplo, construida con OrbStack en un Mac.
-
-## Ordene las instrucciones por estabilidad decreciente {.idea etiqueta="Regla de oro"}
-
-Lo que cambia rara vez va arriba; lo que cambia varias veces al día, abajo. Así, un cambio en el código no reinstala las dependencias.
-
-???
-La regla de oro de la lección 6 (6.4): las dependencias cambian cada semanas o meses; el código, varias veces al día.
-
-## Dependencias primero, código después: un cambio de código no reinstala nada {columnas=1:1}
-
-```dockerfile Anti-patrón
-COPY . .
-RUN pip install --no-cache-dir -r requirements.txt
-```
-
-Cualquier cambio en `app/` invalida `COPY . .` y todo lo que sigue.
+| Requisitos, `pip install` y después el código | 1,2 s |
+| Todo el repositorio y después `pip install` | 13,4 s |
 
 |||
 
-```dockerfile Patrón
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY app/ ./app/
-```
-
-Medido con el ejemplo: tras cambiar `main.py`, la reconstrucción tardó **1 s**; solo el `pip install`, de 20 s a 2.5 min según la red.
+- Cada instrucción intenta reusar su capa anterior
+- `COPY` mira si cambió algún archivo; `RUN`, solo el texto del comando
+- Cuando una capa no sirve, tampoco las que siguen
 
 ???
-El código de la lección 6 (6.4); es también el ejercicio 11.3. En la segunda construcción, todas las capas hasta `pip install` salieron `CACHED`; solo se rehízo la copia de `app/`. Con el anti-patrón, cada cambio de código paga de nuevo la instalación entera.
+La regla: de lo que menos cambia a lo que más cambia. Consecuencia menos cómoda: si no cambian ni el texto de un `RUN` ni nada anterior, la capa se reusa aunque haya versiones nuevas en internet. Para empezar de cero: `docker build --no-cache`.
 
-## Fije la versión exacta y, si puede, el *digest*
+Transición: probar la regla antes de seguir.
 
-```dockerfile {resaltar=5}
-# No recomendado: la versión flota.
-FROM python:3.14-slim
-
-# Recomendado: versión exacta.
-FROM python:3.14.10-slim-bookworm
-
-# Reproducibilidad máxima: hash criptográfico de la imagen.
-FROM python:3.14.10-slim-bookworm@sha256:abc123...def
-```
-
-Son alternativas: un `Dockerfile` real lleva **una** sola línea `FROM`. Y fijar no es congelar: la base fijada no recibe parches.
-
-???
-Lección 7 (7.4). El *hash* de la última línea es ilustrativo; el real se obtiene con `docker inspect … --format='{{index .RepoDigests 0}}'`. El material pide subir la versión de forma deliberada cada cierto tiempo, con las pruebas en verde y tras escanear la imagen. Lo mismo vale para `requirements.txt`: `==`, no `>=`.
-
-## Lo que no se ignora viaja al *daemon*, y puede quedar en una capa
-
-```shell Terminal
-docker build -t regresion-api:0.1.0 .
-#> => transferring context: 482.31kB
-```
-
-`docker build .` empaqueta la carpeta, el **contexto**, y la envía al *daemon*. `.dockerignore` decide qué no viaja.
-
-::: warn Un .env copiado no se borra
-Queda en una capa permanente: un `RUN rm` posterior no lo quita. Si un secreto hace falta al construir, `RUN --mount=type=secret`, nunca `ARG` ni `ENV`.
-:::
-
-???
-Lección 8 (8.1 a 8.3): velocidad, seguridad y caché. Con el `.dockerignore` del ejemplo, el contexto medido fue de 9.3 kB. Para auditar qué llega al *daemon*, el apartado 8.4 trae un `docker build -f -` que lista el contexto real (`tar --exclude-from` no sirve: no entiende `**` ni `!`). En ejecución, las credenciales llegan como variables de entorno.
-
-## Forma *exec* en `CMD`: el proceso recibe `SIGTERM` y cierra limpio {columnas=1:1 .codigo-grande}
-
-```dockerfile Forma exec
-CMD ["uvicorn", "app.main:app"]
-```
-
-`docker stop` tardó **0.3 s**: la señal llega a Uvicorn.
-
-|||
-
-```dockerfile Forma shell
-CMD uvicorn app.main:app
-```
-
-`docker stop` tardó **10.2 s**: la señal llega a `/bin/sh`, no a Uvicorn.
-
-???
-Lección 6 (6.5); el material ya cita estos tiempos. Medido con la imagen del ejemplo y su `CMD` completo: con la forma exec, el proceso 1 del contenedor es Uvicorn; con la forma shell, es `sh -c`, y Docker espera los 10 s de gracia antes de matarlo con `SIGKILL`. Una API que no atiende `SIGTERM` deja peticiones a medias y conexiones abiertas.
-
-## Si la plataforma decide el puerto, un shell con `exec` conserva la señal
-
-```dockerfile Dockerfile
-CMD ["sh", "-c", \
-     "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
-```
-
-La forma exec no expande variables: `"$PORT"` llegaría literal a Uvicorn. Con `exec`, Uvicorn sigue siendo el proceso principal y recibe `SIGTERM`.
-
-???
-La caja «Cuando el puerto lo decide la plataforma» de la lección 6 (6.5), con la línea partida en dos. Render o Railway, en la semana 12, asignan el puerto en `$PORT`. El mismo patrón sirve para aplicar las migraciones antes de arrancar: `sh -c "alembic upgrade head && exec uvicorn …"`. Si el puerto cambia, el `HEALTHCHECK` debe sondear ese mismo puerto (10.12).
-
-## El proceso corre como `appuser` y el código es de `root`: no lo puede modificar
-
-```dockerfile {resaltar=2,4-5}
-RUN groupadd --system --gid 1001 appgroup \
- && useradd --uid 1001 --gid appgroup --create-home appuser
-WORKDIR /app
-COPY app/ ./app/
-USER appuser
-```
-
-Sin `--chown`, el código queda de solo lectura para `appuser`: quien comprometa el proceso no puede cambiar la aplicación.
-
-???
-Ejercicio 11.6 y la caja «Lo nuevo en este Dockerfile» de la lección 10. Comprobado en el contenedor: `id` da `uid=1001(appuser)` y un `touch` dentro de `app/` da `Permission denied`. La consecuencia práctica: `appuser` solo escribe en `/tmp`, en su `$HOME` y en los directorios que se le entreguen, así que una base SQLite necesita uno propio (10.12).
-
-## Para ampliar: escanear, actualizar a propósito y restringir
-
-::: tarjetas {columnas=3}
-### Escanear
-`docker scout`, `trivy` o `grype` revisan las capas y reportan CVE conocidas
-### Actualizar
-Subir la base y las dependencias de forma deliberada, con pruebas y escaneo
-### Restringir
-`docker run --read-only` o `--cap-drop=ALL`, si la aplicación lo permite
-:::
-
-Y una sola responsabilidad por imagen: sin `curl` ni `git` en producción.
-
-???
-La lección 12 (12.2) separa cuatro prácticas mínimas —no correr como root, no copiar secretos, fijar versiones, reducir la superficie de ataque— de estas tres, «para ampliar, cuando el proyecto lo pida». Hoy no se practican.
-
-## Este `Dockerfile` construye sin errores. ¿Qué buenas prácticas incumple? {.pregunta tipo=E3}
+## Todo está en caché. ¿Desde qué línea se repite la construcción en cada cambio? {.pregunta tipo=E1 columnas=3:2}
 
 ```dockerfile
 FROM python:3.14.10-slim-bookworm
-WORKDIR /app
+WORKDIR /srv/trm-api
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY . .
-RUN pip install --no-cache-dir -r requirements.txt
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "pytest"]
 ```
 
-::: respuesta Dos, por lo menos
-`COPY . .` antes de `pip install`: cada cambio en `app/` reinstala todo. Y no hay `USER`: el proceso corre como `root`. Sin `.dockerignore`, además, `COPY . .` se lleva el `.env`.
+|||
+
+- **A.** Cambia la versión de numpy en `requirements.txt`
+- **B.** Sale una versión nueva de `idna` en PyPI
+
+::: respuesta
+**A, desde la línea 3; B, no repite nada.** `COPY` mira los archivos que copia; `RUN`, solo su texto. Ninguna mira PyPI.
 :::
 
 ???
-Es el ejercicio 11.3, que pregunta solo por la caché; lo del usuario y el `.env` sale de las prácticas mínimas de la lección 12. La corrección de la caché está en la solución comentada 11.3.
+Si sobra tiempo, los otros casos de la traza del material: cambiar `src/app.py` (línea 5), la etiqueta de `FROM` (línea 1) o quitar `--no-cache-dir` (línea 4).
 
-# Ejemplo guiado paso a paso: regresion-api {seccion=integrador}
+Transición: el orden decide cuánto se espera; falta decidir qué entra.
 
-> Una API que sirve una regresión lineal, empaquetada en dos etapas, sin `root` y con sondeo de salud.
-
-???
-Este bloque abre la práctica guiada: se hace en vivo, con el grupo escribiendo a la par. Todo el código es el de la lección 10 y se comprobó: las 4 pruebas pasan con las versiones fijadas, la imagen se construye y el contenedor responde exactamente lo mismo que la API local.
-
-## El objetivo: `POST /predicciones` devuelve ŷ = 1.7 + 2.3x {columnas=1:1}
-
-```text Estructura del proyecto
-regresion-api/
-├── app/
-│   ├── __init__.py
-│   ├── main.py            # Aplicación FastAPI
-│   ├── modelo.py          # Carga y predicción
-│   ├── schemas.py         # Modelos Pydantic
-│   └── modelo.json        # Coeficientes
-├── tests/
-│   ├── __init__.py
-│   └── test_api.py
-├── requirements.txt
-├── requirements-dev.txt
-├── .dockerignore
-└── Dockerfile
-```
-
-|||
-
-- **Pasos 1–2** · El modelo y sus esquemas
-- **Pasos 3–4** · La API y sus pruebas
-- **Paso 5** · Dependencias y contexto
-- **Pasos 6–7** · El `Dockerfile`, en dos etapas
-- **Pasos 8–10** · Construir, comparar y verificar
-
-???
-La estructura de la lección 10 (10.1), sin los comentarios de los dos `requirements`: el de producción va en la imagen; el de desarrollo, no. El modelo se entrenó fuera de línea: en un proyecto real, el JSON lo produciría un script de entrenamiento versionado.
-
-## Paso 1 · El modelo es un JSON y una clase inmutable {columnas=2:3}
-
-```json app/modelo.json
-{
-    "version": "0.1.0",
-    "intercepto": 1.7,
-    "pendiente": 2.3,
-    "x_min": -10.0,
-    "x_max": 10.0
-}
-```
-
-|||
-
-```python app/modelo.py {resaltar=10,12}
-@dataclass(frozen=True)
-class ModeloRegresion:
-    version: str
-    intercepto: float
-    pendiente: float
-    x_min: float
-    x_max: float
-
-    def predecir(self, x: float) -> float:
-        return self.intercepto + self.pendiente * x
-
-@lru_cache(maxsize=1)
-def cargar_modelo() -> ModeloRegresion:
-    with RUTA_MODELO.open("r", encoding="utf-8") as f:
-        datos = json.load(f)
-    return ModeloRegresion(**datos)
-```
-
-???
-Recortado: sin imports, docstrings ni la línea `RUTA_MODELO = Path(__file__).parent / "modelo.json"` (10.2 y 10.3). Un JSON no admite comentarios: por eso la explicación de los coeficientes va fuera del archivo. Si alguien le pone un `#`, `json.load` falla y toda predicción da 500 aunque `/health` siga en verde.
-
-## Paso 2 · Pydantic rechaza lo absurdo; el modelo avisa cuando extrapola
-
-```python app/schemas.py {resaltar=7-8,13}
-class EntradaPrediccion(BaseModel):
-    x: float = Field(..., description="Variable explicativa")
-
-    @field_validator("x")
-    @classmethod
-    def validar_rango(cls, valor: float) -> float:
-        if not -1000.0 <= valor <= 1000.0:
-            raise ValueError("x debe pertenecer a [-1000, 1000]")
-        return valor
-
-class SalidaPrediccion(BaseModel):
-    y_hat: float = Field(..., description="Predicción del modelo")
-    extrapolado: bool = Field(...)
-    version_modelo: str = Field(...)
-```
-
-???
-Apartado 10.4, sin las descripciones de los dos últimos campos. La caja «Dos rangos, dos propósitos»: `[-1000, 1000]` protege a la API de entradas absurdas y da 422; `[-10, 10]` es el dominio de entrenamiento, y salirse de él es válido pero se avisa. El primero es de FastAPI; el segundo, del estadístico.
-
-## Paso 3 · El endpoint recibe el modelo por inyección de dependencias
-
-```python app/main.py {resaltar=4,9}
-@app.post("/predicciones", response_model=SalidaPrediccion)
-def predecir(
-    entrada: EntradaPrediccion,
-    modelo: ModeloRegresion = Depends(cargar_modelo),
-) -> SalidaPrediccion:
-    y_hat = modelo.predecir(entrada.x)
-    return SalidaPrediccion(
-        y_hat=y_hat,
-        extrapolado=not (modelo.x_min <= entrada.x <= modelo.x_max),
-        version_modelo=modelo.version,
-    )
-```
-
-Además, `GET /health` devuelve `{"status": "ok"}`: es lo que consultará el `HEALTHCHECK`.
-
-???
-Apartado 10.5, sin la creación de `app` ni el `/health`. `cargar_modelo` con `@lru_cache` hace de *provider* (semana 8): lee el JSON la primera vez y después lo reutiliza.
-
-## Paso 4 · Las pruebas pasan antes de pensar en Docker {columnas=3:2}
-
-```python tests/test_api.py
-def test_prediccion_consistente_con_los_coeficientes():
-    respuesta = cliente.post("/predicciones", json={"x": 2.0})
-    assert respuesta.status_code == 200
-    cuerpo = respuesta.json()
-    # y = 2.3 * 2.0 + 1.7 = 6.3
-    assert abs(cuerpo["y_hat"] - 6.3) < 1e-9
-    assert cuerpo["extrapolado"] is False
-```
-
-|||
-
-```shell Terminal
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-pytest -q
-#> 4 passed
-```
-
-`requirements-dev.txt` incluye `requirements.txt` y suma `pytest`, que la imagen no lleva.
-
-???
-Una de las cuatro pruebas de 10.6; las otras comprueban `/health`, la extrapolación con `x = 50` y el 422 con `x = 5000`. Comprobado con las versiones fijadas: 4 pasan, con dos avisos de deprecación de la librería, inofensivos. Según la caja «Dependencias de desarrollo aparte», `httpx` llega a la imagen de todos modos, porque `fastapi==0.111.0` lo trae.
-
-## Paso 5 · Versiones fijadas y un contexto sin secretos {columnas=1:1}
-
-```text requirements.txt
-fastapi==0.111.0
-uvicorn[standard]==0.30.1
-pydantic==2.13.5
-```
-
-`==` fija los tres paquetes pedidos, no sus dependencias: para congelar el árbol, `pip freeze` o `pip-compile`.
-
-|||
+## El `.dockerignore` de `trm-api` excluye todo y nombra lo que entra {columnas=1:1 fuente="Docker (s. f.-b), «Negating matches»; capítulo 11, §4: ejecución del 2026-12-15"}
 
 ```text .dockerignore
-.git
-.venv
+*
+!requirements.txt
+!requirements-dev.txt
+!requirements.lock
+!pyproject.toml
+!alembic.ini
+!.env.example
+!migraciones
+!src
+!tests
 **/__pycache__
-**/*.pyc
-**/.env
-**/.env.*
 **/*.db
-tests/
-Dockerfile
-.dockerignore
 ```
 
-???
-Apartados 10.7 y 10.8; el `.dockerignore` completo tiene además cachés, claves, documentación y carpetas de IDE. Los patrones con `**/` valen a cualquier profundidad: sin él, `__pycache__` solo excluiría el de la raíz, y los de `app/` entrarían con el `COPY app/`. `**/*.db` deja fuera la base de desarrollo.
+|||
 
-## Paso 6 · La etapa builder deja las dependencias en `/opt/venv`
-
-```dockerfile Dockerfile · etapa 1 {resaltar=12-13,16-17}
-FROM python:3.14.10-slim-bookworm AS builder
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
-
-RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential \
- && rm -rf /var/lib/apt/lists/*
-
-RUN python -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-
-WORKDIR /build
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-```
-
-???
-Apartado 10.9, sin los comentarios. `build-essential` solo haría falta si alguna *wheel* debiera compilarse; aquí todas vienen compiladas, así que no se usa, y se descarta con la etapa. El entorno virtual se puede copiar a la otra etapa porque las dos usan la misma base y la misma ruta: un `venv` no es reubicable.
-
-## Paso 7 · La etapa runtime copia el entorno, baja privilegios y arranca
-
-```dockerfile Dockerfile · etapa 2 {resaltar=8,10,12}
-FROM python:3.14.10-slim-bookworm AS runtime
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PATH="/opt/venv/bin:$PATH"
-RUN groupadd --system --gid 1001 appgroup \
- && useradd --uid 1001 --gid appgroup --create-home appuser
-WORKDIR /app
-COPY --from=builder /opt/venv /opt/venv
-COPY app/ ./app/
-USER appuser
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-Entre `EXPOSE` y `CMD`, el material declara un `HEALTHCHECK` que consulta `/health` cada 30 s.
-
-???
-Apartado 10.9, sin comentarios ni líneas en blanco. Cada línea resaltada es una buena práctica: un solo `COPY --from`, `USER` antes del `CMD` y forma exec. El `HEALTHCHECK` completo está en el material: marca el contenedor `healthy` o `unhealthy` (se ve en `docker ps`), pero no lo reinicia. Comprobado: `healthy` a los pocos segundos.
-
-## Paso 8 · Construir, lanzar y pedir una predicción
-
-```shell Terminal 1
-docker build -t regresion-api:0.1.0 .
-docker run --rm -p 8000:8000 --name regresion regresion-api:0.1.0
-```
-
-```shell Terminal 2
-curl -s -w '\n' http://localhost:8000/health
-#> {"status":"ok"}
-curl -s -w '\n' -X POST http://localhost:8000/predicciones \
-  -H 'Content-Type: application/json' \
-  -d '{"x": 2.0}'
-#> {"y_hat":6.3,"extrapolado":false,"version_modelo":"0.1.0"}
-```
-
-???
-Apartado 10.10; las dos salidas son las que dio el contenedor. La primera construcción tarda lo que tarde `pip install` con la red del aula. La documentación interactiva queda en `http://localhost:8000/docs`, y necesita Internet: carga sus recursos desde un CDN.
-
-## Dentro del contenedor, ¿qué responde con `x = 50`? ¿Y con `x = 5000`? {.pregunta tipo=E2}
-
-El modelo se entrenó con `x` entre −10 y 10; la validación admite de −1000 a 1000.
-
-::: respuesta 200 con aviso, y 422
-`x = 50` es válido pero extrapola: **200** con `"extrapolado": true`. `x = 5000` viola el validador: **422**. Igual que en las pruebas: el contenedor no cambia lo que hace FastAPI.
-:::
-
-???
-Comprobado con curl contra el contenedor: con 50, `y_hat` sale 116.69999999999999 (buena ocasión para hablar del redondeo en coma flotante) y `extrapolado` true; con 5000, 422. La diapositiva siguiente lo comprueba de forma sistemática.
-
-## Paso 9 · Las mismas peticiones a la API local y al contenedor: `diff` no ve diferencias
-
-```shell Terminal 3 · la API local, en otro puerto
-uvicorn app.main:app --port 8001
-```
-
-```shell Terminal 2
-peticiones() {
-  for x in 2.0 50.0 5000.0; do
-    curl -s -w ' [HTTP %{http_code}]\n' -X POST \
-      "http://localhost:$1/predicciones" \
-      -H 'Content-Type: application/json' -d "{\"x\": $x}"
-  done
-}
-diff <(peticiones 8001) <(peticiones 8000) && echo "Respuestas idénticas"
-#> Respuestas idénticas
-```
-
-???
-Apartado 10.11, con la línea del `curl` partida en tres. Es lo que pide la práctica: comprobar que la API se comporta igual dentro del contenedor. Comprobado con las versiones fijadas: «Respuestas idénticas». Antes conviene verificar que los dos responden en `/health`, porque con los dos apagados `diff` también sale «idéntico». Los `<( … )` requieren `bash` o `zsh`.
-
-## Paso 10 · Verificar que el proceso corre sin privilegios
-
-```shell Terminal 2
-docker exec regresion id
-#> uid=1001(appuser) gid=1001(appgroup) groups=1001(appgroup)
-docker stop regresion
-```
-
-`appuser`, no `root`. Y `docker stop` cierra en menos de un segundo: la forma exec hace su trabajo.
-
-???
-La verificación del apartado 10.10. El material también mide el tamaño con `docker history` (≈ 260 MB en Apple Silicon, ≈ 200–220 en x86); `docker images` puede mostrar otra cifra según la versión de Docker (con containerd, ≈ 330 MB de disco y ≈ 73 MB comprimidos).
-
-## En su proyecto: estructura, variables, SQLite y puerto
-
-::: tarjetas {columnas=2}
-### Estructura
-Con `main.py` en la raíz: `COPY main.py .` y `"main:app"`. Copiar también lo que se lee al arrancar: modelos, migraciones
-### Variables
-La imagen no lleva `.env`: `docker run --env-file .env`, con `CLAVE=valor` sin comillas
-### SQLite
-Un directorio propio para `appuser` (`/data`) y un volumen, `-v datos:/data`, para que los datos sobrevivan
-### Puerto y migraciones
-El `CMD` con `sh -c` y `exec`; el `HEALTHCHECK`, sondeando el mismo puerto
-:::
-
-???
-Apartado 10.12, «De este ejemplo a tu proyecto»: los ajustes que suele exigir el proyecto propio. El material trae las órdenes completas, incluido el volumen que sobrevive a `docker rm` y un `docker-compose.yml` mínimo. Es la base de la tarea autónoma del 10.11.
-
-## Cada decisión del `Dockerfile` responde a una buena práctica
-
-| Decisión | Buena práctica |
+| `COPY . .` | Contexto enviado |
 |---|---|
-| `python:3.14.10-slim-bookworm` | Versión exacta y base ligera |
-| Builder y runtime separados | Sin compiladores ni cabeceras en la imagen final |
-| Entorno virtual en `/opt/venv` | Un solo `COPY --from`, con la misma base y la misma ruta |
-| `appuser` con UID 1001 | Menor privilegio: no puede modificar el código |
-| `HEALTHCHECK` | `docker ps` muestra `healthy` o `unhealthy` |
-| Forma exec en `CMD` | `SIGTERM` llega a Uvicorn: cierre limpio |
+| Sin `.dockerignore` | 193,24 MB |
+| Con él | 1,07 MB |
+
+193,24 MB: una copia de `trm-api` con su entorno virtual adentro. Sin él, entran el `.env`, `trm.db`, `.git` y un entorno de otro sistema.
 
 ???
-La tabla 10.13 del material. Reiniciar un contenedor `unhealthy` es cosa de un orquestador o de la plataforma. Buen momento para que el grupo use la tabla como lista de verificación del `Dockerfile` de su propio proyecto.
+El *contexto* es el punto de `docker build .`: lo que el constructor puede pedir. Las cifras son de una copia de `trm-api` con el entorno virtual adentro. Con esta lista, lo que se olvida queda afuera y la construcción o la suite lo avisan. Le pasó a `trm-api`: sin `!.env.example`, una prueba pasaba sin comprobar nada; ahora exige que el archivo exista. Se quitó el comentario inicial del archivo.
 
-# Cierre y práctica {icono=Award}
+Transición: ¿y si el `.env` alcanza a entrar y se borra después?
 
-## Lo que se llevan hoy {.cierre}
+## Borrar el `.env` en la línea siguiente no lo saca de la imagen {fuente="Docker (s. f.-c), «Build secrets»; capítulo 11, §4: ejecución"}
 
-- La imagen es la clase; el contenedor, su instancia
-- El contenedor comparte el kernel: órdenes de magnitud más liviano que una VM
-- Instrucciones por estabilidad decreciente: dependencias arriba, código abajo
-- Multi-stage: se compila en el builder y se entrega sin compilador
-- Versión exacta, `.dockerignore`, forma exec y `USER`: las prácticas mínimas
+```shell {resaltar=4,10}
+$ cat Dockerfile
+FROM python:3.14.10-slim-bookworm
+COPY .env .
+RUN rm .env
+$ docker build -t secreto .
+$ docker run --rm secreto ls .env
+ls: cannot access '.env': No such file or directory
+$ docker save secreto -o secreto.tar
+$ python3 buscar_en_capas.py secreto.tar .env
+capa e5dd6c12f579 → TRM_TOKEN_SOCRATA=un-token-de-mentira
+```
 
 ???
-El `Dockerfile` de hoy es el que se despliega en la semana 12.
+Antes de avanzar, pedir que predigan qué encuentra el guion. `RUN rm` agrega una capa que marca el archivo como borrado; la capa de `COPY` sigue debajo. `ARG` y `ENV` tampoco sirven: persisten en la imagen final. Para un secreto que haga falta al construir están los *secret mounts*. `trm-api` no necesita ninguno: su configuración llega al arrancar. El guion está en el material.
 
-## Práctica guiada: el Dockerfile del proyecto
+Transición: la imagen todavía lleva cosas que sobran.
+
+# Varias etapas, sin privilegios {seccion=etapas}
+
+> ¿Para atender peticiones hacen falta pytest, mypy y la suite?
+
+???
+Unos 14 minutos. `trm-api:primero` ocupa 419 MB y lleva las herramientas.
+
+Transición: separar construir, probar y entregar.
+
+## Un solo Dockerfile con varios `FROM`: cada uno empieza una etapa {fuente="Docker (s. f.-k), «Use multi-stage builds» y «Stop at a specific build stage»"}
+
+```dockerfile Dockerfile (recortado) {resaltar=1,6,12-13}
+FROM base AS constructor
+RUN python -m venv /opt/venv
+COPY requirements.lock .
+RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+
+FROM constructor AS pruebas
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY . .
+CMD ["python", "-m", "pytest", "-p", "no:cacheprovider"]
+
+FROM base AS servicio
+COPY --from=constructor /opt/venv /opt/venv
+```
+
+???
+`base` es la etapa común, que va antes de estas tres: la imagen `slim` con su digest, las variables de entorno y el directorio. De `servicio` faltan el usuario, el código, el sondeo y el `CMD`. `docker build` construye la última etapa; con `--target pruebas` se detiene antes: `docker build --target pruebas -t trm-api:pruebas .`, donde pasan las 147 pruebas. `pip freeze` mostró que los 26 paquetes del servicio tienen la misma versión en las dos.
+
+Transición: ya hay tres tamaños para comparar.
+
+## `pruebas` pesa 423 MB y `servicio`, 305. ¿Qué la adelgaza? {.pregunta tipo=E7 fuente="Capítulo 11, §5: docker history sobre las imágenes de trm-api, arm64"}
+
+La imagen de una sola etapa ocupaba 419 MB.
+
+- Tener varias etapas: cada FROM comprime las capas de la anterior
+- Partir de slim: las otras dos imágenes parten de la variante completa
+- Borrar el compilador de C con el que se instaló NumPy en constructor
+- No llevar las herramientas: pytest, mypy, Hypothesis y las demás
+
+::: respuesta
+**No llevar las herramientas.** Su capa pesa 116 MB: casi toda la diferencia. Las etapas no adelgazan por sí solas; permiten elegir qué no copiar.
+:::
+
+???
+Si `servicio` partiera de `pruebas`, pesaría más que ella.
+
+Transición: en el diagrama se ve de dónde sale cada etapa.
+
+## `servicio` parte de `base`, no de `constructor`: las herramientas se quedan atrás {.plena fuente="Capítulo 11, figura 1: docker history, arm64"}
+
+![Las etapas del Dockerfile de trm-api](recursos/m11/etapas-1.svg){alto=490}
+
+???
+Recorrer las flechas: de `base` salen `constructor` y `servicio`; `pruebas` sale de `constructor`. La única flecha punteada es el `COPY --from`.
+
+Transición: y de los 305 MB, ¿qué es qué?
+
+## Cuatro quintas partes de la imagen son el entorno virtual y Debian {fuente="Capítulo 11, figura 2: docker history sobre trm-api:cap-11, arm64"}
+
+![Capas de la imagen del servicio, con su tamaño y cuándo cambian](recursos/m11/etapas-2.svg){alto=430}
+
+???
+Arriba está lo que cambia más a menudo: el código, 119 kB. `docker images` muestra otras cifras para la misma imagen: 390 MB de uso en disco, que son las capas más su copia comprimida, y 84 MB de contenido, más o menos lo que se descarga. Si alguien pide «una imagen de menos de tantos megas», preguntar cuál de las tres se mide.
+
+Transición: el entorno virtual trae más paquetes de los que se nombraron.
+
+## `requirements.txt` nombra 9 paquetes y llegan 26: el archivo de bloqueo los fija {.dato cifra="9 → 26" fuente="The pip developers (s. f.-b), «Forcing Hash-checking mode»; capítulo 11, §5"}
+
+Los mismos requisitos, resueltos el 8 y el 15 de diciembre de 2026, dieron `idna` 3.21 y 3.22. `requirements.lock` fija los 26, con los hashes de sus archivos.
+
+???
+`--require-hashes` obliga a pip a comprobarlos. El lock lo genera `uv pip compile` con `--universal`, que intenta que un solo archivo sirva en todos los sistemas y arquitecturas; para instalarlo basta pip. `pip lock` es experimental y solo garantiza servir en la versión de Python y la plataforma donde se hizo: el de arm64 no se pudo instalar en amd64. Una prueba nueva avisa si se cambia `requirements.txt` y no se regenera el lock.
+
+Transición: queda quién ejecuta todo esto.
+
+## Sin decir nada, el servicio correría como root; `trm-api` usa el usuario 1001 {columnas=3:2 fuente="Docker (s. f.-d), «USER», y (s. f.-i), «Isolate containers with a user namespace»; Docker (s. f.-h), «USER»; capítulo 11, §5"}
+
+```shell
+$ docker run --rm trm-api:primero id
+uid=0(root)
+$ docker run --rm trm-api:cap-11 id
+uid=1001(trm) gid=1001(trm) groups=1001(trm)
+$ docker run --rm trm-api:cap-11 touch src/app.py
+touch: cannot touch 'src/app.py': Permission denied
+```
+
+|||
+
+- Por defecto, el 0 de adentro es el 0 de afuera
+- `COPY` deja el código a nombre de root: el servicio lo lee y no lo reescribe
+- En el proyecto, `trm` solo escribe en `/datos`
+
+???
+La línea `0 0 4294967295` de `/proc/self/uid_map` lo muestra: para el núcleo es el mismo usuario 0, aunque Docker le quite parte de sus poderes. El identificador va escrito porque el automático es el siguiente libre. Para comprobar lo que no está: en la imagen no hay `.env`, bases, pruebas ni pytest; es parte de lo que revisa el criterio C9 del Taller del Corte II. La primera salida va recortada a lo que cita el capítulo.
+
+Transición: la imagen está lista; ahora, en marcha.
+
+# El contenedor en marcha {seccion=marcha}
+
+> El contenedor arranca. ¿Se puede llamar, se detiene bien y conserva lo que escribe?
+
+???
+Unos 18 minutos. Se llama con `docker run -d --name trm -p 127.0.0.1:8000:8000 trm-api:cap-11`.
+
+Transición: en ese arranque pasan cuatro cosas.
+
+## Al arrancar se publica el puerto, se migra, se sondea y se registra {fuente="Docker (s. f.-h) y (s. f.-l), «Publishing ports»; Ramírez (s. f.), «Previous Steps Before Starting and Containers»"}
 
 ::: flujo
-1. **Escribir** — el `Dockerfile` y el `.dockerignore` del proyecto
-2. **Construir** — `docker build -t <nombre>:0.1.0 .`
-3. **Ejecutar** — `docker run --rm -p 8000:8000 --env-file .env`
-4. **Comprobar** — las mismas peticiones, local y en el contenedor, con `diff`
-:::
-
-::: info Para practicar la redacción
-Los ejercicios 11.7 (mono-etapa) y 11.8 (multi-stage) de la autoevaluación, con su solución comentada.
+1. **Puerto** — `-p 127.0.0.1:8000:8000` lo publica; `EXPOSE` solo documenta. Sin `127.0.0.1`, queda abierto a la red
+2. **Migraciones** — El `CMD` corre `alembic upgrade head` antes de uvicorn
+3. **Sondeo** — `HEALTHCHECK` pregunta a `/health`: de `starting` a `healthy`
+4. **Registro** — Lo que el servicio imprime sale por `docker logs`
 :::
 
 ???
-Los 180 minutos de práctica, según el reparto de «Antes de empezar»: escribir el `Dockerfile` (lección 10), construir y ejecutar (lecciones 10 y 11) y comprobar la equivalencia (apartado 10.11). Sugerencia: pedir que construyan dos veces, cambiando una línea del código entre una y otra, para que vean la caché en acción.
+El sondeo usa Python porque `slim` no trae `curl`. Docker solo lo informa: con `--restart always`, un contenedor `unhealthy` siguió corriendo y no se reinició. Con varios contenedores iguales, la guía de FastAPI sugiere que las migraciones las haga uno aparte. En vivo: `docker logs trm` y `docker ps`.
+
+Transición: un Dockerfile ajeno que arranca y no contesta.
+
+## Arranca, pero `curl` responde `Empty reply`. ¿Qué línea lo causa? {.pregunta tipo=E3 columnas=3:2 .denso fuente="Christie (s. f.), «Socket Binding»"}
+
+```dockerfile
+FROM python:3.14.10-slim-bookworm
+WORKDIR /srv/polizas-api
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src ./src
+RUN useradd --uid 1001 polizas
+USER polizas
+EXPOSE 8000
+CMD ["uvicorn", "app:app", "--app-dir", "src", "--port", "8000"]
+```
+
+|||
+
+Se levantó con `-p 127.0.0.1:8000:8000`.
+
+- Error de dirección: uvicorn escucha solo en 127.0.0.1, el del contenedor
+- Error de puerto: EXPOSE abre el 8000 dentro y falta abrirlo afuera
+- Error de permisos: un usuario sin privilegios no puede abrir el puerto 8000
+- Error de orden: CMD va antes de EXPOSE para que el puerto exista al arrancar
+
+::: respuesta
+**La línea 9: dirección.** Falta `--host 0.0.0.0`.
+:::
+
+???
+El contenedor se levantó con `-p 127.0.0.1:8000:8000`. El contenedor tiene su propia red y su `127.0.0.1` es él mismo; lo que llega por el puerto publicado entra por otra interfaz, donde nadie escucha. Un `curl` dentro del contenedor no detecta este error: por eso el criterio B9 del Taller pide que `/health` responda desde el anfitrión.
+
+Transición: la misma imagen, con otra configuración.
+
+## La configuración entra al arrancar, sin reconstruir, y se sigue validando {columnas=3:2 fuente="Docker (s. f.-f), «Set environment variables»; Render (s. f.), «Port binding»; capítulo 11, §6"}
+
+```shell
+$ docker run --name trm -e TRM_NIVEL_VAR=1.5 \
+    trm-api:cap-11
+…
+$ docker inspect trm --format \
+    '{{.State.Status}}, salió con {{.State.ExitCode}}'
+exited, salió con 1
+```
+
+|||
+
+- El error es de `Settings`: el nivel debe ser menor que 1
+- `DATABASE_URL` y `PORT` van sin el prefijo `TRM_`
+- Con `--env-file`, las comillas quedan **dentro** del valor
+
+???
+Los comandos se partieron con `\` y se omitió el mensaje de Pydantic. La trampa de las comillas: `TRM_NIVEL_VAR="0.99"` falla con `--env-file` y funciona como `.env` leído por pydantic-settings. En un archivo que lean los dos, sin comillas. Render recomienda escuchar en `PORT`, que por defecto es 10000; se usa en el capítulo 12.
+
+Transición: arrancar es la mitad; falta detener.
+
+## Sin `exec`, `docker stop` tarda 10 segundos y el contenedor sale con 137 {columnas=1:1 .arriba fuente="Docker (s. f.-g), «Description»; Ramírez (s. f.), «Use CMD - Exec Form»; capítulo 11, §6"}
+
+```shell Con exec
+$ time docker stop trm
+trm
+real 0.44 s
+$ docker inspect trm \
+    --format 'salió con {{.State.ExitCode}}'
+salió con 0
+```
+
+|||
+
+```shell Sin exec
+$ time docker stop trm
+trm
+real 10.14 s
+$ docker inspect trm \
+    --format 'salió con {{.State.ExitCode}}'
+salió con 137
+```
+
+> El proceso 1 debe ser uvicorn: así recibe `SIGTERM` y cierra en orden.
+
+???
+`docker stop` envía `SIGTERM` al proceso principal y, pasado un plazo, `SIGKILL`. Sin `exec`, el proceso 1 es `sh`, que no le pasó la señal a uvicorn. El `CMD` de `trm-api` es una lista que empieza con `sh -c`, porque hacen falta dos comandos y una variable; por eso el `exec` va adentro: `alembic upgrade head && exec uvicorn …`.
+
+Transición: detener no es borrar. ¿Qué pasa con los datos?
+
+## Crea una póliza, borra el contenedor y levanta otro sin volumen. ¿Qué devuelve la lista? {.pregunta tipo=E2}
+
+- La póliza: la base quedó guardada en la imagen al crearla
+- Un error 500, porque la base quedó bloqueada por el otro contenedor
+- Una lista vacía: la póliza estaba en la capa del contenedor borrado
+- La póliza, pero solo si antes corrió docker restart
+
+::: respuesta
+**Una lista vacía.** Lo que el servicio escribe va a la capa de ese contenedor y se borra con él. La imagen no cambia.
+:::
+
+???
+Es la pregunta de la demo del Taller del Corte II. `docker restart` detiene y arranca el mismo contenedor, con su capa: la póliza seguiría.
+
+Transición: para que sobreviva, hay que sacarla del contenedor.
+
+## Con `-v trm-datos:/datos`, la exposición sobrevive al contenedor {columnas=3:2 fuente="Docker (s. f.-n), «Volume mounts»; (s. f.-o), «Mounting a volume over existing data»; capítulo 11, §6"}
+
+```shell {resaltar=2,9}
+$ docker run -d --name trm -p 127.0.0.1:8000:8000 \
+    -v trm-datos:/datos trm-api:cap-11
+$ curl -s http://127.0.0.1:8000/exposiciones \
+    -H 'Content-Type: application/json' \
+    -d '{"nombre": "café", "monto_usd": 50000}'
+{"nombre":"café","monto_usd":50000.0,"id":1}
+$ docker rm -f trm
+$ docker run -d --name trm -p 127.0.0.1:8000:8000 \
+    -v trm-datos:/datos trm-api:cap-11
+$ curl -s http://127.0.0.1:8000/exposiciones
+[{"nombre":"café","monto_usd":50000.0,"id":1}]
+```
+
+|||
+
+- El volumen lo administra Docker
+- Un volumen vacío recibe una copia de `/datos` de la imagen
+- Si ya tenía archivos de root, el servicio lee y no puede escribir
+
+???
+Comandos partidos con `\`. El error de un volumen con archivos de root: `attempt to write a readonly database`; se arregla con `chown -R trm:trm /datos`, ejecutado como root (`-u root`), y reiniciando el contenedor. Compose escribe lo mismo en un YAML; el proyecto integrador lo pide. Para consultar: `--read-only` y `--cap-drop ALL`.
+
+Transición: dejarlo en una frase.
+
+## Lo que el servicio escribe se borra con su contenedor; lo que deba durar va en un volumen {.idea icono=fa-database}
+
+???
+Pedir que la repitan con las palabras *capa* y *volumen*: así se explica en el reto, no con «se borró».
+
+Transición: todo esto se entrega con evidencia.
+
+## El reto: su propio Dockerfile para `trm-api`, con evidencia {fuente="Capítulo 11, §6: el reto"}
+
+- En una rama de su copia (`cap-10`), sin copiar el del capítulo: multietapa, base fijada, sin privilegios, `HEALTHCHECK` y `.dockerignore`
+- Comprobar usuario, lo que no está en la imagen, respuesta desde su máquina, datos en los tres casos (con una frase por resultado) y detención
+- Quitar `exec` o `--host` a propósito, mostrar la falla y decir cómo la reconocería en un proyecto ajeno
+
+**Entregas:** la rama, con `Dockerfile`, `.dockerignore` y `CONTENEDOR.md`.
+
+???
+Cómo saber que está bien: `id` no dice `uid=0`; la búsqueda no encuentra `.env` ni `.db`; `/health` responde y `docker ps` dice `healthy`; los datos se explican con *capa* o *volumen*; `docker stop` tarda menos de dos segundos y sale con 0. Se hace con el tiempo restante.
+
+Transición: corre y se detiene bien. ¿Pero responde igual?
+
+# ¿Se comporta igual? {seccion=igual}
+
+> Las 147 pruebas pasan dentro de la imagen. ¿Eso dice que responde igual?
+
+???
+Unos 14 minutos. No: las pruebas usan datos congelados y un «hoy» fijo. Para saberlo se le hacen las mismas peticiones a los dos y se comparan.
+
+Transición: volver a la comparación del principio.
+
+## Lunes 14 de diciembre, 11:43 p. m. en Bogotá. ¿Cuál de las nueve respuestas sale distinta? {.pregunta tipo=E2 fuente="Capítulo 11, §7: scripts/comparar.py"}
+
+El servicio todavía usa la función `hoy()` del capítulo 10. Las nueve: `/health`, dos altas, dos VaR, rendimientos, un rango al revés, un 404 y `/trm/ultima`.
+
+- La del VaR, porque Linux y macOS redondean distinto los decimales
+- La del POST repetido, porque las dos bases de datos son distintas
+- Ninguna: el código y las versiones de los paquetes son los mismos en los dos
+- La de /trm/ultima, porque el contenedor ya está en el día 15
+
+::: respuesta
+**La de `/trm/ultima`.** El contenedor corre en UTC, donde ya es 15: pide la TRM de mañana, que a esa hora está publicada.
+:::
+
+???
+Aquí el servicio todavía tenía la función `hoy()` del capítulo 10. Comparar con las hipótesis del tablero. El guion es `scripts/comparar.py`: las dos bases empiezan vacías, hay éxitos y errores, una petición escribe y los cálculos usan un rango fijo.
+
+Transición: la salida.
+
+## Nada falló: no hay un 500, y aun así una respuesta es de otro día {fuente="Capítulo 11, §7: scripts/comparar.py, 14 de diciembre de 2026"}
+
+```shell python scripts/comparar.py … {resaltar=4-6}
+igual    200 200 GET /health
+igual    422 422 GET /trm?desde=2026-11-07&hasta=2026-11-03
+…
+DISTINTA 200 200 GET /trm/ultima
+    a: {'valor': 3507.07, 'desde': '2026-12-12', 'hasta': '2026-12-14'}
+    b: {'valor': 3502.5, 'desde': '2026-12-15', 'hasta': '2026-12-15'}
+1 distintas de 9
+```
+
+El contenedor contestó bien **otra** pregunta.
+
+???
+Salida recortada: se ven dos de las ocho iguales. `a` es el portátil, en el puerto 8001; `b`, el contenedor, en el 8000. La misma comparación a las 9:57 de la mañana da cero diferencias: de día no se nota.
+
+Transición: ¿por qué de noche sí?
+
+## Desde las 7 p. m. de Colombia, para el contenedor ya es mañana {fuente="Capítulo 11, figura 3: la hora de la comparación"}
+
+![Colombia y un contenedor en UTC, del 14 al 15 de diciembre](recursos/m11/igual-1.svg){alto=420}
+
+???
+`date.today()` da el día local de la máquina, y el de un contenedor es UTC si nadie dice otra cosa. Cinco horas al día las dos máquinas están en fechas distintas. Afecta además la caché del capítulo 9, que no guarda un rango que llega hasta hoy: con el día equivocado daba por terminado un día que en Colombia seguía.
+
+Transición: hay dos arreglos posibles.
+
+## Sin Docker, en un servidor en UTC, ¿qué pasa con cada arreglo? {.pregunta tipo=E4}
+
+- **A, en la imagen:** `ENV TZ=America/Bogota`, y `hoy()` sigue usando `date.today()`
+- **B, en el código:** `hoy()` devuelve `datetime.now(COLOMBIA).date()`
+
+**¿Cuál es cierta?**
+
+- El A responde mal desde las 7 p. m. y el B responde bien a toda hora
+- Los dos responden bien: la zona horaria queda guardada en la base
+- El B falla, porque zoneinfo solo funciona dentro de un contenedor
+- Los dos responden mal, porque un servidor en UTC no conoce otras zonas horarias
+
+::: respuesta
+**A depende de `TZ` en cada sitio; B no.**
+:::
+
+???
+`COLOMBIA` es `ZoneInfo("America/Bogota")`; el código de las dos versiones está en el comparador del material. `trm-api` usa B: la TRM rige por días de Colombia, es una regla del dominio y va en el código. `zoneinfo` toma las zonas del sistema y, si no las hay, del paquete `tzdata`: la línea nueva de `requirements.txt`.
+
+Transición: la comparación encontró el error porque se hizo de noche.
+
+## Una prueba detiene el reloj en tres instantes, sin esperar la noche {fuente="Capítulo 11, §7: tests/test_zona_horaria.py en la imagen de pruebas"}
+
+```python tests/test_zona_horaria.py (recortado) {resaltar=4-5}
+@pytest.mark.parametrize("instante, en_colombia", [
+    (datetime(2026, 12, 14, 23, 59, tzinfo=UTC),
+     date(2026, 12, 14)),  # 6:59 p. m. en Colombia: el mismo día en los dos
+    (datetime(2026, 12, 15, 4, 43, tzinfo=UTC),
+     date(2026, 12, 14)),  # 11:43 p. m.: en UTC ya es mañana
+    (datetime(2026, 12, 15, 5, 0, tzinfo=UTC),
+     date(2026, 12, 15)),  # medianoche en Colombia
+])
+def test_hoy_es_el_dia_de_colombia(monkeypatch, instante, en_colombia):
+    …
+    monkeypatch.setattr(dependencias, "datetime", RelojFijo)
+    assert dependencias.hoy() == en_colombia
+```
+
+Con el día del servidor, `1 failed, 146 passed`: falla el de las 11:43 p. m.
+
+???
+Se omitió la clase `RelojFijo`, que detiene la hora y, sin zona, responde como un servidor en UTC. Las 142 pruebas anteriores no podían ver el error: la fixture `cliente` reemplaza `hoy()` por una fecha fija. Aislar el reloj hizo reproducible la suite y dejó sin probar la función aislada.
+
+Transición: la regla que deja el caso.
+
+## Si su servicio necesita algo que la imagen no fija, pídalo en el código o compruébelo con una prueba {.idea icono=fa-clock}
+
+???
+La imagen fija sistema, Python, bibliotecas y paquetes; no el núcleo, el procesador, el reloj ni los datos. Pedir al grupo un ejemplo de su proyecto que caiga en la segunda lista.
+
+Transición: queda una promesa del syllabus, la imagen reproducible.
+
+# ¿Es reproducible? {seccion=reproducible}
+
+> ¿Que esta imagen haga lo mismo mañana, o que el mismo Dockerfile dé mañana la misma imagen?
+
+???
+Unos 12 minutos. La primera casi se cumple sola; la segunda, no.
+
+Transición: empezar por la línea `FROM`.
+
+## La misma etiqueta, con parche y todo, ya nombra dos imágenes {fuente="Docker (s. f.-d), «Pin base image versions»; Nüst et al. (2020), «Use version-specific tags»; capítulo 11, §8"}
+
+| `python:3.14.10-slim-bookworm` | Digest |
+|---|---|
+| La que tiene el portátil | `sha256:3fe1a0b6…` |
+| A la que apunta hoy Docker Hub | `sha256:e60ad028…` |
+
+- El **digest** identifica una imagen exacta; la etiqueta se puede mover
+- Fijarlo renuncia a los arreglos de seguridad automáticos: alguien tiene que subirlo
+
+???
+Digests recortados. Nüst y sus coautores: la etiqueta con versión congela el programa, pero no la imagen. El `FROM` de `trm-api` lleva los dos: la etiqueta para las personas y el digest para Docker. Quedarse en la etiqueta tampoco garantiza parches: cuando sale uno nuevo, la anterior suele dejar de reconstruirse. Una herramienta como Dependabot puede proponer la subida.
+
+Transición: con base por digest y paquetes por hash, ¿ya son idénticas?
+
+## Dos construcciones sin caché dan los mismos paquetes, pero no el mismo digest {fuente="Capítulo 11, §8: docker build --no-cache, 2026-12-15; Boettiger (2015); Nüst et al. (2020), «Rule 10»"}
+
+- Los dos digest son distintos
+- Los archivos son los mismos, salvo los `.pyc` que pip escribe al instalar
+- Los 26 paquetes son, uno por uno, los de `requirements.lock`
+
+???
+Se construyó dos veces en la misma máquina y el mismo día. El `Dockerfile` explica cómo se hizo; la imagen guardada es lo que se hizo. Para este curso no hace falta que sean idénticas bit a bit. Boettiger ya proponía en 2015 archivar la imagen para conservar las versiones exactas; Nüst y sus coautores ven muy poco probable, con el tiempo, recrear una imagen exacta a partir de su `Dockerfile`. En el capítulo 12 se guarda en un registro.
+
+Transición: con los mismos paquetes, ¿los mismos números?
+
+## Con los mismos datos y el mismo NumPy, el último decimal puede cambiar {.denso fuente="Capítulo 11, §8: 8394 rendimientos de la TRM, NumPy 2.5.5, 2026-12-15"}
+
+| Cálculo | Mac, arm64 | Contenedor, arm64 | Contenedor, amd64 (emulado) |
+|---|---|---|---|
+| Cuantil 5 % | −0.010044348409071356 | igual | igual |
+| Desviación estándar | 0.006764413615432253 | igual | igual |
+| `x @ x` | 0.38446434030686**194** | 0.38446434030686**21** | 0.38446434030686**183** |
+| Rendimientos logarítmicos | referencia | 4 de 8394 distintos | los mismos 4 |
+
+> Los resultados numéricos se comparan con una tolerancia elegida.
+
+???
+La diferencia mayor entre dos logaritmos es de 2 partes en 10¹⁶. Los logaritmos cambian con la biblioteca matemática de C, que no es la misma en macOS y en Debian. `x @ x` lo hace una biblioteca de álgebra lineal: Accelerate en el Mac y OpenBLAS en los contenedores, donde además cambia con el procesador. El capítulo 10 ya lo pedía: `abs=0.005` para un VaR en pesos.
+
+Transición: el procesador pone otro límite.
+
+## La imagen es de una arquitectura: para un servidor amd64 se construye otra {fuente="Docker (s. f.-j), «Why multi-platform builds?»; capítulo 11, §8"}
+
+- En un Mac con procesador arm64 se construye, sin decir más, para arm64
+- `docker build --platform linux/amd64` construye la de amd64, emulando
+- Con `trm-api`, las 147 pruebas pasan también en amd64
+- Sirve el mismo `Dockerfile`: el digest de la base apunta a una imagen por arquitectura, y el lock tiene los hashes de todas
+
+???
+Sin emulación, el código de un contenedor tiene que ser compatible con el procesador de la máquina.
+
+Transición: juntar lo de la sección en un caso.
+
+## Hay que repetir estos resultados en dos años. ¿Qué le pide a su compañero? {.pregunta tipo=E8}
+
+Su nota: «Es reproducible: aquí está el `Dockerfile`, que parte de `python:3.14-slim` e instala `numpy` y `scikit-learn`».
+
+- Nada más: el Dockerfile es la receta completa y siempre da la misma imagen
+- La imagen guardada, la base por digest y los paquetes en un archivo de bloqueo
+- Que cambie la base por python:latest, para que dentro de dos años siga existiendo
+- Que fije una semilla, porque la imagen ya se encarga de que las versiones no cambien
+
+::: respuesta
+**La imagen guardada, el digest y el bloqueo.** Permiten repetir lo que se hizo y saber qué cambió.
+:::
+
+???
+La etiqueta `3.14-slim` apuntará a otra imagen y los paquetes sin versión serán otros. La imagen guardada repite lo que se hizo; el digest y el archivo de bloqueo permiten reconstruir algo equivalente.
+
+Transición: ahora, todo esto en el proyecto de cada uno.
+
+# El trabajo autónomo {seccion=autonomo}
+
+> ¿Su servicio responde igual dentro y fuera del contenedor?
+
+???
+Unos 5 minutos.
+
+Transición: la lista.
+
+## El trabajo autónomo: su proyecto en una imagen, comparado con el local {fuente="Capítulo 11, §9"}
+
+| Qué | Cómo debe quedar |
+|---|---|
+| `Dockerfile` | Multietapa, base fijada, sin privilegios, `HEALTHCHECK`, `--host 0.0.0.0` sin `--reload`, y `docker stop` con 0 |
+| `.dockerignore` | No entran `.env` ni la base |
+| Pruebas | Herramientas fuera de lo que entrega; la suite, en su etapa |
+| Datos | En un volumen, explicando reinicio y borrado |
+| Equivalencia | `comparar.py` con sus rutas: un error y lo que dependa de la hora, de un archivo o de fuera; si algo difiere, explíquelo y arréglelo |
+| README | Comandos comprobados en una carpeta nueva |
+
+**Entregas:** el repositorio, con la salida de la comparación.
+
+???
+La fecha la fija el docente en la plataforma. Es insumo de los criterios B9 y C9 del Taller del Corte II, de la demo en vivo y del criterio 13 del proyecto integrador; no tiene puntaje propio. Condición de entrada: trabajo propio; un dominio o un código que coincida con `trm-api` o con el de otro estudiante no se califica, y lo mismo vale para código generado con IA sin declarar. El docente puede pedir que se explique cualquier decisión.
+
+Transición: volver a la pregunta del principio.
+
+## Lo que se lleva hoy {.cierre}
+
+- El contenedor dio otra cifra porque vive en UTC: para él ya era el 15
+- La imagen fija sistema, Python y paquetes; no el núcleo, el procesador, el reloj ni los datos
+- Ordenar las capas, separar etapas y correr sin privilegios se escribe en el `Dockerfile`
+- Lo que deba sobrevivir va en un volumen
+- Que la suite pase no basta: compare las respuestas, y fije digest y hashes, y guarde la imagen
+
+???
+Volver a las hipótesis del tablero: no era la red, ni la base, ni los decimales, ni los paquetes. Era la hora, algo que la imagen no fija. En el capítulo 12 cada `push` corre la suite en otra máquina y `trm-api` se despliega: vuelven `PORT` y la pregunta de dónde quedan los datos. Tarea: el reto y el trabajo autónomo.

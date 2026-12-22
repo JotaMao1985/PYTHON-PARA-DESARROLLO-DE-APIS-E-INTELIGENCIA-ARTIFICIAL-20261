@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="usta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación de clase: Semana 2 (Serialización y el protocolo HTTP), Python para Desarrollo de APIs e IA.">
+    <meta name="generator" content="diapositivas-clase · construir.py">
+    <title>Diapositivas · Semana 2 — Serialización y el protocolo HTTP · Python para Desarrollo de APIs e IA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <!-- Prism, las mismas gramáticas que carga LP-CORE. `manual` antes del
+         núcleo: el resaltado lo dispara el visor cuando el mazo ya existe. -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-docker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-toml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-r.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-basic.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-visual-basic.min.js"></script>
+
+    <style>
+        /* ============================================================
+           PALETA LP-CORE — la misma del material del curso
+        ============================================================ */
+        :root {
+            --primary: #3D008D;
+            --primary-rgb: 61, 0, 141;
+            --secondary: #ED1E79;
+            --secondary-rgb: 237, 30, 121;
+            --secondary-texto: #ED1E79;   /* el secundario como texto sobre blanco */
+            --navy: #001A4D;
+            --navy-2: #002868;
+            --gold: #FDB913;
+            --teal: #0E7490;
+            --bg: #F8FAFC;
+            --texto: #1E293B;
+            --tinta: #0F172A;
+            --gris: #64748B;
+            --gris-claro: #94A3B8;
+            --borde: #E2E8F0;
+            --lila: #F5F0FA;
+            --grad: linear-gradient(140deg, #3D008D 0%, #ED1E79 100%);
+            --grad-navy: linear-gradient(180deg, #001A4D 0%, #002868 100%);
+            --sombra: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --fuente: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --W: 1280px;
+            --H: 720px;
+        }
+
+        /* ============================================================
+           TEMA EL BOSQUE — verde #012820 y naranja #FF6600, como el
+           material de Series de tiempo, Muestreo y Estadística espacial.
+           Mismas tipografías y mismos degradados; solo cambian los colores.
+        ============================================================ */
+        :root[data-tema="elbosque"] {
+            --primary: #012820;
+            --primary-rgb: 1, 40, 32;
+            --secondary: #FF6600;
+            --secondary-rgb: 255, 102, 0;
+            --secondary-texto: #C2410C;   /* #FF6600 sobre blanco no llega a 4.5:1 */
+            --navy: #012820;
+            --navy-2: #001F18;
+            --gold: #FFC24B;
+            --lila: #F0FDF4;
+            --grad: linear-gradient(140deg, #012820 0%, #FF6600 100%);
+            --grad-navy: linear-gradient(180deg, #012820 0%, #001F18 100%);
+        }
+        /* El degradado se reparte en la caja del número: a lo ancho de la
+           diapositiva, a los dígitos solo les tocaría el verde casi negro. */
+        :root[data-tema="elbosque"] .numero-grande { width: fit-content; padding-right: 0.04em; }
+
+        /* ============================================================
+           TEMA UCOMPENSAR — morado #691E7A y naranja #F46201, como el
+           material de Procesamiento de Datos (Esp. Big Data). El ámbar
+           #FAA012 solo sobre morado; el naranja como texto, #B84A00.
+           Su material usa Roboto: la presentación también.
+        ============================================================ */
+        :root[data-tema="ucompensar"] {
+            --primary: #691E7A;
+            --primary-rgb: 105, 30, 122;
+            --secondary: #F46201;
+            --secondary-rgb: 244, 98, 1;
+            --secondary-texto: #B84A00;   /* #F46201 sobre blanco da 3,2:1 */
+            --navy: #3A0F47;
+            --navy-2: #4B1558;
+            --gold: #FAA012;
+            --lila: #F7F0FA;
+            --grad: linear-gradient(140deg, #691E7A 0%, #F46201 100%);
+            --grad-navy: linear-gradient(180deg, #3A0F47 0%, #4B1558 100%);
+            --fuente: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        /* Contraste (WCAG 2.1) e identidad del material de UCompensar: pie en
+           pizarra, etiquetas más opacas, degradado de texto naranja (#B84A00)
+           donde va texto blanco encima, ítem activo morado con filete naranja
+           y títulos en 700 (Roboto no carga el 800). */
+        :root[data-tema="ucompensar"] .numero-grande { width: fit-content; padding-right: 0.04em; }
+        :root[data-tema="ucompensar"] .idea .etq-idea,
+        :root[data-tema="ucompensar"] .ra-caja .etq { color: rgba(var(--primary-rgb), 0.85); }
+        :root[data-tema="ucompensar"] .pie { color: #566B7F; }
+        :root[data-tema="ucompensar"] .cierre .pie, :root[data-tema="ucompensar"] .gancho .pie { color: rgba(255, 255, 255, 0.62); }
+        :root[data-tema="ucompensar"] .item-seccion.hecha { color: rgba(255, 255, 255, 0.6); }
+        :root[data-tema="ucompensar"] .item-seccion.actual,
+        :root[data-tema="ucompensar"] #indice .item-seccion.actual,
+        :root[data-tema="ucompensar"] #indice .item-seccion.actual:hover {
+            background: linear-gradient(135deg, #691E7A, #8A2E9E);
+            box-shadow: inset 4px 0 0 #F46201, 0 8px 18px rgba(105, 30, 122, 0.3);
+        }
+        :root[data-tema="ucompensar"] .portada .chip-semana,
+        :root[data-tema="ucompensar"] .btn-nav.sig { background: linear-gradient(140deg, #691E7A 0%, #B84A00 100%); }
+        :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { background: rgba(var(--secondary-rgb), 0.10); }
+        :root[data-tema="ucompensar"] .diapo.idea { background: linear-gradient(135deg, rgba(105, 30, 122, 0.06), rgba(244, 98, 1, 0.08)), #fff; }
+        :root[data-tema="ucompensar"] .portada h1,
+        :root[data-tema="ucompensar"] .principal h2,
+        :root[data-tema="ucompensar"] .idea h2,
+        :root[data-tema="ucompensar"] .gancho h2 { font-weight: 700; }
+        :root[data-tema="ucompensar"] .dato .cifra, :root[data-tema="ucompensar"] .numero-grande { font-weight: 900; }
+        :root[data-tema="ucompensar"] .cierre .cuerpo h3 { color: var(--gold); }
+        :root[data-tema="ucompensar"] .caja.warn { border-color: #B84A00; background: #FFF7ED; }
+        :root[data-tema="ucompensar"] .caja.warn .caja-etiqueta { background: #B84A00; }
+        /* Contrastes AA medidos en la auditoría de octubre de 2026: líneas de código no
+           resaltadas (la opacidad 0,42 las dejaba en 2,0–3,6:1), número de página sobre
+           .idea y capítulo de la barra lateral. Símbolos sueltos de MathJax en tablas,
+           al tamaño del texto. */
+        :root[data-tema="ucompensar"] .codigo.con-foco .linea { opacity: 0.85; }
+        :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { opacity: 1; }
+        :root[data-tema="ucompensar"] .pie .num { color: #566B7F; }
+        :root[data-tema="ucompensar"] .cierre .pie .num, :root[data-tema="ucompensar"] .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
+        :root[data-tema="ucompensar"] .lateral .capitulo span { color: var(--gold); }
+        :root[data-tema="ucompensar"] td mjx-container:not([display="true"]) { font-size: 125%; }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--fuente);
+            color: var(--texto);
+            background: #E9EDF3;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sin ligaduras: Fira Code dibuja `<=` como «≤» y `!=` como «≠», y un
+           estudiante que copia a mano lo proyectado escribe un carácter que
+           Python no acepta. */
+        code, pre, kbd { font-family: 'Fira Code', monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+        button { font-family: inherit; }
+
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary), var(--secondary)); border-radius: 4px; }
+
+        .lp-gradient { background: var(--grad); }
+        .lp-header { background: var(--grad-navy); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+           ESCENARIO — un lienzo fijo de 1280 × 720 que se escala
+        ============================================================ */
+        #escenario { position: fixed; inset: 0; }
+
+        #mazo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: var(--W);
+            height: var(--H);
+            transform-origin: center center;
+            box-shadow: 0 20px 60px rgba(0, 26, 77, 0.18);
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .diapo {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            visibility: hidden;
+            opacity: 0;
+            --k: 1;
+        }
+
+        .diapo.activa {
+            visibility: visible;
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .diapo.activa > .marco { animation: fadeIn 0.4s ease-out both; }
+
+        .marco {
+            position: absolute;
+            inset: 0;
+            padding: 42px 72px 58px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Cabecera: la de `SectionHeader` del material ------------- */
+        .cabecera {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--borde);
+            flex-shrink: 0;
+        }
+
+        .ficha-icono {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            background: var(--grad);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25);
+            flex-shrink: 0;
+        }
+
+        .ficha-icono svg { width: 26px; height: 26px; }
+
+        .antetitulo {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--secondary-texto);
+            margin-bottom: 4px;
+        }
+
+        .cabecera h2 {
+            margin: 0;
+            font-size: 33px;
+            line-height: 1.18;
+            font-weight: 700;
+            color: var(--tinta);
+            letter-spacing: -0.01em;
+        }
+
+        /* --- Cuerpo ---------------------------------------------------- */
+        /* El cuerpo centra en vertical lo que lleva: una diapositiva corta no
+           se queda colgada del título. El margen negativo con su relleno deja
+           sitio a las sombras de tarjetas y bloques, que `overflow: hidden`
+           cortaría en el borde. */
+        .cuerpo {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            justify-content: safe center;
+            padding: 10px 14px 14px;
+            margin: -10px -14px -14px;
+            font-size: calc(23px * var(--k));
+            line-height: 1.5;
+            color: var(--texto);
+        }
+
+        .diapo.arriba .cuerpo { justify-content: flex-start; }
+
+        /* Ningún bloque cede altura: si no cabe, que desborde y lo vea el
+           ajuste. Con el encogimiento por defecto de flex, un bloque de código
+           se recortaba por abajo en silencio y el cuerpo «cabía». */
+        .cuerpo > * { flex-shrink: 0; }
+
+        .cuerpo > :first-child, .col > :first-child, .caja-cuerpo > :first-child { margin-top: 0; }
+        .cuerpo > :last-child, .col > :last-child, .caja-cuerpo > :last-child { margin-bottom: 0; }
+
+        .cuerpo p { margin: 0 0 0.65em; }
+        .cuerpo strong { color: var(--tinta); font-weight: 700; }
+        .cuerpo em { font-style: italic; }
+        .cuerpo a { color: var(--primary); text-decoration: underline; text-decoration-color: rgba(var(--secondary-rgb), 0.5); text-underline-offset: 3px; }
+
+        .cuerpo h3 {
+            color: var(--secondary-texto);
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 0.9em 0 0.35em;
+            line-height: 1.25;
+        }
+
+        .cuerpo h4 {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.98em;
+            margin: 0.8em 0 0.3em;
+        }
+
+        .cuerpo ul, .cuerpo ol { margin: 0 0 0.7em; padding-left: 1.25em; }
+        .cuerpo li { margin: 0 0 0.38em; padding-left: 0.2em; }
+        .cuerpo li::marker { color: var(--secondary); font-weight: 700; }
+        .cuerpo li > ul, .cuerpo li > ol { margin: 0.3em 0 0.2em; font-size: 0.9em; }
+
+        .cuerpo code:not(pre code) {
+            background: #F1F5F9;
+            color: var(--tinta);
+            padding: 0.08em 0.36em;
+            border-radius: 5px;
+            font-size: 0.86em;
+        }
+
+        .cuerpo kbd {
+            display: inline-block;
+            padding: 0.05em 0.45em;
+            border: 1px solid #CBD5E1;
+            border-bottom-width: 3px;
+            border-radius: 6px;
+            background: #fff;
+            font-size: 0.8em;
+            color: var(--tinta);
+        }
+
+        .cuerpo mark { background: rgba(253, 185, 19, 0.35); color: inherit; padding: 0 0.15em; border-radius: 3px; }
+
+        /* Lo accesorio, de verdad pequeño: una aclaración no compite con la idea. */
+        .cuerpo small { font-size: 0.74em; color: var(--gris); }
+
+        /* La frase que remata la diapositiva: una banda, no un párrafo más. */
+        .cita {
+            margin: 0.4em 0 0.8em;
+            padding: 0.1em 0 0.1em 0.9em;   /* las medidas de antes: la banda no le quita ancho ni alto al texto */
+            border-left: 4px solid var(--secondary);
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(90deg, rgba(var(--secondary-rgb), 0.09) 0%, rgba(var(--secondary-rgb), 0.02) 70%, transparent 100%);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.08em;
+            line-height: 1.4;
+        }
+
+        .cita p { margin: 0 0 0.3em; }
+
+        /* --- Tablas: las de `prose-lp` -------------------------------- */
+        /* Proyectada, la rejilla completa pesa más que las cifras: solo filetes
+           horizontales y cabecera con el color del curso. Las medidas (cuerpo,
+           relleno) son las de antes: ninguna tabla que cabía deja de caber. */
+        .cuerpo table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82em;
+            margin: 0.2em 0 0.8em;
+            background: transparent;
+        }
+
+        .cuerpo th {
+            background: var(--lila);
+            color: var(--navy);
+            text-align: left;
+            padding: 0.5em 0.75em;
+            border: 0;
+            border-bottom: 2px solid var(--primary);
+            font-weight: 700;
+        }
+
+        .cuerpo td {
+            padding: 0.5em 0.75em;
+            border: 0;
+            border-bottom: 1px solid var(--borde);
+            vertical-align: top;
+        }
+
+        .cuerpo tbody tr:last-child td { border-bottom: 0; }
+        .cierre .cuerpo td { border-bottom-color: rgba(255, 255, 255, 0.14); }
+
+        /* --- Columnas -------------------------------------------------- */
+        .columnas {
+            display: grid;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .columnas.centradas { align-items: center; }
+        .col { min-width: 0; }
+
+        /* --- Cajas: `Box` de LP-CORE ----------------------------------- */
+        .caja {
+            border-left: 5px solid var(--primary);
+            background: var(--lila);
+            border-radius: 14px;
+            padding: 0.7em 1em 0.75em;
+            margin: 0.3em 0 0.8em;
+            font-size: 0.9em;
+        }
+
+        .caja-etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            font-size: 0.6em;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: #fff;
+            background: var(--primary);
+            border-radius: 5px;
+            padding: 0.25em 0.7em;
+            margin-bottom: 0.55em;
+        }
+
+        .caja.tip { border-color: #15803D; background: #F0FDF4; }
+        .caja.tip .caja-etiqueta { background: #15803D; }
+        .caja.warn { border-color: #B45309; background: #FFFBEB; }
+        .caja.warn .caja-etiqueta { background: #B45309; }
+        .caja.danger { border-color: #B91C1C; background: #FEF2F2; }
+        .caja.danger .caja-etiqueta { background: #B91C1C; }
+        /* Una fórmula en bloque suele ser la idea de la diapositiva: más grande
+           que el texto, para que se lea desde el fondo del aula. */
+        .cuerpo mjx-container[display="true"] { font-size: 138%; margin: 0.5em 0 !important; }
+        .caja mjx-container[display="true"], .tarjeta mjx-container[display="true"], td mjx-container[display="true"] { font-size: 112%; }
+        .caja.definicion { border-color: var(--primary); background: var(--lila); }
+        .caja.definicion .caja-etiqueta { background: var(--primary); }
+        .caja.ejemplo { border-color: var(--teal); background: #F0F9FF; }
+        .caja.ejemplo .caja-etiqueta { background: var(--teal); }
+        .caja p { margin-bottom: 0.4em; }
+
+        /* --- La motivación del material, en pequeño --------------------- */
+        .idea-caja {
+            border-radius: 18px;
+            border: 1px solid rgba(var(--primary-rgb), 0.15);
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.055) 0%, rgba(14, 116, 144, 0.05) 45%, rgba(var(--secondary-rgb), 0.10) 100%);
+            padding: 0.8em 1.1em;
+            margin: 0.3em 0 0.8em;
+            display: flex;
+            gap: 0.8em;
+        }
+
+        .idea-caja .punto {
+            width: 1.7em;
+            height: 1.7em;
+            border-radius: 999px;
+            background: var(--grad);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            flex-shrink: 0;
+            margin-top: 0.1em;
+        }
+
+        .idea-caja .texto { color: var(--primary); font-weight: 600; line-height: 1.4; }
+        .idea-caja .texto p { margin: 0 0 0.3em; }
+
+        /* --- Tarjetas (`lp-card`) y flujo (`Pipeline`) ------------------ */
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+            gap: 22px;
+            margin: 0.2em 0 0.8em;
+        }
+
+        .tarjeta {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            border: 1px solid #EEF2F7;
+            border-top: 4px solid var(--primary);
+            padding: 0.8em 1em 0.7em;
+            font-size: 0.86em;
+            transition: all 0.3s ease;
+        }
+
+        .tarjeta:nth-child(even) { border-top-color: var(--secondary); }
+        .tarjeta:hover { box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12); transform: translateY(-4px); }
+
+        .tarjeta h3 {
+            color: var(--navy);
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 0 0 0.45em;
+        }
+
+        .tarjeta ul { padding-left: 1.1em; }
+
+        .flujo {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            margin: 0.3em 0 0.9em;
+        }
+
+        .paso-flujo {
+            flex: 1;
+            min-width: 0;
+            background: #fff;
+            border: 1px solid var(--borde);
+            border-top: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 0.75em 0.7em 0.7em;
+            text-align: center;
+            font-size: 0.74em;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .paso-flujo .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.7em;
+            height: 1.7em;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85em;
+            margin-bottom: 0.35em;
+        }
+
+        .paso-flujo .t { display: block; font-weight: 700; color: var(--navy); margin-bottom: 0.25em; font-size: 1.08em; line-height: 1.25; }
+        .paso-flujo .d { color: #475569; line-height: 1.35; display: block; }
+        .flecha-flujo { align-self: center; color: var(--secondary); font-weight: 800; font-size: 1.1em; }
+
+        /* --- Bloques de código: `lp-code-wrapper` ----------------------- */
+        .codigo {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+            margin: 0.2em 0 0.8em;
+            background: #1E293B;
+            font-size: calc(18px * var(--k) * var(--kc, 1));
+        }
+
+        .codigo-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 16px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            border-bottom: 1px solid #334155;
+        }
+
+        .codigo-cabecera.flotante {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            padding: 0;
+            background: none;
+            border: 0;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .codigo:hover .codigo-cabecera.flotante { opacity: 1; }
+
+        .codigo-titulo {
+            font-family: var(--fuente);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gris-claro);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .codigo-titulo i { margin-right: 8px; }
+        .codigo-titulo .fa-python { color: #FACC15; }
+        .codigo-titulo .fa-terminal { color: #4ADE80; }
+        .codigo-titulo .fa-docker { color: #60A5FA; }
+
+        .btn-copiar {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #CBD5E1;
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-copiar:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+        .btn-copiar.copiado { background: rgba(34, 197, 94, 0.3); color: #4ADE80; }
+
+        .codigo pre {
+            margin: 0;
+            padding: 16px 20px;
+            background: #1E293B !important;
+            color: #F3F4F6;
+            font-size: 1em;
+            line-height: 1.55;
+            overflow: hidden;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        .codigo pre code { font-size: inherit; background: none; padding: 0; color: inherit; text-shadow: none; }
+        .codigo .token { display: inline; }
+        .codigo .linea { display: inline-block; min-width: 100%; }
+        .codigo.con-foco .linea { opacity: 0.42; transition: opacity 0.3s; }
+
+        .codigo.con-foco .linea.foco {
+            opacity: 1;
+            background: rgba(var(--secondary-rgb), 0.16);
+            box-shadow: inset 3px 0 0 var(--secondary);
+            margin: 0 -20px;
+            padding: 0 20px;
+            min-width: calc(100% + 40px);
+        }
+
+        /* Salida dentro del código (`#>`), como en LP-CORE */
+        .lp-salida, .lp-salida .token { color: #7DD3FC !important; font-style: normal !important; }
+        .lp-salida { background: rgba(125, 211, 252, 0.07); }
+
+        /* --- Figuras: diagramas, imágenes y gráficas -------------------- */
+        .figura { margin: 0.1em 0 0.6em; text-align: center; }
+
+        .figura .lienzo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 14px;
+        }
+
+        /* El alto de una figura también se encoge con el ajuste (`--k`): si no,
+           una diapositiva con figura no cabría nunca y el ajuste no podría hacer
+           nada por ella. */
+        .figura svg, .figura img { max-width: 100%; height: auto; max-height: calc(var(--alto, 470px) * var(--k)); }
+        .figura .grafica { width: 100%; height: calc(var(--alto, 440px) * var(--k)); }
+
+        .figura figcaption {
+            margin-top: 0.5em;
+            font-size: 0.66em;
+            color: var(--gris);
+            font-style: italic;
+        }
+
+        /* --- Revelado paso a paso --------------------------------------- */
+        .paso { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+        .paso.visto { opacity: 1; transform: none; }
+
+        .respuesta { border-left-color: #15803D; background: #F0FDF4; }
+        .respuesta .caja-etiqueta { background: #15803D; }
+
+        /* --- Pie de cada diapositiva ------------------------------------- */
+        .pie {
+            position: absolute;
+            left: 72px;
+            right: 72px;
+            bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: var(--gris-claro);
+            letter-spacing: 0.02em;
+            z-index: 3;
+        }
+
+        .pie .num { font-weight: 700; color: var(--gris); font-variant-numeric: tabular-nums; }
+        .pie .sello { display: inline-flex; align-items: center; gap: 10px; }
+        .pie .sello::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); flex-shrink: 0; }
+
+        /* La cita bibliográfica (`fuente=`) vive aquí, no en el cuerpo: se puede
+           leer de cerca y no le quita sitio ni peso a lo que se proyecta. */
+        .pie.con-fuente { align-items: flex-end; gap: 28px; }
+        .pie .fuente { color: var(--gris); font-size: 12.5px; line-height: 1.35; letter-spacing: 0; max-width: 1010px; align-items: flex-start; }
+        .pie .fuente::before { margin-top: 7px; }
+        .pie .fuente code { font-size: 0.92em; }
+        .pie.con-fuente .num { white-space: nowrap; }
+        .cierre .pie .fuente, .gancho .pie .fuente { color: rgba(255, 255, 255, 0.62); }
+
+        /* ============================================================
+           PORTADA
+        ============================================================ */
+        .diapo.portada { background: var(--grad-navy); color: #fff; }
+
+        .portada .brillo {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(640px 420px at 100% 0%, rgba(var(--secondary-rgb), 0.30), transparent 70%),
+                radial-gradient(560px 480px at 0% 100%, rgba(var(--primary-rgb), 0.55), transparent 70%);
+            pointer-events: none;
+        }
+
+        .portada .marco { padding: 58px 84px 64px; justify-content: space-between; }
+        .portada .institucion { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+        .portada .asignatura { font-size: 17px; color: rgba(255, 255, 255, 0.72); margin-top: 6px; font-weight: 500; }
+
+        .portada .chip-semana {
+            display: inline-block;
+            background: var(--grad);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(var(--secondary-rgb), 0.35);
+        }
+
+        .portada h1 {
+            margin: 22px 0 14px;
+            font-size: 62px;
+            line-height: 1.06;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            max-width: 980px;
+        }
+
+        .portada .subtitulo { font-size: 25px; font-weight: 300; color: rgba(255, 255, 255, 0.82); max-width: 900px; }
+        .portada .temas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+        .portada .temas span {
+            font-size: 14.5px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .portada .base { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+
+        .portada .lema {
+            max-width: 640px;
+            font-size: 17px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.78);
+            border-left: 3px solid var(--secondary);
+            padding-left: 16px;
+            line-height: 1.45;
+        }
+
+        .portada .firma { text-align: right; font-size: 14px; color: rgba(255, 255, 255, 0.62); line-height: 1.5; }
+        .portada .firma strong { color: #fff; font-weight: 600; display: block; font-size: 15.5px; }
+
+        .barra-grad { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--grad); }
+
+        /* ============================================================
+           HOJA DE RUTA y DIVISOR DE SECCIÓN — la barra lateral del material
+        ============================================================ */
+        .dividida .marco { padding: 0; flex-direction: row; }
+
+        .dividida .lateral {
+            width: 410px;
+            flex-shrink: 0;
+            background: var(--grad-navy);
+            color: #fff;
+            padding: 44px 26px 30px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lateral .institucion { font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+        .lateral .asignatura { font-size: 16px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+        .lateral .capitulo { font-size: 12px; color: rgba(255, 255, 255, 0.6); margin-top: 4px; }
+        .lateral .capitulo span { color: var(--secondary); font-weight: 600; }
+        .lateral hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 20px -26px 14px -30px; }
+
+        .lista-secciones { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; }
+        /* Más de 14 secciones (p. ej., una sesión de 17 módulos): filas más bajas para que quepan todas */
+        .lista-secciones.compacta { gap: 2px; }
+        .lista-secciones.compacta .item-seccion { padding: 4px 11px; font-size: 12.5px; }
+
+        .item-seccion {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 8px 11px;
+            border-radius: 9px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1.25;
+        }
+
+        .item-seccion svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+        .item-seccion.hecha { color: rgba(255, 255, 255, 0.38); }
+        .item-seccion.actual { background: var(--grad); color: #fff; box-shadow: 0 8px 18px rgba(var(--secondary-rgb), 0.28); }
+
+        .dividida .principal { flex: 1; position: relative; padding: 64px 72px 60px; display: flex; flex-direction: column; justify-content: center; }
+
+        .numero-grande {
+            font-size: 128px;
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+
+        .principal h2 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 800; color: var(--tinta); letter-spacing: -0.015em; }
+        .principal .gancho { margin-top: 26px; font-size: 22px; line-height: 1.45; color: var(--primary); font-weight: 600; border-left: 3px solid var(--secondary); padding-left: 16px; }
+        .principal .gancho p { margin: 0 0 0.3em; }
+
+        /* El divisor es un cambio de acto, no un índice: la barra lateral cede
+           ancho y el título de la sección manda en la lámina. */
+        .seccion .lateral { width: 340px; padding-right: 22px; }
+        .seccion .principal {
+            padding-left: 84px;
+            background:
+                radial-gradient(620px 440px at 100% 0%, rgba(var(--secondary-rgb), 0.11), transparent 70%),
+                radial-gradient(520px 380px at 0% 100%, rgba(var(--primary-rgb), 0.06), transparent 70%);
+        }
+        .seccion .parte { font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-texto); margin-bottom: 14px; }
+        .seccion .numero-grande { font-size: 156px; margin-bottom: 14px; }
+        .seccion .principal h2 { font-size: 54px; line-height: 1.06; max-width: 760px; }
+        .seccion .principal .gancho { font-size: 25px; line-height: 1.4; margin-top: 30px; border-left-width: 5px; padding-left: 20px; max-width: 740px; }
+        .seccion .enlace-material { left: 84px; }
+        .diapo.activa.seccion .numero-grande { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        @keyframes entrarNumero {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .enlace-material {
+            position: absolute;
+            left: 72px;
+            bottom: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gris);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            margin-left: -12px;
+            border-radius: 999px;
+            transition: all 0.2s;
+        }
+
+        .enlace-material:hover { background: var(--lila); color: var(--primary); }
+
+        .ra-caja { margin-top: 8px; }
+        .ra-caja .etq { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; color: rgba(var(--primary-rgb), 0.62); margin-bottom: 8px; }
+        .ra-caja .ra { font-size: 26px; line-height: 1.35; color: var(--primary); font-weight: 600; border-left: 3px solid var(--secondary); padding-left: 16px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+        .chips span { font-size: 14px; padding: 5px 13px; border-radius: 999px; background: rgba(var(--primary-rgb), 0.08); color: var(--primary); font-weight: 500; }
+
+        /* ============================================================
+           IDEA CLAVE, PREGUNTA y CIERRE
+        ============================================================ */
+        .diapo.idea {
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.055) 0%, rgba(14, 116, 144, 0.05) 45%, rgba(var(--secondary-rgb), 0.10) 100%), #fff;
+        }
+
+        .idea .marco { justify-content: center; padding: 60px 110px 70px; }
+        .idea .etq-idea { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; color: rgba(var(--primary-rgb), 0.62); margin-bottom: 26px; }
+        .idea .etq-idea .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25); }
+        .idea h2 { margin: 0; font-size: 50px; line-height: 1.16; font-weight: 800; color: var(--primary); border-left: 8px solid var(--secondary); padding-left: 30px; letter-spacing: -0.015em; }
+        .idea .cuerpo { flex: 0 1 auto; margin-top: 30px; padding-left: 38px; color: #475569; font-size: calc(25px * var(--k)); }
+        /* Que la regla que se llevan se reconozca desde el fondo del aula y en
+           la hoja de contactos: una banda del degradado a todo lo alto y un
+           brillo del color secundario en la esquina. */
+        .diapo.idea::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--grad); z-index: 1; }
+        .diapo.idea::after { content: ''; position: absolute; inset: 0; background: radial-gradient(680px 460px at 100% 100%, rgba(var(--secondary-rgb), 0.16), transparent 70%); pointer-events: none; }
+        .idea .marco, .pregunta .marco { z-index: 2; }
+
+        /* --- Pregunta: un lavado del color claro, para que se note el cambio -- */
+        .diapo.pregunta { background: linear-gradient(180deg, var(--lila) 0%, #fff 62%); }
+
+        /* --- Gancho: el problema o la pregunta que abre, a lámina completa -- */
+        .diapo.gancho { background: var(--grad-navy); color: #fff; }
+        .gancho .brillo {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(720px 460px at 100% 0%, rgba(var(--secondary-rgb), 0.30), transparent 70%),
+                radial-gradient(520px 420px at 0% 100%, rgba(var(--primary-rgb), 0.55), transparent 70%);
+            pointer-events: none;
+        }
+        .gancho .marco { justify-content: center; padding: 60px 110px 76px; }
+        .gancho .etq-gancho { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; color: var(--gold); margin-bottom: 28px; }
+        .gancho .etq-gancho .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+        .gancho h2 { margin: 0; font-size: 56px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; max-width: 1000px; }
+        .gancho .cuerpo { flex: 0 1 auto; margin-top: 30px; color: rgba(255, 255, 255, 0.82); font-size: calc(26px * var(--k)); max-width: 940px; }
+        .gancho .cuerpo strong { color: #fff; }
+        .gancho .cuerpo li::marker { color: var(--gold); }
+        .gancho .cuerpo code:not(pre code) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .gancho .cuerpo .cita { color: #fff; background: rgba(255, 255, 255, 0.07); }
+        .gancho .caja { color: var(--texto); }
+        .gancho .pie { color: rgba(255, 255, 255, 0.45); }
+        .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
+
+        /* --- Dato: una cifra que se lee desde la última fila --------------- */
+        .diapo.dato { background: linear-gradient(135deg, #fff 0%, #fff 55%, rgba(var(--secondary-rgb), 0.07) 100%); }
+        .dato .marco { justify-content: center; padding: 56px 110px 72px; }
+        .dato .antetitulo { margin-bottom: 6px; }
+        .dato .cifra {
+            width: fit-content;
+            max-width: 100%;
+            padding-right: 0.04em;
+            font-size: var(--cifra, 170px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        .dato h2 { margin: 0; font-size: 40px; line-height: 1.18; font-weight: 700; color: var(--tinta); letter-spacing: -0.01em; max-width: 980px; }
+        .dato .cuerpo { flex: 0 1 auto; margin-top: 20px; color: #475569; font-size: calc(24px * var(--k)); max-width: 940px; }
+        .diapo.activa.dato .cifra { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+        /* --- Plena: la figura manda; el título, arriba y compacto ---------- */
+        .plena .marco { padding: 26px 48px 52px; }
+        .plena .cabecera { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; gap: 0; }
+        .plena .ficha-icono { display: none; }
+        .plena .antetitulo { font-size: 11.5px; margin-bottom: 2px; }
+        .plena .cabecera h2 { font-size: 28px; }
+        .plena .figura { --alto: 520px; margin-bottom: 0.2em; }
+        .plena .cuerpo { font-size: calc(21px * var(--k)); }
+        .plena .cuerpo > p, .plena .cuerpo > .cita { text-align: center; }
+        .plena .cuerpo > .cita { border-left: 0; border-radius: 12px; background: rgba(var(--secondary-rgb), 0.07); }
+        .plena .pie { left: 48px; right: 48px; }
+
+        .chip-ejercicio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            color: #fff;
+            border-radius: 6px;
+            padding: 5px 11px;
+            background: var(--primary);
+            margin-bottom: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .pregunta .cabecera h2 { font-size: 31px; }
+
+        .diapo.cierre { background: var(--grad-navy); color: #fff; }
+        .cierre .brillo { position: absolute; inset: 0; background: radial-gradient(700px 400px at 100% 100%, rgba(var(--secondary-rgb), 0.22), transparent 70%); pointer-events: none; }
+        .cierre .cabecera { border-bottom-color: rgba(255, 255, 255, 0.12); }
+        .cierre .cabecera h2 { color: #fff; }
+        .cierre .antetitulo { color: var(--gold); }
+        .cierre .cuerpo { color: rgba(255, 255, 255, 0.88); }
+        .cierre .cuerpo strong { color: #fff; }
+        .cierre .cuerpo h3 { color: #F472B6; }
+        .cierre .cuerpo code:not(pre code) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .cierre .cuerpo ul { list-style: none; padding-left: 0; }
+        .cierre .cuerpo ul > li { position: relative; padding-left: 1.7em; margin-bottom: 0.55em; }
+        .cierre .cuerpo ul > li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0.2em;
+            width: 1.15em;
+            height: 1.15em;
+            border-radius: 999px;
+            background: var(--grad);
+            color: #fff;
+            font-size: 0.72em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cierre .caja { color: var(--texto); }
+        .cierre .pie { color: rgba(255, 255, 255, 0.45); }
+        .cierre .pie .num { color: rgba(255, 255, 255, 0.7); }
+
+        .cierre .firma-cierre { margin-top: auto; padding-top: 18px; font-size: 13.5px; color: rgba(255, 255, 255, 0.6); font-style: italic; flex-shrink: 0; }
+
+        /* Variantes de maquetación que se piden desde la fuente */
+        .diapo.centro .cuerpo { text-align: center; align-items: center; }
+        .diapo.denso .cuerpo { font-size: calc(20px * var(--k)); }
+        .diapo.codigo-grande .codigo { --kc: 1.18; }
+
+        /* ============================================================
+           CONTROLES — los del material: progreso, menú, anterior/siguiente
+        ============================================================ */
+        #progreso { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: rgba(226, 232, 240, 0.7); z-index: 20; }
+        #progreso > div { height: 100%; background: var(--grad); transition: width 0.5s ease; width: 0; }
+        /* Una muesca donde empieza cada sección: cuánto falta se ve por actos. */
+        #progreso .muesca { position: absolute; top: 0; width: 2px; height: 100%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .diapo.activa > .marco, .diapo.activa.seccion .numero-grande, .diapo.activa.dato .cifra { animation: none; }
+            .paso { transition: none; }
+        }
+
+        .btn-redondo {
+            position: fixed;
+            z-index: 60;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 0;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.3);
+            transition: transform 0.2s, opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .btn-redondo:hover { transform: scale(1.1); }
+        #btn-menu { top: 16px; left: 16px; }
+
+        #controles {
+            position: fixed;
+            right: 18px;
+            bottom: 16px;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            padding: 6px 6px 6px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 22px rgba(0, 26, 77, 0.16);
+            transition: opacity 0.35s;
+        }
+
+        #contador { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary-texto); margin-right: 6px; white-space: nowrap; }
+        #contador span { color: var(--gris); font-weight: 600; }
+
+        .btn-nav {
+            border: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            transition: all 0.2s;
+        }
+
+        .btn-nav.ant { background: transparent; color: var(--navy); }
+        .btn-nav.ant:hover { background: #F1F5F9; }
+        .btn-nav.sig { background: var(--grad); color: #fff; }
+        .btn-nav.sig:hover { opacity: 0.9; }
+        .btn-nav:disabled { opacity: 0.3; cursor: default; }
+
+        body.quieto #controles, body.quieto #btn-menu { opacity: 0; pointer-events: none; }
+        body.quieto { cursor: none; }
+        body.quieto #controles:focus-within, body.quieto #btn-menu:focus-visible { opacity: 1; pointer-events: auto; }
+
+        /* Índice: la barra lateral del material, como panel */
+        #velo { position: fixed; inset: 0; background: rgba(0, 10, 30, 0.35); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        #indice {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 21rem;
+            z-index: 50;
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform 0.3s ease, visibility 0s linear 0.3s;
+            overflow-y: auto;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.con-indice #indice { transform: none; visibility: visible; transition: transform 0.3s ease; }
+        body.con-indice #velo { opacity: 1; pointer-events: auto; }
+        #indice .cab { padding: 72px 24px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        #indice nav { padding: 14px; flex: 1; }
+        #indice .item-seccion { cursor: pointer; margin-bottom: 4px; border: 0; background: transparent; width: 100%; text-align: left; font-family: inherit; }
+        #indice .item-seccion:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+        #indice .item-seccion.actual, #indice .item-seccion.actual:hover { background: var(--grad); color: #fff; box-shadow: 0 8px 18px rgba(var(--secondary-rgb), 0.28); }
+        body.con-indice #btn-menu { opacity: 1; pointer-events: auto; }
+        #indice .sub { margin: 2px 0 10px 38px; display: flex; flex-direction: column; gap: 1px; }
+        #indice .sub button { background: none; border: 0; color: rgba(255, 255, 255, 0.55); text-align: left; font-size: 12.5px; padding: 5px 8px; border-radius: 6px; cursor: pointer; line-height: 1.3; }
+        #indice .sub button:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+        #indice .sub button.actual { color: #fff; font-weight: 600; box-shadow: inset 2px 0 0 var(--secondary); }
+        #indice .pie-indice { padding: 16px 24px; font-size: 10.5px; color: rgba(255, 255, 255, 0.42); border-top: 1px solid rgba(255, 255, 255, 0.1); line-height: 1.5; }
+
+        /* Notas del presentador */
+        #notas {
+            position: fixed;
+            left: 50%;
+            bottom: 74px;
+            transform: translate(-50%, 20px);
+            width: min(900px, calc(100vw - 40px));
+            max-height: 34vh;
+            overflow-y: auto;
+            z-index: 35;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 16px;
+            box-shadow: 0 16px 50px rgba(0, 26, 77, 0.25);
+            border-top: 4px solid var(--secondary);
+            padding: 16px 22px;
+            font-size: 15.5px;
+            line-height: 1.55;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        #notas { visibility: hidden; }
+        body.con-notas #notas { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; visibility: visible; }
+        .etq-notas { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--secondary-texto); margin-bottom: 6px; }
+        .notas-vacias { color: var(--gris-claro); font-style: italic; }
+        #notas p, .notas p { margin: 0 0 0.55em; }
+        #notas ul, .notas ul { margin: 0 0 0.55em; padding-left: 1.2em; }
+
+        /* Ayuda y pantalla en negro */
+        #ayuda { position: fixed; inset: 0; z-index: 70; background: rgba(0, 10, 30, 0.55); display: none; align-items: center; justify-content: center; }
+        body.con-ayuda #ayuda { display: flex; }
+        #ayuda .tarjeta-ayuda { background: #fff; border-radius: 18px; padding: 26px 30px; width: min(560px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); border-top: 5px solid var(--primary); }
+        #ayuda h3 { margin: 0 0 14px; color: var(--navy); font-size: 18px; }
+        #ayuda table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        #ayuda td { padding: 6px 4px; border-bottom: 1px solid #F1F5F9; }
+        #ayuda td:first-child { white-space: nowrap; width: 42%; }
+        #ayuda kbd { font-family: 'Fira Code', monospace; font-size: 12px; background: #F1F5F9; border: 1px solid #CBD5E1; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; margin-right: 3px; }
+
+        #negro { position: fixed; inset: 0; z-index: 80; background: #000; display: none; }
+        body.en-negro #negro { display: block; }
+
+        #ir-a {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 65;
+            background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; padding: 8px 18px;
+            border-radius: 999px; display: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        body.revision #controles, body.revision #btn-menu { display: none; }
+        body.revision .paso { transition: none; }
+        body.revision .diapo.activa > .marco, body.revision .diapo.activa .numero-grande, body.revision .diapo.activa .cifra { animation: none; }
+
+        /* Revisión: diapositivas que no caben */
+        .aviso-revision {
+            position: absolute; top: 10px; right: 10px; z-index: 5;
+            background: #B91C1C; color: #fff; font-size: 12px; font-weight: 700;
+            padding: 4px 10px; border-radius: 6px;
+        }
+
+        /* ============================================================
+           VISTA DEL PRESENTADOR (?presentador)
+        ============================================================ */
+        body.presentador { background: #0B1330; }
+        body.presentador #btn-menu, body.presentador #controles, body.presentador #notas, body.presentador #progreso { display: none; }
+        #panel-presentador { display: none; }
+        body.presentador #panel-presentador {
+            display: grid;
+            position: fixed;
+            inset: 0;
+            grid-template-columns: 1.55fr 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 18px;
+            padding: 18px;
+            color: #fff;
+            z-index: 10;
+            pointer-events: none;
+        }
+        #panel-presentador .barra { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+        #panel-presentador .reloj { font-size: 30px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+        #panel-presentador .reloj small { font-size: 13px; color: var(--gold); font-weight: 600; margin-left: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+        #panel-presentador .ritmo { margin-left: 12px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+        #panel-presentador .ritmo:empty { display: none; }
+        #panel-presentador .ritmo.atras { background: var(--gold); color: #1E293B; }
+        #panel-presentador .hueco { border-radius: 10px; }
+        #panel-presentador .derecha { display: flex; flex-direction: column; gap: 14px; min-height: 0; pointer-events: auto; }
+        #panel-presentador .etq { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+        #vista-siguiente { position: relative; aspect-ratio: 16 / 9; background: #fff; border-radius: 10px; overflow: hidden; }
+        #vista-siguiente .diapo { visibility: visible; opacity: 1; transform-origin: top left; width: 1280px; height: 720px; }
+        #vista-siguiente .paso { opacity: 1; transform: none; }
+        #notas-presentador { flex: 1; min-height: 0; overflow-y: auto; background: #fff; color: var(--texto); border-radius: 12px; padding: 16px 20px; font-size: 20px; line-height: 1.5; }
+
+        /* ============================================================
+           IMPRESIÓN — una diapositiva por página, con todo revelado
+        ============================================================ */
+        @media print {
+            @page { size: 1280px 720px; margin: 0; }
+            html, body { overflow: visible; height: auto; background: #fff; }
+            #escenario { position: static; }
+            #mazo { position: static; transform: none !important; box-shadow: none; width: 1280px; height: auto; overflow: visible; }
+            .diapo { position: relative; visibility: visible; opacity: 1; width: 1280px; height: 720px; page-break-after: always; break-after: page; overflow: hidden; }
+            .diapo.activa > .marco { animation: none; }
+            .paso { opacity: 1; transform: none; }
+            #progreso, #btn-menu, #controles, #indice, #velo, #notas, #ayuda, #negro, #ir-a, #panel-presentador, .btn-copiar, .enlace-material, .aviso-revision { display: none !important; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="progreso"><div></div></div>
+
+    <button id="btn-menu" class="btn-redondo lp-gradient" title="Índice (M)" aria-label="Mostrar el índice">
+        <i aria-hidden="true" class="fas fa-bars"></i>
+    </button>
+
+    <div id="velo"></div>
+    <aside id="indice" class="lp-header" aria-label="Índice de la presentación"></aside>
+
+    <main id="escenario">
+        <div id="mazo">
+<section class="diapo portada" data-tipo="portada">
+    <div class="brillo"></div>
+    <div class="marco">
+        <div>
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+        </div>
+        <div>
+            <span class="chip-semana">Semana 2 · 4 horas</span>
+            <h1>Serialización y el protocolo HTTP</h1>
+            <div class="subtitulo">Interpretar peticiones HTTP y serializar objetos de Python a formatos estándar de intercambio</div>
+            <div class="temas"><span>HTTP</span><span>requests</span><span>JSON</span><span>pickle</span><span>requirements.txt</span></div>
+        </div>
+        <div class="base">
+            <div class="lema">Un dato que no sabe viajar no sale de su máquina.</div>
+            <div class="firma"><strong>Javier Mauricio Sierra</strong>Pregrado en Estadística · 2026-II.</div>
+        </div>
+    </div>
+    <div class="barra-grad"></div>
+</section>
+<section class="diapo dividida" data-tipo="agenda">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="antetitulo">Hoja de ruta</div>
+            <h2 style="margin-bottom:34px">Lo que vamos a construir hoy</h2>
+            <div class="ra-caja"><div class="etq">Resultado de aprendizaje</div><div class="ra">Interpretar peticiones HTTP y serializar objetos de Python a formatos estándar de intercambio.</div></div>
+            <div class="chips"><span>HTTP</span><span>requests</span><span>JSON</span><span>pickle</span><span>requirements.txt</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">2 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo gancho">
+    <div class="brillo"></div>
+    <div class="marco">
+        <div class="etq-gancho"><span class="punto"><i aria-hidden="true" class="fas fa-question"></i></span>La pregunta de hoy</div>
+        <h2>El precio llega como texto. ¿Cómo lo convierte en un dato en el que pueda confiar?</h2>
+        <div class="cuerpo"><p>La API responde bien, y su clasificador dice «precio no válido» ante <code>&quot;valor&quot;: &quot;3182.99&quot;</code>.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §1 y §2: trm-api y los datos de la Superintendencia Financiera</span></span><span class="num">3 / 44</span></div>
+</section>
+<section class="diapo dividida seccion" data-tipo="seccion">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="parte">Parte 1 de 5</div>
+            <div class="numero-grande">01</div>
+            <h2>La primera petición</h2>
+            <div class="gancho"><p>¿Qué envía su programa y qué le llega de vuelta?</p></div>
+            <a class="enlace-material" href="../2_Python_para_APIS_IA_HTTP.html" target="_blank" rel="noopener" data-indice="1"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 2. La primera petición <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">4 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--teal)"><i aria-hidden="true" class="fas fa-circle-question"></i>E2 · Predice</span></div><h2>El registro trae un precio positivo. ¿Qué responde el clasificador de la semana 1?</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="3-4,9-10"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>supuesto.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>def clasificar_registro(registro: object) -&gt; str:
+    match registro:
+        case {"ticker": str(ticker),
+              "precio": int() | float() as precio} if precio &gt; 0:
+            return f"válido: {ticker} a {precio}"
+        case {"ticker": str(), "precio": _}:
+            return "precio no válido"
+        …
+fila = {"valor": "3182.99", …}
+print(clasificar_registro({"ticker": "USDCOP", "precio": fila["valor"]}))</code></pre></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>«precio no válido».</strong> <code>int() | float()</code> no encaja con una cadena. Con <code>float(...)</code> antes, sería «válido: USDCOP a 3182.99».</p></div></div></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">5 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>El valor llega como texto por decisión de la plataforma, no por descuido</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li>Sus números pueden ser más grandes o más precisos de lo que admite un lector de JSON</li>
+<li>Por eso varios de sus formatos, JSON entre ellos, los envían como cadena</li>
+<li>Convertir ese texto en número <strong>es trabajo suyo</strong></li>
+</ul></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Tyler Technologies (s. f.-c), «Number Datatype»</span></span><span class="num">6 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>Con requests, un diccionario de parámetros arma la URL</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="7"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>primera_peticion.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>URL = "https://www.datos.gov.co/resource/32sa-8pi3.json"
+params = {
+    "$where":
+        "vigenciahasta &gt;= '2026-11-01' AND vigenciadesde &lt;= '2026-11-30'",
+    "$order": "vigenciadesde",
+}
+respuesta = requests.get(URL, params=params, timeout=10)
+print(respuesta.status_code)
+filas = respuesta.json()
+print(type(filas).__name__, len(filas))
+print(type(filas[0]["valor"]).__name__)
+#&gt; 200
+#&gt; list 17
+#&gt; str</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §2: ejecutado el 2026-12-03</span></span><span class="num">7 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>Cuatro detalles de esta petición vuelven en todo el curso</h2></div>
+        </div>
+        <div class="cuerpo"><div class="tarjetas" style="--n:2">
+<div class="tarjeta"><h3><code>params</code></h3><p>requests convierte el diccionario en la cadena de consulta que va después del <code>?</code></p></div>
+<div class="tarjeta"><h3><code>$where</code> y <code>$order</code></h3><p>Filtran y ordenan. Sin <code>$limit</code>, llegan como máximo 1000 filas: las series largas se paginan</p></div>
+<div class="tarjeta"><h3><code>timeout=10</code></h3><p>No es opcional: sin él, el programa puede esperar sin fin a un servidor que no responde</p></div>
+<div class="tarjeta"><h3><code>.json()</code></h3><p>Convierte el contenido en objetos de Python; los valores siguen siendo texto</p></div>
+</div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Kenneth Reitz and contributors (s. f.); Tyler Technologies (s. f.-d) y (s. f.-e)</span></span><span class="num">8 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>Sin Python es igual: una petición HTTP es texto que viaja</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="text" data-foco=""><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fas fa-file-alt"></i>curl -v (lo que se envía y lo que llega)</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>&gt; GET /resource/32sa-8pi3.json?… HTTP/1.1
+&gt; Host: www.datos.gov.co
+&gt; User-Agent: curl/8.7.1
+&gt; Accept: application/json
+&gt;
+&lt; HTTP/1.1 200 OK
+&lt; Content-Type: application/json;charset=utf-8
+&lt; X-SODA2-Types: ["number","text","floating_timestamp",…]
+&lt; Last-Modified: Wed, 02 Dec 2026 23:05:46 GMT
+&lt;
+[{"valor":"3235.59","unidad":"COP",…}]</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §2: curl -v, salida real recortada, 2026-12-03</span></span><span class="num">9 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>Petición y respuesta tienen la misma forma: primera línea, encabezados y contenido</h2></div>
+        </div>
+        <div class="cuerpo"><figure class="figura" style="--alto:420px"><div class="lienzo"><svg viewBox="0 0 700 250" role="img" aria-label="A la izquierda, la petición: la línea con el método GET, la ruta y la versión; los encabezados Host, User-Agent y Accept; una línea vacía. A la derecha, la respuesta: la línea de estado 200 OK; los encabezados Content-Type, X-SODA2-Types y Last-Modified; una línea vacía y el contenido JSON, donde valor llega entre comillas." xmlns="http://www.w3.org/2000/svg"><g><text x="10" y="20" font-size="13" font-weight="700" fill="#111827">Petición (lo que envía)</text><rect x="10" y="30" width="330" height="140" rx="8" fill="#F9FAFB" stroke="#6b7280"></rect><text x="20" y="54" font-size="11.5" font-family="monospace" fill="#3D008D" font-weight="700">GET /resource/32sa-8pi3.json?… HTTP/1.1</text><text x="20" y="78" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">Host: www.datos.gov.co</text><text x="20" y="102" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">User-Agent: curl/8.7.1</text><text x="20" y="126" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">Accept: application/json</text><text x="20" y="150" font-size="11.5" font-family="monospace" fill="#6b7280" font-weight="400">(línea vacía; este GET no envía contenido)</text></g><g><text x="360" y="20" font-size="13" font-weight="700" fill="#111827">Respuesta (lo que recibe)</text><rect x="360" y="30" width="330" height="164" rx="8" fill="#F9FAFB" stroke="#6b7280"></rect><text x="370" y="54" font-size="11.5" font-family="monospace" fill="#3D008D" font-weight="700">HTTP/1.1 200 OK</text><text x="370" y="78" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">Content-Type: application/json;charset=utf-8</text><text x="370" y="102" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">X-SODA2-Types: ["number","text",…]</text><text x="370" y="126" font-size="11.5" font-family="monospace" fill="#111827" font-weight="400">Last-Modified: Wed, 02 Dec 2026 23:05:46 GMT</text><text x="370" y="150" font-size="11.5" font-family="monospace" fill="#6b7280" font-weight="400">(línea vacía)</text><text x="370" y="174" font-size="11.5" font-family="monospace" fill="#B45309" font-weight="700">[{"valor":"3235.59","unidad":"COP",…}]</text></g><text x="20" y="200" font-size="11" fill="#3D008D">① línea de petición: método, ruta y versión</text><text x="20" y="216" font-size="11" fill="#374151">② encabezados: nombre: valor, uno por línea</text><text x="370" y="226" font-size="11" fill="#3D008D">① línea de estado: versión, código y frase</text><text x="370" y="242" font-size="11" fill="#B45309">③ contenido: el JSON, con el número como texto</text></svg></div><figcaption>Una petición real a la TRM y su respuesta</figcaption></figure></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, figura 1: petición capturada con curl -v el 2026-12-03</span></span><span class="num">10 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div class="antetitulo">La primera petición</div><h2>Noviembre devuelve 17 filas porque cada fila es un intervalo, no un día</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li>La fila del sábado 31 de octubre vale hasta el martes 3 de noviembre</li>
+<li>El filtro pide las filas cuya vigencia <strong>toca</strong> noviembre:</li>
+</ul>
+<div class="codigo" data-lang="text" data-foco=""><div class="codigo-cabecera flotante"><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>vigenciahasta &gt;= '2026-11-01' AND vigenciadesde &lt;= '2026-11-30'</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §2: ejecutado el 2026-12-03</span></span><span class="num">11 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--teal)"><i aria-hidden="true" class="fas fa-circle-question"></i>E2 · Predice</span></div><h2>Si se filtra solo por <code>vigenciadesde</code> en noviembre, ¿cuántas filas llegan?</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="text" data-foco=""><div class="codigo-cabecera flotante"><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>vigenciadesde &gt;= '2026-11-01' AND vigenciadesde &lt;= '2026-11-30'</code></pre></div>
+<ul>
+<li>17, las mismas: el filtro dice lo mismo con otras palabras</li>
+<li>16: se pierde la fila que empezó el 31 de octubre</li>
+<li>30, una por cada día de noviembre</li>
+<li>Un error 400, porque AND no se puede usar dos veces</li>
+</ul>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>16: se pierde la fila que empezó el 31 de octubre.</strong> Tiene <code>vigenciadesde</code> 2026-10-31, fuera del filtro nuevo, aunque rigió del 1 al 3 de noviembre. Comprobado contra la API.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §2</span></span><span class="num">12 / 44</span></div>
+</section>
+<section class="diapo dividida seccion" data-tipo="seccion">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="parte">Parte 2 de 5</div>
+            <div class="numero-grande">02</div>
+            <h2>Métodos y códigos de estado</h2>
+            <div class="gancho"><p>¿Qué le está pidiendo al servidor, y qué le está contestando él?</p></div>
+            <a class="enlace-material" href="../2_Python_para_APIS_IA_HTTP.html" target="_blank" rel="noopener" data-indice="2"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 3. Métodos y códigos de estado <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">13 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div class="antetitulo">Métodos y códigos de estado</div><h2>El método dice qué quiere hacer, y dos propiedades importan más que su nombre</h2></div>
+        </div>
+        <div class="cuerpo"><table><thead><tr><th>Método</th><th>Para qué</th><th>¿Seguro?</th><th>¿Idempotente?</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td>Pedir una representación del recurso</td><td>Sí</td><td>Sí</td></tr>
+<tr><td><code>HEAD</code></td><td>Como GET, pero solo los encabezados</td><td>Sí</td><td>Sí</td></tr>
+<tr><td><code>POST</code></td><td>Enviar datos para que el recurso los procese</td><td>No</td><td>No</td></tr>
+<tr><td><code>PUT</code></td><td>Crear o reemplazar el recurso con lo que envía</td><td>No</td><td>Sí</td></tr>
+<tr><td><code>DELETE</code></td><td>Eliminar el recurso</td><td>No</td><td>Sí</td></tr>
+</tbody></table></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Fielding et al. (2022), §9.2 y §9.3</span></span><span class="num">14 / 44</span></div>
+</section>
+<section class="diapo idea">
+    <div class="marco">
+        <div class="etq-idea"><span class="punto"><i aria-hidden="true" class="fas fa-lock"></i></span>Idea clave</div>
+        <h2>Que GET sea «seguro» quiere decir solo lectura, no confidencial</h2>
+        <div class="cuerpo"><p>Lo que protege los datos en el camino es HTTPS. Una URL se comparte, se guarda y queda en los registros de los servidores: no meta en ella nada sensible.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Fielding et al. (2022), §9.2.1, §9.3.1 y §17.9</span></span><span class="num">15 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div class="antetitulo">Métodos y códigos de estado</div><h2>La primera cifra del código de estado dice la clase de respuesta</h2></div>
+        </div>
+        <div class="cuerpo"><table><thead><tr><th>Clase</th><th>Significado</th><th>En este curso</th></tr></thead><tbody>
+<tr><td>1xx</td><td>Informativa: se recibió y sigue el proceso</td><td>No los va a ver</td></tr>
+<tr><td>2xx</td><td>Éxito: se recibió, se entendió y se aceptó</td><td><code>200</code> de la primera petición</td></tr>
+<tr><td>3xx</td><td>Redirección: falta otra acción</td><td>requests las sigue por usted</td></tr>
+<tr><td>4xx</td><td>Error del cliente: la petición está mal o no se puede atender</td><td><code>400</code>, <code>403</code>, <code>404</code>, <code>422</code>, <code>429</code></td></tr>
+<tr><td>5xx</td><td>Error del servidor ante una petición en apariencia válida</td><td>No dependen de usted; reintentar más tarde</td></tr>
+</tbody></table></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Fielding et al. (2022), §15</span></span><span class="num">16 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--teal)"><i aria-hidden="true" class="fas fa-circle-question"></i>E2 · Predice</span></div><h2>Cuatro peticiones mal hechas a propósito: ¿qué código devuelve cada una?</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco=""><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>errores.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>pruebas = [
+    ("columna que no existe", "GET", URL, {"$where": "precio &gt; 0"}),
+    ("$limit que no es número", "GET", URL, {"$limit": "diez"}),
+    ("conjunto que no existe", "GET",
+     "https://www.datos.gov.co/resource/xxxx-xxxx.json", {}),
+    ("POST al conjunto", "POST", URL, {}),
+]</code></pre></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>400, 400, 404 y 403.</strong> Petición mal formada (columna y <code>$limit</code>), recurso no encontrado, y entendida pero rechazada: el conjunto se lee, no se escribe.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §3: ejecutado el 2026-12-03</span></span><span class="num">17 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div class="antetitulo">Métodos y códigos de estado</div><h2>Hay tres códigos más que conviene reconocer antes de encontrarlos</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li><code>422 Unprocessable Content</code>: la sintaxis está bien, pero el servidor no puede procesar lo que pide. FastAPI lo devuelve cuando un dato no pasa la validación</li>
+<li><code>429 Too Many Requests</code>: demasiadas peticiones en un tiempo dado. Sin token, esta API reparte un cupo entre quienes comparten dirección IP</li>
+<li><code>413 Content Too Large</code>: un servidor puede rechazar un cuerpo demasiado grande; POST sí tiene límite</li>
+</ul></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Fielding et al. (2022), §15.5; Nottingham y Fielding (2012), §4; Tyler Technologies (s. f.-b)</span></span><span class="num">18 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div class="antetitulo">Métodos y códigos de estado</div><h2>Las credenciales no van en la URL, y cada forma tiene sus condiciones</h2></div>
+        </div>
+        <div class="cuerpo"><div class="tarjetas" style="--n:3">
+<div class="tarjeta"><h3>Basic</h3><p>Usuario y contraseña en un encabezado. La contraseña viaja en claro: nunca sin HTTPS</p></div>
+<div class="tarjeta"><h3>Clave propia</h3><p>Como <code>X-App-Token</code> de esta API: sirve sobre todo para atribuir peticiones y subir el cupo</p></div>
+<div class="tarjeta"><h3>Bearer token</h3><p>El de OAuth 2.0. Va en un encabezado o en el cuerpo, no en la URL</p></div>
+</div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Reschke (2015), §4; Tyler Technologies (s. f.-b); Jones y Hardt (2012), §5.3</span></span><span class="num">19 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:#B45309"><i aria-hidden="true" class="fas fa-circle-question"></i>E8 · Criterio</span></div><h2>Un POST sin credenciales recibió un 403. Según RFC 9110, ¿qué código lo describe mejor?</h2></div>
+        </div>
+        <div class="cuerpo"><p>El mensaje de la respuesta era «authentication_required».</p>
+<ul>
+<li>403: el servidor entendió la petición y se niega a cumplirla</li>
+<li>404: el recurso no existe para usted</li>
+<li>401, con un encabezado WWW-Authenticate</li>
+<li>400: la petición está mal formada</li>
+</ul>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>401, con un encabezado WWW-Authenticate.</strong> El 401 dice que faltan credenciales válidas y trae el desafío; el 403, que entendió y se niega, también por otras razones. Leer un código es saber qué hacer después.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Fielding et al. (2022), §15.5.2 y §15.5.4</span></span><span class="num">20 / 44</span></div>
+</section>
+<section class="diapo dividida seccion" data-tipo="seccion">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="parte">Parte 3 de 5</div>
+            <div class="numero-grande">03</div>
+            <h2>Del texto a los tipos</h2>
+            <div class="gancho"><p>Si la petición falla o falta un dato, ¿qué debe quedar en su tabla?</p></div>
+            <a class="enlace-material" href="../2_Python_para_APIS_IA_HTTP.html" target="_blank" rel="noopener" data-indice="3"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 4. Del texto a los tipos: validar a mano <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">21 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div class="antetitulo">Del texto a los tipos</div><h2><code>pedir_trm</code> no esconde los errores: los deja subir</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="9"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>src/fuente.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>def pedir_trm(desde: date, hasta: date,
+              timeout: float = 10.0) -&gt; list[dict]:
+    params = {
+        "$where": …,
+        "$order": "vigenciadesde",
+    }
+    respuesta = requests.get(URL_TRM, params=params,
+        headers={"Accept": "application/json"}, timeout=timeout)
+    respuesta.raise_for_status()
+    return respuesta.json()</code></pre></div>
+<p>Una lista vacía diría «no hubo TRM», que es falso; un error dice «no pude preguntar».</p></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Kenneth Reitz and contributors (s. f.), «Errors and Exceptions»</span></span><span class="num">22 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:#B91C1C"><i aria-hidden="true" class="fas fa-circle-question"></i>E3 · Diagnóstico</span></div><h2>La API respondió 503 y el informe mostró la TRM en cero. ¿Cuál es el fallo?</h2></div>
+        </div>
+        <div class="cuerpo"><div class="columnas centradas" style="grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)">
+<div class="col"><div class="codigo" data-lang="python" data-foco=""><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>Python</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>def trm_del_dia(dia: date) -&gt; float:
+    try:
+        filas = pedir_trm(dia, dia)
+        return float(filas[0]["valor"])
+    except Exception:
+        return 0.0</code></pre></div></div>
+<div class="col"><ul>
+<li>Error de sintaxis: falta un except con nombre</li>
+<li>Error de lógica: un fallo se disfraza de dato</li>
+<li>Error de tipo: float no acepta texto</li>
+<li>Error de red: falta el timeout</li>
+</ul>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>Error de lógica: un fallo se disfraza de dato.</strong> La línea 6: el <code>except</code> atrapa el <code>HTTPError</code> y devuelve <code>0.0</code>. Deje subir la excepción, o devuelva <code>None</code> y que decida quien llama.</p></div></div></div></div>
+</div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">23 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div class="antetitulo">Del texto a los tipos</div><h2><code>a_registro</code> convierte cada fila, o la rechaza diciendo por qué</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="3-10"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>src/fuente.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>def a_registro(fila: dict) -&gt; dict:
+    …
+    try:
+        valor = float(texto)
+    except ValueError:
+        raise ValueError(f"valor no numérico {texto!r}") from None
+    if not math.isfinite(valor) or valor &lt;= 0:
+        raise ValueError(f"valor fuera de rango {texto!r}")
+    if desde &gt; hasta:
+        raise ValueError(f"vigencia invertida: {desde} &gt; {hasta}")
+    return {"valor": valor, "desde": desde, "hasta": hasta}</code></pre></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">24 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div class="antetitulo">Del texto a los tipos</div><h2>Cada rechazo nombra el problema, y con datos colombianos el más visto es la coma decimal</h2></div>
+        </div>
+        <div class="cuerpo"><table><thead><tr><th>La fila trae</th><th><code>a_registro</code> responde</th></tr></thead><tbody>
+<tr><td>Ningún campo <code>valor</code></td><td>falta el campo 'valor'</td></tr>
+<tr><td><code>&quot;3.235,59&quot;</code></td><td>valor no numérico '3.235,59'</td></tr>
+<tr><td><code>&quot;0&quot;</code></td><td>valor fuera de rango '0'</td></tr>
+<tr><td>Desde el 5 y hasta el 4</td><td>vigencia invertida: 2026-11-05 &gt; 2026-11-04</td></tr>
+</tbody></table>
+<div class="cita"><p>Con las 17 filas de noviembre salen 17 registros, ya con <code>float</code> y <code>date</code>.</p></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §4: salida de usar_fuente.py</span></span><span class="num">25 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div class="antetitulo">Del texto a los tipos</div><h2>Sin fila propia no quiere decir sin TRM</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="5-6"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>huecos.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>dias = [date(2026, 11, 1) + timedelta(d) for d in range(30)]
+vigente = {d: r["valor"] for r in registros for d in dias
+           if r["desde"] &lt;= d &lt;= r["hasta"]}
+# Error frecuente: tomar solo las fechas de inicio y rellenar el resto con 0
+inicio = {r["desde"]: r["valor"] for r in registros}
+con_ceros = [inicio.get(d, 0.0) for d in dias]</code></pre></div>
+<ul>
+<li>Con la vigencia: <strong>30 días</strong> con TRM</li>
+<li>Con las fechas de inicio: <strong>14 días</strong> quedan en 0</li>
+</ul></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §4: huecos.py</span></span><span class="num">26 / 44</span></div>
+</section>
+<section class="diapo dato">
+    <div class="marco">
+        <div class="antetitulo">Del texto a los tipos</div>
+        <div class="cifra" style="--cifra:140px">1.794,98</div>
+        <h2>Catorce ceros bajan la media de noviembre casi a la mitad</h2>
+        <div class="cuerpo"><p>La media con las vigencias es <strong>3.355,76</strong>. Un hueco no es un cero.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §4: medido con la muestra de trm-api</span></span><span class="num">27 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:#15803D"><i aria-hidden="true" class="fas fa-circle-question"></i>E7 · Interpretación</span></div><h2>Hay unos 12 780 días y la API da 8395 filas. ¿Qué dice la diferencia?</h2></div>
+        </div>
+        <div class="cuerpo"><p>De diciembre de 1991 a noviembre de 2026.</p>
+<ul>
+<li>Que faltan datos de unos 4400 días</li>
+<li>Que la API corta la respuesta en 1000 filas</li>
+<li>Que una fila cubre a veces varios días</li>
+<li>Que hay días con dos TRM distintas</li>
+</ul>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>Que una fila cubre a veces varios días.</strong> Fines de semana y festivos quedan dentro de la fila anterior: contar filas no es contar días. Y el conteo también llegó como texto.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §4: consulta ejecutada el 2026-12-03</span></span><span class="num">28 / 44</span></div>
+</section>
+<section class="diapo dividida seccion" data-tipo="seccion">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="parte">Parte 4 de 5</div>
+            <div class="numero-grande">04</div>
+            <h2>JSON frente a pickle</h2>
+            <div class="gancho"><p>Su registro tiene un <code>float</code> y dos <code>date</code>. ¿Sobreviven al viaje?</p></div>
+            <a class="enlace-material" href="../2_Python_para_APIS_IA_HTTP.html" target="_blank" rel="noopener" data-indice="4"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 5. JSON frente a pickle <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">29 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>Serializar es volver texto o bytes un objeto para que viaje</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li>Las dos opciones de la biblioteca estándar, <strong>JSON</strong> y <strong>pickle</strong>, no son intercambiables</li>
+<li>Un valor JSON es un objeto, un arreglo, un número, una cadena, <code>true</code>, <code>false</code> o <code>null</code>; no hay más</li>
+<li>Python convierte un <code>dict</code> en objeto, una lista <em>o una tupla</em> en arreglo y <code>None</code> en <code>null</code></li>
+<li>Lo demás, como una fecha, hay que decidir cómo se escribe</li>
+</ul></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Bray (2017), §3; Python Software Foundation (s. f.-a)</span></span><span class="num">30 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>E1 · Traza</span></div><h2>Con <code>d = {&quot;t&quot;: (1, 2), 3: None}</code>, ¿<code>json.loads(json.dumps(d)) == d</code>?</h2></div>
+        </div>
+        <div class="cuerpo"><p>Escriba el texto que produce <code>dumps</code>, el diccionario que devuelve <code>loads</code> y el resultado de la comparación.</p>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong><code>False</code>.</strong> El texto es <code>&#x27;{&quot;t&quot;: [1, 2], &quot;3&quot;: null}&#x27;</code> y vuelve <code>{&#x27;t&#x27;: [1, 2], &#x27;3&#x27;: None}</code>: la tupla es ahora una lista y la clave <code>3</code>, la cadena <code>&#x27;3&#x27;</code>.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">31 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>JSON pierde tres cosas en tres líneas: la fecha, la tupla y la clave</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco=""><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>json_ida_y_vuelta.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>registro = {"valor": 3182.99, "desde": date(2026, 10, 31),
+            "hasta": date(2026, 11, 3)}
+try:
+    json.dumps(registro)
+except TypeError as error:
+    print("TypeError:", error)
+texto = json.dumps({"valor": 3182.99, "desde": "2026-10-31",
+                    "rango": (1, 2), 7: "siete"})
+print(json.loads(texto))
+#&gt; TypeError: Object of type date is not JSON serializable
+#&gt; {'valor': 3182.99, 'desde': '2026-10-31', 'rango': [1, 2], '7': 'siete'}</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Python Software Foundation (s. f.-a), nota sobre las claves</span></span><span class="num">32 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>Dos funciones explícitas escriben la fecha en ISO 8601 y la reconstruyen</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="3-4,11-12"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>src/fuente.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>def serializar(registros: list[dict]) -&gt; str:
+    return json.dumps(
+        [{"valor": r["valor"], "desde": r["desde"].isoformat(),
+          "hasta": r["hasta"].isoformat()} for r in registros],
+        ensure_ascii=False,
+    )
+
+def deserializar(texto: str) -&gt; list[dict]:
+    return [
+        {"valor": float(r["valor"]),
+         "desde": date.fromisoformat(r["desde"]),
+         "hasta": date.fromisoformat(r["hasta"])}
+        for r in json.loads(texto)]</code></pre></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">33 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>Los tipos de Python solo existen en su programa: en el cable todo es texto</h2></div>
+        </div>
+        <div class="cuerpo"><figure class="figura" style="--alto:320px"><div class="lienzo"><svg viewBox="0 0 680 170" role="img" aria-label="Cuatro cajas en fila. El texto JSON que llega de la API se convierte con json() en un diccionario de Python donde valor sigue siendo texto; a_registro lo convierte en un registro con un float y fechas; serializar lo vuelve texto JSON, donde las fechas viajan como texto." xmlns="http://www.w3.org/2000/svg"><defs><marker id="flecha-viaje" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3D008D"></path></marker></defs><g><rect x="10" y="40" width="150" height="62" rx="8" fill="#F3F4F6" stroke="#3D008D"></rect><text x="85" y="64" font-size="13" text-anchor="middle" fill="#111827" font-weight="700">Texto JSON</text><text x="85" y="84" font-size="10.5" text-anchor="middle" fill="#374151" font-family="monospace">"valor": "3182.99"</text></g><g><rect x="180" y="40" width="150" height="62" rx="8" fill="#EDE9FE" stroke="#3D008D"></rect><text x="255" y="64" font-size="13" text-anchor="middle" fill="#111827" font-weight="700">dict de Python</text><text x="255" y="84" font-size="10.5" text-anchor="middle" fill="#374151" font-family="monospace">'valor': '3182.99'</text></g><g><rect x="350" y="40" width="150" height="62" rx="8" fill="#DDD6FE" stroke="#3D008D"></rect><text x="425" y="64" font-size="13" text-anchor="middle" fill="#111827" font-weight="700">registro</text><text x="425" y="84" font-size="10.5" text-anchor="middle" fill="#374151" font-family="monospace">float y date</text></g><g><rect x="520" y="40" width="150" height="62" rx="8" fill="#F3F4F6" stroke="#3D008D"></rect><text x="595" y="64" font-size="13" text-anchor="middle" fill="#111827" font-weight="700">Texto JSON</text><text x="595" y="84" font-size="10.5" text-anchor="middle" fill="#374151" font-family="monospace">"desde": "2026-10-31"</text></g><g><line x1="160" y1="71" x2="178" y2="71" stroke="#3D008D" stroke-width="2" marker-end="url(#flecha-viaje)"></line><text x="169" y="28" font-size="11" text-anchor="middle" fill="#3D008D" font-weight="700" font-family="monospace">json()</text></g><g><line x1="330" y1="71" x2="348" y2="71" stroke="#3D008D" stroke-width="2" marker-end="url(#flecha-viaje)"></line><text x="339" y="28" font-size="11" text-anchor="middle" fill="#3D008D" font-weight="700" font-family="monospace">a_registro()</text></g><g><line x1="500" y1="71" x2="518" y2="71" stroke="#3D008D" stroke-width="2" marker-end="url(#flecha-viaje)"></line><text x="509" y="28" font-size="11" text-anchor="middle" fill="#3D008D" font-weight="700" font-family="monospace">serializar()</text></g><text x="255" y="126" font-size="11" text-anchor="middle" fill="#B45309">aquí el número sigue siendo texto</text><text x="595" y="126" font-size="11" text-anchor="middle" fill="#B45309">aquí la fecha vuelve a ser texto</text><text x="340" y="156" font-size="11" text-anchor="middle" fill="#4b5563">JSON solo conoce objetos, arreglos, números, cadenas, true, false y null: lo demás viaja como texto.</text></svg></div><figcaption>El viaje de un dato de la TRM</figcaption></figure></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, figura 2, con base en Bray (2017), §3</span></span><span class="num">34 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>pickle guarda la fecha sin pedir nada, pero no guarda todo</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="4,6"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>pickle_prueba.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>registro = {"valor": 3182.99, "desde": date(2026, 10, 31)}
+datos = pickle.dumps(registro)
+print(pickle.DEFAULT_PROTOCOL, datos[:2])
+print(pickle.loads(datos) == registro)
+try:
+    pickle.dumps(lambda x: x * 2)
+except (pickle.PicklingError, AttributeError) as error:
+    print(type(error).__name__)
+#&gt; 5 b'\x80\x05'
+#&gt; True
+#&gt; PicklingError</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Python Software Foundation (s. f.-b), «Data stream format» y «What can be pickled and unpickled?»</span></span><span class="num">35 / 44</span></div>
+</section>
+<section class="diapo idea">
+    <div class="marco">
+        <div class="etq-idea"><span class="punto"><i aria-hidden="true" class="fas fa-lock"></i></span>Idea clave</div>
+        <h2>Nunca abra un pickle que no sea suyo: leerlo puede ejecutar código</h2>
+        <div class="cuerpo"><p>Y aun siendo suyo, scikit-learn no ofrece una manera soportada de cargar un modelo entrenado con otra versión.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Python Software Foundation (s. f.-b), aviso inicial; scikit-learn developers (s. f.), §11.5</span></span><span class="num">36 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div class="antetitulo">JSON frente a pickle</div><h2>JSON sirve para comunicarse; pickle, para guardar lo propio</h2></div>
+        </div>
+        <div class="cuerpo"><table><thead><tr><th></th><th>JSON</th><th>pickle</th></tr></thead><tbody>
+<tr><td>Formato</td><td>Texto</td><td>Bytes propios de Python</td></tr>
+<tr><td>Quién lo lee</td><td>Cualquier lenguaje</td><td>Solo Python, con los mismos módulos</td></tr>
+<tr><td>Tipos</td><td>Solo los de JSON; lo demás se convierte a mano</td><td>Casi cualquier objeto de Python</td></tr>
+<tr><td>Abrir uno ajeno</td><td>Sin riesgo de ejecutar código</td><td>Puede ejecutar código arbitrario</td></tr>
+<tr><td>En este curso</td><td>Toda comunicación entre servicios</td><td>Guardar un modelo propio (semana 13)</td></tr>
+</tbody></table></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Python Software Foundation (s. f.-b), «Comparison with json», «What can be pickled and unpickled?» y aviso inicial; la última fila es criterio del curso</span></span><span class="num">37 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:#B45309"><i aria-hidden="true" class="fas fa-circle-question"></i>E8 · Criterio</span></div><h2>Otro equipo, que trabaja en R, necesita la serie limpia de la TRM. ¿Cómo se la entrega?</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li>En JSON, con las fechas en ISO 8601</li>
+<li>En un pickle: guarda las fechas sin trabajo extra</li>
+<li>En un pickle con protocolo 5</li>
+<li>Da igual: los dos guardan lo mismo</li>
+</ul>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>En JSON, con las fechas en ISO 8601.</strong> Lo lee cualquier lenguaje y abrirlo no ejecuta código. El costo es decidir cómo viajan las fechas y documentarlo.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">38 / 44</span></div>
+</section>
+<section class="diapo dividida seccion" data-tipo="seccion">
+    <div class="marco">
+        <div class="lateral">
+            <div class="institucion">Universidad Santo Tomás</div>
+            <div class="asignatura">Python para Desarrollo de APIs e IA</div>
+            <div class="capitulo">Semana 2 · <span>Serialización y el protocolo HTTP</span></div>
+            <hr>
+            <div class="lista-secciones"><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v18"/><polyline points="3 7 7 3 11 7"/>
+                    <path d="M17 21V3"/><polyline points="13 17 17 21 21 17"/>
+                </svg><span>La primera petición</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                </svg><span>Métodos y códigos de estado</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2"/>
+                    <line x1="6" y1="7" x2="10" y2="7"/><line x1="8" y1="5" x2="8" y2="9"/>
+                    <line x1="14" y1="7" x2="18" y2="7"/>
+                    <line x1="6" y1="13" x2="10" y2="13"/><line x1="6" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="18" y2="17"/>
+                    <line x1="14" y1="13" x2="18" y2="13"/><line x1="16" y1="11" x2="16" y2="15"/>
+                </svg><span>Del texto a los tipos</span></div><div class="item-seccion hecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                    <polyline points="10 12 8 14 10 16"/><polyline points="14 12 16 14 14 16"/>
+                </svg><span>JSON frente a pickle</span></div><div class="item-seccion actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg><span>La fuente en su proyecto</span></div></div>
+        </div>
+        <div class="principal">
+            <div class="parte">Parte 5 de 5</div>
+            <div class="numero-grande">05</div>
+            <h2>La fuente en su proyecto</h2>
+            <div class="gancho"><p>¿Sus pruebas pasarían con el Wi-Fi apagado?</p></div>
+            <a class="enlace-material" href="../2_Python_para_APIS_IA_HTTP.html" target="_blank" rel="noopener" data-indice="6"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: 7. Práctica guiada: la fuente de tu proyecto <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">39 / 44</span></div>
+        </div>
+    </div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg></div>
+            <div><div class="antetitulo">La fuente en su proyecto</div><h2>Esta semana entra <code>requests</code>, con su versión exacta</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="text" data-foco=""><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fas fa-file-alt"></i>requirements.txt (trm-api, cap-02)</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>requests==2.34.2
+pytest==9.2.0
+mypy==2.4.1
+types-requests==2.33.0.20261030</code></pre></div>
+<p>Usted fija las versiones, no la máquina.</p></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: The pip developers (s. f.), «Pinning the package versions»; Thomas et al. (2021)</span></span><span class="num">40 / 44</span></div>
+</section>
+<section class="diapo pregunta">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>E5 · Secuencia</span></div><h2>¿En qué orden va el camino de un dato desde la API hasta el texto JSON?</h2></div>
+        </div>
+        <div class="cuerpo"><table><thead><tr><th></th><th>Línea del programa</th></tr></thead><tbody>
+<tr><td>A</td><td><code>filas = respuesta.json()</code></td></tr>
+<tr><td>B</td><td><code>texto = serializar(registros)</code></td></tr>
+<tr><td>C</td><td><code>respuesta = requests.get(URL, params=params, timeout=10)</code></td></tr>
+<tr><td>D</td><td><code>registros = [a_registro(f) for f in filas]</code></td></tr>
+<tr><td>E</td><td><code>respuesta.raise_for_status()</code></td></tr>
+</tbody></table>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p><strong>C, E, A, D, B.</strong> Pedir, comprobar, leer, validar y serializar: no se convierte a JSON una respuesta que puede ser un error, ni se valida lo que no se ha leído.</p></div></div></div></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">41 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg></div>
+            <div><div class="antetitulo">La fuente en su proyecto</div><h2>Las pruebas cambian <code>requests.get</code> por una respuesta falsa</h2></div>
+        </div>
+        <div class="cuerpo"><div class="codigo" data-lang="python" data-foco="9-10"><div class="codigo-cabecera"><span class="codigo-titulo"><i aria-hidden="true" class="fab fa-python"></i>tests/test_fuente.py</span><button class="btn-copiar" title="Copiar"><i aria-hidden="true" class="fas fa-copy"></i> Copiar</button></div><pre><code>class RespuestaFalsa:
+    def __init__(self, cuerpo, estado=200):
+        self.cuerpo, self.status_code = cuerpo, estado
+    def raise_for_status(self):
+        if self.status_code &gt;= 400:
+            raise requests.HTTPError(f"{self.status_code}")
+
+def test_pedir_trm_no_esconde_un_error(monkeypatch):
+    monkeypatch.setattr(fuente.requests, "get",
+        lambda *a, **k: RespuestaFalsa({"code": "dataset.missing"}, 404))
+    with pytest.raises(requests.HTTPError):
+        fuente.pedir_trm(date(2026, 11, 1), date(2026, 11, 30))</code></pre></div></div>
+        
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: Capítulo 2, §7: tests/test_fuente.py de trm-api</span></span><span class="num">42 / 44</span></div>
+</section>
+<section class="diapo ">
+    
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg></div>
+            <div><div class="antetitulo">La fuente en su proyecto</div><h2>El reto: la fuente de la TRM en su proyecto</h2></div>
+        </div>
+        <div class="cuerpo"><div class="flujo">
+<div class="paso-flujo"><span class="num">1</span><span class="t"><code>src/fuente_trm.py</code></span><span class="d">Pedir un rango con <code>timeout</code> y <code>raise_for_status</code>; convertir cada fila o lanzar <code>ValueError</code></span></div>
+<div class="flecha-flujo">→</div>
+<div class="paso-flujo"><span class="num">2</span><span class="t">La muestra</span><span class="d">Un mes terminado en <code>tests/datos/</code>, sin cambios, con su origen y licencia</span></div>
+<div class="flecha-flujo">→</div>
+<div class="paso-flujo"><span class="num">3</span><span class="t">Tres pruebas sin red</span><span class="d">La consulta que se arma, el error que no se esconde y la conversión</span></div>
+<div class="flecha-flujo">→</div>
+<div class="paso-flujo"><span class="num">4</span><span class="t"><code>requirements.txt</code></span><span class="d"><code>requests</code> con su versión exacta</span></div>
+<div class="flecha-flujo">→</div>
+<div class="paso-flujo"><span class="num">5</span><span class="t">Commits</span><span class="d">Con sentido, y súbalos</span></div>
+</div>
+<p><strong>Entregas:</strong> el enlace al repositorio. Es la práctica con el tiempo restante de la sesión.</p></div>
+        
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">43 / 44</span></div>
+</section>
+<section class="diapo cierre">
+    <div class="brillo"></div>
+    <div class="marco">
+        <div class="cabecera">
+            <div class="ficha-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                </svg></div>
+            <div><div class="antetitulo">La fuente en su proyecto</div><h2>Lo que se lleva hoy</h2></div>
+        </div>
+        <div class="cuerpo"><ul>
+<li>El texto se vuelve dato <strong>en su código</strong>: se convierte y se valida, o se rechaza diciendo por qué</li>
+<li>Se pide con <code>timeout</code> y el error sube: ni lista vacía ni 0.0</li>
+<li>Un hueco no es un cero: cada fila de la TRM es un intervalo de vigencia</li>
+<li>Se guarda en JSON con fechas ISO 8601; un pickle ajeno no se abre</li>
+<li>Con pruebas sin red, una caída de la API no se confunde con un error suyo</li>
+</ul></div>
+        <div class="firma-cierre">Un dato que no sabe viajar no sale de su máquina. — Javier Mauricio Sierra</div>
+    </div>
+    <div class="pie"><span class="sello">Semana 2 · Serialización y el protocolo HTTP</span><span>Python para Desarrollo de APIs e IA · USTA</span><span class="num">44 / 44</span></div>
+</section>
+        </div>
+    </main>
+
+    <nav id="controles" aria-label="Navegación">
+        <span id="contador"></span>
+        <button class="btn-nav ant" id="btn-ant" aria-label="Anterior"><i aria-hidden="true" class="fas fa-chevron-left"></i> Anterior</button>
+        <button class="btn-nav sig" id="btn-sig" aria-label="Siguiente">Siguiente <i aria-hidden="true" class="fas fa-chevron-right"></i></button>
+    </nav>
+
+    <aside id="notas" aria-live="polite"></aside>
+    <div id="ir-a"></div>
+    <div id="negro"></div>
+
+    <div id="ayuda">
+        <div class="tarjeta-ayuda">
+            <h3>Atajos del teclado</h3>
+            <table>
+                <tr><td><kbd>→</kbd><kbd>Espacio</kbd><kbd>AvPág</kbd></td><td>Siguiente (y revela lo pendiente)</td></tr>
+                <tr><td><kbd>←</kbd><kbd>RePág</kbd></td><td>Anterior</td></tr>
+                <tr><td><kbd>Inicio</kbd><kbd>Fin</kbd></td><td>Primera · última</td></tr>
+                <tr><td><kbd>12</kbd><kbd>Enter</kbd></td><td>Ir a la diapositiva 12</td></tr>
+                <tr><td><kbd>M</kbd></td><td>Índice por secciones</td></tr>
+                <tr><td><kbd>N</kbd></td><td>Notas del presentador</td></tr>
+                <tr><td><kbd>P</kbd></td><td>Vista del presentador (otra ventana)</td></tr>
+                <tr><td><kbd>F</kbd></td><td>Pantalla completa</td></tr>
+                <tr><td><kbd>B</kbd><kbd>.</kbd></td><td>Pantalla en negro</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Cerrar paneles</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="panel-presentador">
+        <div class="barra">
+            <div><span id="p-contador"></span> · <span id="p-titulo"></span> <span id="p-ritmo" class="ritmo"></span></div>
+            <div class="reloj"><span id="p-cronometro">00:00</span><small id="p-hora"></small></div>
+        </div>
+        <div class="hueco" id="p-hueco"></div>
+        <div class="derecha">
+            <div>
+                <div class="etq">A continuación</div>
+                <div id="vista-siguiente"></div>
+            </div>
+            <div class="etq" style="margin-bottom:-8px">Notas</div>
+            <div id="notas-presentador" class="notas"></div>
+        </div>
+    </div>
+
+    <script id="datos-mazo" type="application/json">{"config": {"asignatura": "Python para Desarrollo de APIs e IA", "numero": "2", "titulo": "Serialización y el protocolo HTTP", "ra": "Interpretar peticiones HTTP y serializar objetos de Python a formatos estándar de intercambio.", "horas": 4, "stack": ["requests · JSON · requirements.txt"], "institucion": "Universidad Santo Tomás", "sigla": "USTA", "unidad": "Semana", "duracion": 90.0, "storageKey": "usta_2026i_apis_cap02"}, "diapos": [{"titulo": "Portada", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Hoja de ruta", "seccion": "", "k": -1, "notas": ""}, {"titulo": "El precio llega como texto. ¿Cómo lo convierte en un dato en el que pueda confiar?", "seccion": "", "k": -1, "notas": "<p>El caso de la semana: la Tasa Representativa del Mercado peso-dólar que publica la Superintendencia Financiera en datos.gov.co, con licencia CC BY-SA 4.0. Es el repositorio <code>trm-api<\/code>, que hoy hace su primera petición. Pedir respuestas rápidas, «lo convierto con float», y anotarlas: el cierre vuelve a ellas, porque float es apenas una parte.<\/p>\n<p>Transición: veamos primero cómo falla el clasificador de la semana 1.<\/p>"}, {"titulo": "La primera petición", "seccion": "La primera petición", "k": 0, "notas": "<p>Unos 16 minutos.<\/p>\n<p>Transición: con el clasificador de la semana 1 y la primera fila real.<\/p>"}, {"titulo": "El registro trae un precio positivo. ¿Qué responde el clasificador de la semana 1?", "seccion": "La primera petición", "k": 0, "notas": "<p>Recortado: faltan la docstring, los dos últimos casos y el resto de campos de la fila. Pedir que escriban la salida antes de revelar.<\/p>\n<p>Transición: ¿por qué un precio llega entre comillas?<\/p>"}, {"titulo": "El valor llega como texto por decisión de la plataforma, no por descuido", "seccion": "La primera petición", "k": 0, "notas": "<p>Insistir en que no es un error que se vaya a corregir: está documentado. Esa conversión es la sección de validación, más adelante.<\/p>\n<p>Transición: ahora sí, la petición completa.<\/p>"}, {"titulo": "Con requests, un diccionario de parámetros arma la URL", "seccion": "La primera petición", "k": 0, "notas": "<p>Recortado: falta el <code>import requests<\/code>; el archivo completo imprime además el Content-Type, la URL armada y la primera fila. Hacerlo en vivo si hay red y mostrar <code>respuesta.url<\/code>: se ven escapados los espacios, las comillas y el signo pesos.<\/p>\n<p>Transición: cuatro detalles de este bloque vuelven en todo el curso.<\/p>"}, {"titulo": "Cuatro detalles de esta petición vuelven en todo el curso", "seccion": "La primera petición", "k": 0, "notas": "<p><code>$where<\/code>, <code>$order<\/code> y <code>$limit<\/code> son parámetros de consulta de esta API, no de HTTP. <code>timeout<\/code> y <code>.json()<\/code> son de requests.<\/p>\n<p>Transición: nada de esto es propio de requests.<\/p>"}, {"titulo": "Sin Python es igual: una petición HTTP es texto que viaja", "seccion": "La primera petición", "k": 0, "notas": "<p>Las líneas con «&gt;» son la petición y las de «&lt;», la respuesta. Se acortaron la ruta, el encabezado de tipos y el contenido, y se quitó X-SODA2-Fields. El comando está en la sección 2; aquí se pidió solo el 4 de noviembre.<\/p>\n<p>Transición: las dos partes tienen la misma forma.<\/p>"}, {"titulo": "Petición y respuesta tienen la misma forma: primera línea, encabezados y contenido", "seccion": "La primera petición", "k": 0, "notas": "<p>Recorrer los números: línea de petición o de estado, encabezados «nombre: valor», y después de una línea vacía, el contenido. Detenerse en la contradicción: X-SODA2-Types declara valor como número y el contenido lo trae entre comillas. La figura interactiva «FiguraAnatomia» está en el material.<\/p>\n<p>Transición: ya sabemos leer la respuesta. ¿Cuántas filas trae un mes?<\/p>"}, {"titulo": "Noviembre devuelve 17 filas porque cada fila es un intervalo, no un día", "seccion": "La primera petición", "k": 0, "notas": "<p>Dibujar en el tablero una línea de tiempo con el intervalo del 31 al 3. No decir todavía cuántas filas devuelve el otro filtro: lo van a predecir.<\/p>\n<p>Transición: que lo predigan.<\/p>"}, {"titulo": "Si se filtra solo por vigenciadesde en noviembre, ¿cuántas filas llegan?", "seccion": "La primera petición", "k": 0, "notas": "<p>Es la pregunta E2 de la sección 2. Pedir voto a mano alzada antes de revelar. Después de revelar: filtrar solo por <code>vigenciadesde<\/code> deja sin la TRM que rigió del 1 al 3.<\/p>\n<p>Transición: hasta aquí todo salió con un 200. ¿Y cuando no?<\/p>"}, {"titulo": "Métodos y códigos de estado", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>Unos 17 minutos.<\/p>\n<p>Transición: primero, los verbos.<\/p>"}, {"titulo": "El método dice qué quiere hacer, y dos propiedades importan más que su nombre", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>Seguro: la semántica es de solo lectura; también lo son OPTIONS y TRACE. Idempotente: repetir la petición tiene el mismo efecto que hacerla una vez. Preguntar qué pasa si se envía dos veces el mismo POST y dos veces el mismo PUT.<\/p>\n<p>Transición: «seguro» se presta a una confusión.<\/p>"}, {"titulo": "Que GET sea «seguro» quiere decir solo lectura, no confidencial", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>Además, un GET no debería llevar contenido: no tiene semántica definida y algunos servidores rechazan la petición.<\/p>\n<p>Transición: eso es lo que usted envía. Ahora, lo que le contestan.<\/p>"}, {"titulo": "La primera cifra del código de estado dice la clase de respuesta", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>El 422 se ve en la semana 6. La distinción práctica: con un 4xx hay que corregir la petición; con un 5xx, esperar y reintentar.<\/p>\n<p>Transición: los errores no se estudian en abstracto; se provocan.<\/p>"}, {"titulo": "Cuatro peticiones mal hechas a propósito: ¿qué código devuelve cada una?", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>Ejecutado el 2026-12-03, según el material. Si hay red, correrlo en vivo después de que anoten los cuatro números. Sobre el 403: aquí el material lo lee como «se puede leer, no escribir»; el ejercicio E8, más adelante, muestra que el mensaje era «authentication_required». En pantalla solo está la lista; el archivo recorre las pruebas con <code>requests.request(metodo, url, params=params, timeout=10)<\/code> e imprime el código de cada una.<\/p>\n<p>Transición: faltan tres códigos que conviene reconocer.<\/p>"}, {"titulo": "Hay tres códigos más que conviene reconocer antes de encontrarlos", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>El cupo sin token es por dirección IP y compartido: conviene advertirlo antes de que alguien haga un ciclo de peticiones en clase.<\/p>\n<p>Transición: algunas API piden saber quién pregunta.<\/p>"}, {"titulo": "Las credenciales no van en la URL, y cada forma tiene sus condiciones", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>El prefijo «X-» es una costumbre vieja que la recomendación actual pide no usar en parámetros nuevos (Saint-Andre y otros, 2012, §3). Las claves de verdad llegan en la semana 8, con <code>.env<\/code>. La versión más nueva de esta API ya exige token o usuario; el curso usa <code>/resource/<\/code>, que hoy responde sin él.<\/p>\n<p>Transición: con credenciales, el código correcto no siempre es el que devuelve el servidor.<\/p>"}, {"titulo": "Un POST sin credenciales recibió un 403. Según RFC 9110, ¿qué código lo describe mejor?", "seccion": "Métodos y códigos de estado", "k": 1, "notas": "<p>Es la pregunta E8 de la sección 3. Cerrar la sección: el código le dice si debe corregir la petición, identificarse, esperar o no insistir.<\/p>\n<p>Transición: ya sabemos pedir y leer. Falta convertir el texto en datos.<\/p>"}, {"titulo": "Del texto a los tipos", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Unos 17 minutos. Es la sección que más pesa en el proyecto. Este es el archivo <code>src/fuente.py<\/code> de <code>trm-api<\/code> en la etiqueta <code>cap-02<\/code>.<\/p>\n<p>Transición: la función que habla con la API.<\/p>"}, {"titulo": "pedir_trm no esconde los errores: los deja subir", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Se quitaron la docstring y el comentario, y el <code>$where<\/code> se abrevió con «…»: es el mismo filtro de vigencia, armado con las fechas <code>desde<\/code> y <code>hasta<\/code>. <code>raise_for_status()<\/code> lanza una excepción con 4xx o 5xx.<\/p>\n<p>Transición: ¿qué pasa cuando alguien «protege» esa llamada?<\/p>"}, {"titulo": "La API respondió 503 y el informe mostró la TRM en cero. ¿Cuál es el fallo?", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Es el ejercicio «Diagnostica el cliente». Un 0 no es un dato faltante: es un dato falso. En un momento se ve lo que le hace a una media.<\/p>\n<p>Transición: antes, la segunda función: la que convierte cada fila.<\/p>"}, {"titulo": "a_registro convierte cada fila, o la rechaza diciendo por qué", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Lo que está en «…»: tomar <code>valor<\/code>, leer las dos fechas con <code>date.fromisoformat<\/code>, rechazar el campo que falta o la fecha mal escrita, y rechazar un valor que no sea texto ni número (un booleano tampoco). La función completa está en la sección 4. En la semana 4, Pydantic hará esto a partir de anotaciones de tipo.<\/p>\n<p>Transición: probémosla con filas malas.<\/p>"}, {"titulo": "Cada rechazo nombra el problema, y con datos colombianos el más visto es la coma decimal", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Se puede tapar la segunda columna y pedir el mensaje de cada caso. «3.235,59» usa coma decimal y punto de miles: es el que más se ve con datos colombianos, y <code>float()<\/code> no lo entiende.<\/p>\n<p>Transición: la misma trampa del cero aparece sin errores de red.<\/p>"}, {"titulo": "Sin fila propia no quiere decir sin TRM", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>La TRM de un sábado rige hasta el lunes o el martes, así que esos días no tienen fila propia. Se quitaron la lectura del archivo y los print. Pedir que estimen la media de cada serie.<\/p>\n<p>Transición: esto es lo que hacen catorce ceros.<\/p>"}, {"titulo": "Catorce ceros bajan la media de noviembre casi a la mitad", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>Cuando falta un dato, la marca honesta es None y una decisión explícita. Aquí la decisión correcta ni siquiera es imputar: es leer bien el intervalo de vigencia. Qué es una observación cuando la serie no es diaria es la pregunta del capítulo 7.<\/p>\n<p>Transición: ¿y cuántas observaciones hay en toda la serie?<\/p>"}, {"titulo": "Hay unos 12 780 días y la API da 8395 filas. ¿Qué dice la diferencia?", "seccion": "Del texto a los tipos", "k": 2, "notas": "<p>La consulta usa <code>$select<\/code> con count, min y max: la API agrega por usted. Antes de analizar una serie, pregunte cuántas filas tiene y desde cuándo.<\/p>\n<p>Transición: el registro ya tiene tipos. Hay que guardarlo.<\/p>"}, {"titulo": "JSON frente a pickle", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Unos 22 minutos: la sección más larga.<\/p>\n<p>Transición: qué es serializar.<\/p>"}, {"titulo": "Serializar es volver texto o bytes un objeto para que viaje", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Dejar la lista de tipos en el tablero: la pregunta siguiente se responde con ella.<\/p>\n<p>Transición: un diccionario de ida y vuelta.<\/p>"}, {"titulo": "Con d = {\"t\": (1, 2), 3: None}, ¿json.loads(json.dumps(d)) == d?", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Es la traza del material. Dar un minuto en parejas. La pista, si nadie la ve: fijarse en la tupla y en la clave numérica.<\/p>\n<p>Transición: con una fecha es peor, porque ni siquiera sale.<\/p>"}, {"titulo": "JSON pierde tres cosas en tres líneas: la fecha, la tupla y la clave", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Recortado: sin los import y sin el print del texto. La fecha no se pudo escribir, la tupla volvió como lista y la clave 7 volvió como \"7\", porque las claves de un objeto JSON siempre son cadenas.<\/p>\n<p>Transición: por eso las reglas se escriben explícitas.<\/p>"}, {"titulo": "Dos funciones explícitas escriben la fecha en ISO 8601 y la reconstruyen", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Se quitaron las docstrings y se compactó el final. Lo que se escribe de una forma se tiene que leer de la misma: son un par y se prueban juntas.<\/p>\n<p>Transición: el viaje completo en una figura.<\/p>"}, {"titulo": "Los tipos de Python solo existen en su programa: en el cable todo es texto", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Recorrer las cuatro cajas: texto que llega, diccionario donde el valor sigue siendo texto, registro con float y date, y otra vez texto al salir. El componente «FiguraViaje» del material lo muestra.<\/p>\n<p>Transición: la otra opción promete guardar la fecha sin pedir nada.<\/p>"}, {"titulo": "pickle guarda la fecha sin pedir nada, pero no guarda todo", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Escribe objetos de Python, no texto estándar. Desde Python 3.14 usa por defecto el protocolo 5, por eso los bytes empiezan así. Las funciones se guardan por su nombre completo, no por su código: quien las lea tiene que poder importar el mismo módulo, y una lambda no tiene nombre que guardar.<\/p>\n<p>Transición: lo que de verdad importa está al leer.<\/p>"}, {"titulo": "Nunca abra un pickle que no sea suyo: leerlo puede ejecutar código", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Lo segundo es de scikit-learn developers (s. f.), §11.5. Lo van a usar en la semana 13, con las dos precauciones. Ejemplo para decir en voz alta: un compañero le pasa modelo.pkl por correo; no lo abre si no confía en su origen.<\/p>\n<p>Transición: las dos, lado a lado.<\/p>"}, {"titulo": "JSON sirve para comunicarse; pickle, para guardar lo propio", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Leer la tabla por filas, rápido. Ahora un caso para decidir.<\/p>\n<p>Transición: llega un pedido de otro equipo.<\/p>"}, {"titulo": "Otro equipo, que trabaja en R, necesita la serie limpia de la TRM. ¿Cómo se la entrega?", "seccion": "JSON frente a pickle", "k": 3, "notas": "<p>Es la pregunta E8 de la sección 5.<\/p>\n<p>Transición: falta llevar todo esto a su proyecto y probarlo.<\/p>"}, {"titulo": "La fuente en su proyecto", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Unos 12 minutos y después la práctica guiada. Junta las secciones 6 y 7.<\/p>\n<p>Transición: primero, la dependencia nueva.<\/p>"}, {"titulo": "Esta semana entra requests, con su versión exacta", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Es el mismo requirements.txt de la semana 1. <code>types-requests<\/code> son las anotaciones de tipo que usa mypy. Fijar versiones supone que nadie cambia un paquete sin subir su número. Si pip se niega con «externally-managed-environment», no es una falla: es la PEP 668; active su <code>.venv<\/code> y reintente.<\/p>\n<p>Transición: con la dependencia instalada, arme el camino completo.<\/p>"}, {"titulo": "¿En qué orden va el camino de un dato desde la API hasta el texto JSON?", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Es el ejercicio de ordenar de la sección 6. Resume el programa de la clase en cinco líneas.<\/p>\n<p>Transición: ¿cómo probar eso si la API se cae?<\/p>"}, {"titulo": "Las pruebas cambian requests.get por una respuesta falsa", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Una prueba que llama a la API real falla cuando la API cae, tarda o cambia sus datos, y no se sabe si el error es propio. Se quitaron los import y el método json() de la clase. La otra prueba lee una muestra congelada, la respuesta real de noviembre sin cambios: 17 registros. La muestra es CC BY-SA 4.0 (Creative Commons, §3(a)): si la comparte, conserve el creador y el aviso de la licencia.<\/p>\n<p>Transición: ahora su turno.<\/p>"}, {"titulo": "El reto: la fuente de la TRM en su proyecto", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Su proyecto la necesita: la capa macroeconómica usa el dólar. Cómo saber que está bien: con el Wi-Fi apagado, <code>python -m pytest<\/code> pasa entero; una fila con «3.235,59» o sin valor da un ValueError que dice qué está mal; un 404 o 503 lanza error, no una lista vacía ni un 0; <code>mypy src<\/code> no encuentra errores. Si se atascan, comparar con la etiqueta <code>cap-02<\/code>, pero escribir su versión. En el trabajo autónomo: probar la conexión a la fuente de datos de su proyecto con una petición, y entregar la respuesta guardada en JSON y una tabla de sus campos con el tipo con que llegan (sección 1).<\/p>\n<p>Transición: volver a la pregunta del principio.<\/p>"}, {"titulo": "Lo que se lleva hoy", "seccion": "La fuente en su proyecto", "k": 4, "notas": "<p>Volver a lo que respondieron al principio: «con float» era solo una línea de la respuesta. Para confiar en el dato hay que pedir bien, leer el código de estado, validar y no inventar lo que falta. Puente a la semana 3: los registros sueltos se reunirán en <code>SerieTRM<\/code>, su primera clase.<\/p>"}], "secciones": [{"titulo": "La primera petición", "icono": "ArrowDownUp", "primera": 3, "diapos": [3, 4, 5, 6, 7, 8, 9, 10, 11]}, {"titulo": "Métodos y códigos de estado", "icono": "Layers", "primera": 12, "diapos": [12, 13, 14, 15, 16, 17, 18, 19]}, {"titulo": "Del texto a los tipos", "icono": "Binary", "primera": 20, "diapos": [20, 21, 22, 23, 24, 25, 26, 27]}, {"titulo": "JSON frente a pickle", "icono": "FileCode", "primera": 28, "diapos": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37]}, {"titulo": "La fuente en su proyecto", "icono": "Award", "primera": 38, "diapos": [38, 39, 40, 41, 42, 43]}], "iconos": {"BookOpen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/>\n                    <path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>\n                <\/svg>", "Binary": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"2\"/>\n                    <line x1=\"6\" y1=\"7\" x2=\"10\" y2=\"7\"/><line x1=\"8\" y1=\"5\" x2=\"8\" y2=\"9\"/>\n                    <line x1=\"14\" y1=\"7\" x2=\"18\" y2=\"7\"/>\n                    <line x1=\"6\" y1=\"13\" x2=\"10\" y2=\"13\"/><line x1=\"6\" y1=\"17\" x2=\"10\" y2=\"17\"/><line x1=\"14\" y1=\"17\" x2=\"18\" y2=\"17\"/>\n                    <line x1=\"14\" y1=\"13\" x2=\"18\" y2=\"13\"/><line x1=\"16\" y1=\"11\" x2=\"16\" y2=\"15\"/>\n                <\/svg>", "Cpu": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/>\n                    <rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/>\n                    <path d=\"M9 2v2\"/><path d=\"M15 2v2\"/><path d=\"M9 20v2\"/><path d=\"M15 20v2\"/>\n                    <path d=\"M2 9h2\"/><path d=\"M2 15h2\"/><path d=\"M20 9h2\"/><path d=\"M20 15h2\"/>\n                <\/svg>", "Calculator": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>\n                    <line x1=\"8\" y1=\"6\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"10\" x2=\"8\" y2=\"14\"/>\n                    <line x1=\"12\" y1=\"10\" x2=\"12\" y2=\"14\"/><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"14\"/>\n                    <line x1=\"8\" y1=\"18\" x2=\"16\" y2=\"18\"/>\n                <\/svg>", "Award": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <circle cx=\"12\" cy=\"8\" r=\"7\"/>\n                    <polyline points=\"8.21 13.89 7 23 12 20 17 23 15.79 13.88\"/>\n                <\/svg>", "ChevronLeft": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polyline points=\"15 18 9 12 15 6\"/>\n                <\/svg>", "ChevronRight": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polyline points=\"9 18 15 12 9 6\"/>\n                <\/svg>", "Workflow": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"3\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"15\" width=\"6\" height=\"6\" rx=\"1\"/>\n                    <path d=\"M9 6h3a3 3 0 0 1 3 3v6\"/><path d=\"M6 9v3a3 3 0 0 0 3 3h3\"/>\n                <\/svg>", "ArrowDownUp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <path d=\"M7 3v18\"/><polyline points=\"3 7 7 3 11 7\"/>\n                    <path d=\"M17 21V3\"/><polyline points=\"13 17 17 21 21 17\"/>\n                <\/svg>", "GitBranch": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <line x1=\"6\" y1=\"3\" x2=\"6\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/>\n                    <path d=\"M18 9a9 9 0 0 1-9 9\"/>\n                <\/svg>", "Repeat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polyline points=\"17 1 21 5 17 9\"/><path d=\"M3 11V9a4 4 0 0 1 4-4h14\"/>\n                    <polyline points=\"7 23 3 19 7 15\"/><path d=\"M21 13v2a4 4 0 0 1-4 4H3\"/>\n                <\/svg>", "FileCode": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/>\n                    <polyline points=\"10 12 8 14 10 16\"/><polyline points=\"14 12 16 14 14 16\"/>\n                <\/svg>", "Grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>\n                    <line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><line x1=\"3\" y1=\"15\" x2=\"21\" y2=\"15\"/>\n                    <line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/><line x1=\"15\" y1=\"3\" x2=\"15\" y2=\"21\"/>\n                <\/svg>", "FunctionSquare": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>\n                    <path d=\"M9 17c0-4 1-9 3-9\"/><line x1=\"8\" y1=\"12\" x2=\"14\" y2=\"12\"/>\n                <\/svg>", "Bug": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"8\" y=\"6\" width=\"8\" height=\"14\" rx=\"4\"/>\n                    <path d=\"M8 12H3\"/><path d=\"M21 12h-5\"/><path d=\"M8 17l-4 3\"/><path d=\"M16 17l4 3\"/>\n                    <path d=\"M8 8L5 5\"/><path d=\"M16 8l3-3\"/>\n                <\/svg>", "Table": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>\n                    <line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><line x1=\"10\" y1=\"9\" x2=\"10\" y2=\"21\"/>\n                <\/svg>", "Layers": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n                    <polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/>\n                <\/svg>"}, "graficas": {}}</script>
+
+    <script>
+    (() => {
+        'use strict';
+        const DATOS = JSON.parse(document.getElementById('datos-mazo').textContent);
+        const CFG = DATOS.config;
+        const params = new URLSearchParams(location.search);
+        const MODO_PRESENTADOR = params.has('presentador');
+        const MODO_REVISION = params.has('revisar');
+        const TODO_VISIBLE = params.has('todo');   // revela todos los pasos (capturas)
+        const CLAVE = (CFG.storageKey || 'lpcore') + '_diapositivas';
+
+        const mazo = document.getElementById('mazo');
+        const diapos = Array.from(mazo.querySelectorAll(':scope > .diapo'));
+        const N = diapos.length;
+        const $ = (id) => document.getElementById(id);
+
+        const leer = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+
+        /* ---------- Resaltado de código, como `resaltar` de LP-CORE ------- */
+        // Sin cdnjs (sin red, o bloqueado), `window.Prism` es solo el `{ manual: true }`
+        // de la cabecera, sin gramáticas: el código sale sin color y el visor arranca igual.
+        const hayPrism = !!(window.Prism && Prism.languages);
+        // El pseudocódigo de Lógica de Programación Financiera: la misma gramática
+        // que registra el capítulo (Prism no la trae).
+        if (hayPrism && !Prism.languages.pseudo) {
+            Prism.languages.pseudo = {
+                'comment': { pattern: /\/\/.*/, greedy: true },
+                'string': { pattern: /"(?:[^"\\\n]|\\.)*"/, greedy: true },
+                'keyword': /\b(?:FinSi|FinMientras|FinPara|FinSegun|FinFuncion|FinProcedimiento|FinRepita|Inicio|Fin|Si|Entonces|SinoSi|Sino|Segun|Caso|DeOtroModo|Mientras|Hacer|Para|Repita|Hasta|Con|Paso|Leer|Escribir|Funcion|Procedimiento|Retornar|Llamar)\b/,
+                'builtin': /\b(?:Entero|Real|Cadena|Caracter|Logico|Arreglo|Matriz|Constante|Verdadero|Falso)\b/,
+                'function': /\b(?:Y|O|NO|MOD|DIV|abs|raiz|redondear|potencia|longitud)\b/,
+                'number': /\b\d+(?:\.\d+)?\b/,
+                'operator': /<-|←|>=|<=|<>|[+\-*\/=<>]/,
+                'punctuation': /[(),;\[\]]/,
+            };
+        }
+        const GRAMATICA = { pseudo: 'pseudo', pseudocodigo: 'pseudo', python: 'python', py: 'python', shell: 'bash', bash: 'bash', sh: 'bash', docker: 'docker', dockerfile: 'docker', yaml: 'yaml', yml: 'yaml', sql: 'sql', toml: 'toml', json: 'json', r: 'r', vba: 'visual-basic', js: 'javascript', javascript: 'javascript' };
+        const PREFIJO_SALIDA = { python: '#>', py: '#>', r: '#>', shell: '#>', bash: '#>', vba: "'>", pseudo: '//>', pseudocodigo: '//>' };
+        const escaparHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        const resaltarBloques = () => {
+            document.querySelectorAll('.codigo').forEach((bloque) => {
+                const code = bloque.querySelector('pre code');
+                if (!code || code.dataset.hecho) return;
+                const fuente = code.textContent;
+                bloque._fuente = fuente;
+                const lang = bloque.dataset.lang || 'text';
+                const nombre = GRAMATICA[lang];
+                const gram = nombre && hayPrism && Prism.languages[nombre];
+                let html = gram ? Prism.highlight(fuente, gram, nombre) : escaparHtml(fuente);
+                const pref = PREFIJO_SALIDA[lang];
+                const foco = new Set((bloque.dataset.foco || '').split(',').filter(Boolean).flatMap((r) => {
+                    const [a, b] = r.split('-').map(Number);
+                    return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i);
+                }));
+                // Un token de varias líneas (una cadena """…""", un comentario /* … */) llega como un
+                // solo <span>: se cierra al final de cada línea y se reabre en la siguiente, para que
+                // cada .linea quede bien anidada.
+                let abiertas = [];
+                html = html.split('\n').map((linea) => {
+                    const prefijo = abiertas.join('');
+                    for (const m of linea.matchAll(/<(\/?)span\b[^>]*>/g)) {
+                        if (m[1]) abiertas.pop(); else abiertas.push(m[0]);
+                    }
+                    return prefijo + linea + '</span>'.repeat(abiertas.length);
+                }).map((linea, i) => {
+                    const plano = linea.replace(/<[^>]*>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').trimStart();
+                    const clases = ['linea'];
+                    if (pref && plano.startsWith(pref)) clases.push('lp-salida');
+                    if (foco.has(i + 1)) clases.push('foco');
+                    return `<span class="${clases.join(' ')}">${linea}${plano ? '' : ' '}</span>`;
+                }).join('\n');
+                code.innerHTML = html;
+                code.dataset.hecho = '1';
+                if (foco.size) bloque.classList.add('con-foco');
+            });
+        };
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-copiar');
+            if (!btn) return;
+            const bloque = btn.closest('.codigo');
+            const texto = bloque._fuente ?? bloque.querySelector('code').textContent;
+            navigator.clipboard.writeText(texto).then(() => {
+                btn.classList.add('copiado');
+                btn.innerHTML = '<i aria-hidden="true" class="fas fa-check"></i> Copiado';
+                setTimeout(() => { btn.classList.remove('copiado'); btn.innerHTML = '<i aria-hidden="true" class="fas fa-copy"></i> Copiar'; }, 2000);
+            }).catch(() => { });
+        });
+
+        /* ---------- Gráficas de Plotly (solo si el mazo trae alguna) ---------- */
+        const dibujarGraficas = () => {
+            const nodos = document.querySelectorAll('.grafica[data-fuente]');
+            if (!nodos.length || !window.Plotly) return;
+            nodos.forEach((el) => {
+                if (el.dataset.hecha) return;
+                const g = DATOS.graficas[el.dataset.fuente];
+                if (!g) return;
+                const layout = Object.assign({}, g.layout || {}, {
+                    autosize: true,
+                    font: Object.assign({ size: 14, color: '#1E293B' }, (g.layout || {}).font || {}, { family: getComputedStyle(document.documentElement).getPropertyValue('--fuente').trim() || 'Montserrat, sans-serif' }),
+                    paper_bgcolor: 'rgba(0,0,0,0)',
+                });
+                delete layout.width; delete layout.height;
+                // Con la tipografía del curso las etiquetas miden otra cosa que
+                // en el material: que cada eje reserve su propio margen.
+                Object.keys(layout).filter((k) => /^[xy]axis\d*$/.test(k)).forEach((k) => {
+                    layout[k] = Object.assign({}, layout[k], { automargin: true });
+                });
+                Plotly.newPlot(el, g.data, layout, { displayModeBar: false, responsive: true });
+                el.dataset.hecha = '1';
+            });
+        };
+
+        /* ---------- Ajuste: lo que no cabe se encoge, hasta un límite ---------- */
+        const K_MIN = 0.7;
+        const desborda = (d) => {
+            const c = d.querySelector('.cuerpo');
+            if (!c) return false;
+            if (c.scrollHeight > c.clientHeight + 2) return true;
+            if (Array.from(c.querySelectorAll('pre')).some((el) => el.scrollHeight > el.clientHeight + 2)) return true;
+            if (Array.from(c.querySelectorAll('pre, table, .tarjetas, .flujo, .columnas')).some((el) => el.scrollWidth > el.clientWidth + 2)) return true;
+            // Una fórmula, una imagen o un diagrama más anchos que su columna no
+            // agrandan la rejilla: invaden la columna de al lado. Se mide contra
+            // la caja que los contiene.
+            return Array.from(c.querySelectorAll('mjx-container, img, svg, .grafica')).some((el) => {
+                if (el.closest('.codigo')) return false;
+                if (el.tagName.toLowerCase() === 'svg' && el.parentElement && el.parentElement.closest('mjx-container, .grafica, svg')) return false;
+                const marco = el.closest('.columnas > *, .tarjeta, .caja, td, th') || c;
+                const m = marco.getBoundingClientRect();
+                // MathJax deja el contenedor del ancho de la columna y desborda por dentro.
+                const r = (el.querySelector(':scope > svg, :scope > mjx-math') || el).getBoundingClientRect();
+                return r.width > 0 && (r.right > m.right + 2 || r.left < m.left - 2);
+            });
+        };
+
+        /* Lo que queda corto crece. Tres viñetas a 23 px en una lámina de 720
+           dejan media pantalla vacía y un texto que no se lee desde el fondo:
+           si el cuerpo ocupa menos de `LLENO` (el 80 %) de su alto, se agranda de 4 en 4 %
+           hasta ocuparlo, hasta `K_MAX` o hasta que algo desborde (a lo ancho
+           también: un bloque de código no crece más allá de su columna). No
+           crecen las diapositivas con `escala=` o `.denso` (lo pidió la fuente),
+           ni las que no tienen cabecera corriente (idea, gancho, dato), ni
+           `.plena`, que ya reparte su alto. */
+        const K_MAX = 1.24;
+        const LLENO = 0.8;
+        const puedeCrecer = (d) => !d.dataset.k && !d.classList.contains('denso') && !d.classList.contains('plena')
+            && !!d.querySelector(':scope > .marco > .cabecera') && !!d.querySelector(':scope > .marco > .cuerpo');
+        const ocupacion = (d) => {
+            const c = d.querySelector(':scope > .marco > .cuerpo');
+            const hijos = Array.from(c.children).filter((el) => el.offsetHeight > 0);
+            if (!hijos.length) return 1;
+            const caja = c.getBoundingClientRect();
+            const arriba = Math.min(...hijos.map((el) => el.getBoundingClientRect().top));
+            const abajo = Math.max(...hijos.map((el) => el.getBoundingClientRect().bottom));
+            return caja.height > 0 ? (abajo - arriba) / caja.height : 1;
+        };
+
+        const ajustar = () => {
+            const informe = [];
+            diapos.forEach((d, i) => {
+                d.querySelectorAll(':scope > .aviso-revision').forEach((a) => a.remove());
+                let k = parseFloat(d.dataset.k || '1');
+                d.style.setProperty('--k', k);
+                while (desborda(d) && k > K_MIN + 1e-6) {
+                    k = Math.max(K_MIN, +(k - 0.03).toFixed(3));
+                    d.style.setProperty('--k', k);
+                }
+                if (k === 1 && puedeCrecer(d) && !desborda(d)) {
+                    while (k < K_MAX - 1e-6 && ocupacion(d) < LLENO) {
+                        const previo = k;
+                        k = Math.min(K_MAX, +(k + 0.04).toFixed(3));
+                        d.style.setProperty('--k', k);
+                        if (desborda(d)) { k = previo; d.style.setProperty('--k', k); break; }
+                    }
+                }
+                d.dataset.escala = k;
+                const sigue = desborda(d);
+                if (sigue || k < 0.88) informe.push({ n: i + 1, titulo: DATOS.diapos[i].titulo, escala: k, desborda: sigue });
+                if (MODO_REVISION && (sigue || k < 0.88)) {
+                    const a = document.createElement('div');
+                    a.className = 'aviso-revision';
+                    a.textContent = sigue ? 'NO CABE' : `encogida a ${Math.round(k * 100)} %`;
+                    d.appendChild(a);
+                }
+            });
+            return informe;
+        };
+
+        /* ---------- Escala del lienzo ---------- */
+        const escalar = () => {
+            if (MODO_PRESENTADOR) return escalarPresentador();
+            const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+            mazo.style.transform = `translate(-50%, -50%) scale(${s})`;
+        };
+
+        /* ---------- Estado ---------- */
+        const inicial = () => {
+            const h = parseInt(location.hash.replace('#', ''), 10);
+            if (Number.isInteger(h) && h >= 1 && h <= N) return h - 1;
+            const g = parseInt(leer(CLAVE), 10);
+            return Number.isInteger(g) && g >= 0 && g < N ? g : 0;
+        };
+
+        let actual = -1;
+        let paso = 0;
+        const pasosDe = (i) => Array.from(diapos[i].querySelectorAll('.paso'));
+
+        const canal = ('BroadcastChannel' in window) ? new BroadcastChannel('diapositivas-' + CLAVE) : null;
+        let silencio = false;
+
+        const mostrar = (i, p = 0, emitir = true) => {
+            i = Math.max(0, Math.min(N - 1, i));
+            if (i !== actual) {
+                diapos.forEach((d, j) => d.classList.toggle('activa', j === i));
+                actual = i;
+            }
+            const pasos = pasosDe(i);
+            paso = (p < 0 || TODO_VISIBLE) ? pasos.length : Math.min(p, pasos.length);
+            pasos.forEach((el, j) => el.classList.toggle('visto', j < paso));
+            const meta = DATOS.diapos[i];
+            $('progreso').firstElementChild.style.width = `${((i + 1) / N) * 100}%`;
+            $('contador').innerHTML = `${i + 1} / ${N}${meta.seccion ? ` <span>· ${meta.seccion}</span>` : ''}`;
+            $('btn-ant').disabled = i === 0 && paso === 0;
+            $('btn-sig').disabled = i === N - 1 && paso >= pasos.length;
+            $('notas').innerHTML = `<div class="etq-notas">Notas · ${i + 1}. ${meta.titulo || ''}</div>` + (meta.notas || '<p class="notas-vacias">Esta diapositiva no tiene notas.</p>');
+            if (!MODO_PRESENTADOR) {
+                if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+                guardar(CLAVE, String(i));
+            }
+            pintarIndice();
+            if (MODO_PRESENTADOR) pintarPresentador();
+            if (emitir && canal && !silencio) canal.postMessage({ tipo: 'ir', i, paso });
+        };
+
+        const siguiente = () => {
+            const pasos = pasosDe(actual);
+            if (paso < pasos.length) return mostrar(actual, paso + 1);
+            if (actual < N - 1) mostrar(actual + 1, 0);
+        };
+
+        const anterior = () => {
+            if (paso > 0) return mostrar(actual, paso - 1);
+            if (actual > 0) mostrar(actual - 1, -1);
+        };
+
+        if (canal) {
+            canal.onmessage = (e) => {
+                const m = e.data || {};
+                silencio = true;
+                if (m.tipo === 'ir') mostrar(m.i, m.paso, false);
+                if (m.tipo === 'sig') siguiente();
+                if (m.tipo === 'ant') anterior();
+                silencio = false;
+                if ((m.tipo === 'sig' || m.tipo === 'ant') && canal) canal.postMessage({ tipo: 'ir', i: actual, paso });
+            };
+        }
+
+        /* ---------- Índice: la barra lateral del material ---------- */
+        const iconoSvg = (nombre) => (nombre && nombre.startsWith('fa-')) ? `<i aria-hidden="true" class="fas ${nombre}"></i>`
+            : (DATOS.iconos[nombre] || DATOS.iconos.BookOpen || '<i aria-hidden="true" class="fas fa-book-open"></i>');
+
+        const construirIndice = () => {
+            const ind = $('indice');
+            const secciones = DATOS.secciones;
+            let html = `<div class="cab">
+                <div class="institucion" style="font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">${CFG.institucion || ''}</div>
+                <div style="font-size:18px;font-weight:700;margin-top:4px;line-height:1.25">${CFG.asignatura || ''}</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:5px">${CFG.unidad || 'Semana'} ${CFG.numero || ''} · <span style="color:var(--secondary);font-weight:600">${CFG.titulo || ''}</span></div>
+            </div><nav>`;
+            html += `<button class="item-seccion" data-ir="0">${iconoSvg('BookOpen')}<span>Portada</span></button>`;
+            secciones.forEach((s, k) => {
+                html += `<button class="item-seccion" data-seccion="${k}" data-ir="${s.primera}">${iconoSvg(s.icono)}<span>${s.titulo}</span></button>`;
+                html += `<div class="sub" data-sub="${k}">` + s.diapos.map((j) => `<button data-ir="${j}">${j + 1}. ${DATOS.diapos[j].titulo || '—'}</button>`).join('') + `</div>`;
+            });
+            html += `</nav><div class="pie-indice"><p style="margin:0">${CFG.ra || ''}${CFG.horas ? ' · ' + CFG.horas + ' horas' : ''}</p><p style="margin:4px 0 0">${Array.isArray(CFG.stack) ? CFG.stack.join(' · ') : (CFG.stack || '')}</p></div>`;
+            ind.innerHTML = html;
+            // Muescas de sección en la barra de progreso (no en la del presentador, que no la muestra)
+            const barra = $('progreso');
+            secciones.forEach((s) => {
+                if (s.primera <= 0 || N < 2) return;
+                const m = document.createElement('span');
+                m.className = 'muesca';
+                m.style.left = `calc(${(s.primera / N) * 100}% - 1px)`;
+                barra.appendChild(m);
+            });
+            ind.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-ir]');
+                if (!b) return;
+                mostrar(parseInt(b.dataset.ir, 10), 0);
+                document.body.classList.remove('con-indice');
+            });
+        };
+
+        const pintarIndice = () => {
+            const k = DATOS.diapos[actual].k;
+            document.querySelectorAll('#indice [data-seccion]').forEach((b) => b.classList.toggle('actual', +b.dataset.seccion === k));
+            document.querySelectorAll('#indice [data-sub]').forEach((s) => { s.style.display = +s.dataset.sub === k ? '' : 'none'; });
+            document.querySelectorAll('#indice .sub button').forEach((b) => b.classList.toggle('actual', +b.dataset.ir === actual));
+            const portada = document.querySelector('#indice [data-ir="0"].item-seccion');
+            if (portada) portada.classList.toggle('actual', k === -1);
+        };
+
+        /* ---------- Vista del presentador ---------- */
+        const t0 = Date.now();
+        const escalarPresentador = () => {
+            const hueco = $('p-hueco').getBoundingClientRect();
+            const s = Math.min(hueco.width / 1280, hueco.height / 720);
+            mazo.style.transform = `translate(-50%, -50%) scale(${s})`;
+            mazo.style.left = `${hueco.left + hueco.width / 2}px`;
+            mazo.style.top = `${hueco.top + hueco.height / 2}px`;
+            const vs = $('vista-siguiente');
+            const d = vs.firstElementChild;
+            if (d) d.style.transform = `scale(${vs.clientWidth / 1280})`;
+        };
+
+        const pintarPresentador = () => {
+            const meta = DATOS.diapos[actual];
+            $('p-contador').textContent = `${actual + 1} / ${N}`;
+            $('p-titulo').textContent = meta.titulo || '';
+            $('notas-presentador').innerHTML = meta.notas || '<p class="notas-vacias">Sin notas.</p>';
+            const vs = $('vista-siguiente');
+            vs.innerHTML = '';
+            const pasos = pasosDe(actual);
+            const fuente = paso < pasos.length ? diapos[actual] : diapos[actual + 1];
+            if (fuente) {
+                const copia = fuente.cloneNode(true);
+                copia.classList.add('activa');
+                copia.querySelectorAll('.grafica').forEach((g) => { g.innerHTML = ''; });
+                vs.appendChild(copia);
+            } else {
+                vs.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#64748B;font-weight:600">Fin de la presentación</div>';
+            }
+            escalarPresentador();
+        };
+
+        /* Con `duracion:` en la fuente, el presentador ve si va al ritmo: la
+           lámina en la que debería ir a esta hora, repartiendo el tiempo por
+           igual, frente a la que tiene delante. Dos de margen no son retraso. */
+        const DURACION = parseFloat(CFG.duracion) || 0;
+        const pintarRitmo = () => {
+            const el = $('p-ritmo');
+            if (!el || !DURACION) return;
+            const min = (Date.now() - t0) / 60000;
+            const prevista = Math.min(N, Math.max(1, Math.round((min / DURACION) * N)));
+            const dif = (actual + 1) - prevista;
+            el.textContent = min > DURACION ? `tiempo cumplido (${DURACION} min)`
+                : Math.abs(dif) <= 2 ? `al ritmo · ${DURACION} min`
+                : dif > 0 ? `${dif} láminas por delante` : `${-dif} láminas por detrás`;
+            el.className = 'ritmo' + (min > DURACION || dif < -2 ? ' atras' : '');
+        };
+
+        if (MODO_PRESENTADOR) {
+            document.body.classList.add('presentador');
+            setInterval(() => {
+                const s = Math.floor((Date.now() - t0) / 1000);
+                $('p-cronometro').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+                $('p-hora').textContent = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+                pintarRitmo();
+            }, 1000);
+            mazo.style.boxShadow = 'none';
+            mazo.style.borderRadius = '10px';
+        }
+
+        /* ---------- Teclado, ratón y tacto ---------- */
+        let numero = '';
+        let tNumero = null;
+        const irA = $('ir-a');
+
+        const alternar = (clase, forzar) => {
+            const r = document.body.classList.toggle(clase, forzar);
+            const abierto = document.body.classList.contains('con-indice');
+            $('btn-menu').innerHTML = `<i aria-hidden="true" class="fas ${abierto ? 'fa-times' : 'fa-bars'}"></i>`;
+            $('btn-menu').title = abierto ? 'Ocultar el índice (M)' : 'Índice (M)';
+            return r;
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            const t = e.key;
+            // Enter o Espacio sobre un enlace o botón enfocado lo activan: no pasan diapositiva
+            if ((t === 'Enter' || t === ' ') && !numero && e.target.closest && e.target.closest('a[href], button')) return;
+            if (/^[0-9]$/.test(t)) {
+                numero += t;
+                irA.textContent = `Ir a ${numero}`;
+                irA.style.display = 'block';
+                clearTimeout(tNumero);
+                tNumero = setTimeout(() => { numero = ''; irA.style.display = 'none'; }, 2500);
+                return;
+            }
+            if (t === 'Enter' && numero) {
+                mostrar(parseInt(numero, 10) - 1, 0);
+                numero = ''; irA.style.display = 'none';
+                e.preventDefault();
+                return;
+            }
+            switch (t) {
+                case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+                    e.preventDefault(); siguiente(); break;
+                case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+                    e.preventDefault(); anterior(); break;
+                case 'Home': e.preventDefault(); mostrar(0, 0); break;
+                case 'End': e.preventDefault(); mostrar(N - 1, 0); break;
+                case 'm': case 'M': alternar('con-indice'); break;
+                case 'n': case 'N': alternar('con-notas'); break;
+                case 'b': case 'B': case '.': alternar('en-negro'); break;
+                case '?': case 'h': case 'H': alternar('con-ayuda'); break;
+                case 'f': case 'F':
+                    if (document.fullscreenElement) document.exitFullscreen();
+                    else document.documentElement.requestFullscreen().catch(() => { });
+                    break;
+                case 'p': case 'P':
+                    if (!MODO_PRESENTADOR) {
+                        const u = new URL(location.href);
+                        u.searchParams.set('presentador', '1');
+                        u.hash = '#' + (actual + 1);
+                        window.open(u.toString(), 'presentador-' + CLAVE, 'width=1280,height=760');
+                    }
+                    break;
+                case 'Escape':
+                    ['con-notas', 'con-ayuda', 'en-negro'].forEach((c) => document.body.classList.remove(c));
+                    alternar('con-indice', false);
+                    break;
+            }
+        });
+
+        $('btn-sig').addEventListener('click', siguiente);
+        $('btn-ant').addEventListener('click', anterior);
+        $('btn-menu').addEventListener('click', () => alternar('con-indice'));
+        $('velo').addEventListener('click', () => alternar('con-indice', false));
+        $('ayuda').addEventListener('click', () => alternar('con-ayuda', false));
+        $('negro').addEventListener('click', () => alternar('en-negro', false));
+
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('.enlace-material');
+            if (!a) return;
+            // El material guarda la lección abierta en su `storageKey`: se deja
+            // apuntando a la sección y se abre. Así el enlace aterriza en ella.
+            if (a.dataset.indice && CFG.storageKey) guardar(CFG.storageKey, a.dataset.indice);
+        });
+
+        let tQuieto = null;
+        const despertar = () => {
+            document.body.classList.remove('quieto');
+            clearTimeout(tQuieto);
+            tQuieto = setTimeout(() => {
+                if (!document.body.classList.contains('con-indice')) document.body.classList.add('quieto');
+            }, 2800);
+        };
+        document.addEventListener('mousemove', despertar);
+        document.addEventListener('mousedown', despertar);
+
+        let x0 = null;
+        document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) (dx < 0 ? siguiente : anterior)();
+            x0 = null;
+        });
+
+        window.addEventListener('resize', escalar);
+        window.addEventListener('hashchange', () => {
+            const h = parseInt(location.hash.replace('#', ''), 10);
+            if (Number.isInteger(h) && h - 1 !== actual) mostrar(h - 1, 0);
+        });
+
+        /* ---------- Arranque ---------- */
+        if (MODO_REVISION) document.body.classList.add('revision');
+        construirIndice();
+        resaltarBloques();
+        escalar();
+        mostrar(inicial(), 0, false);
+        despertar();
+
+        // Se mide cuando todo tiene ya su tamaño final. MathJax llega `async`:
+        // aquí casi nunca ha cargado, y con las fuentes en caché `fonts.ready`
+        // se resolvía antes que él, así que las fórmulas se medían como una
+        // línea de TeX sin componer y el texto de debajo se salía al
+        // componerlas. En Chrome sin ventana, con las fuentes por descargar,
+        // salía bien por casualidad: `revisar.py` no lo veía. El `load` de la
+        // ventana espera al guion de MathJax (llegue o falle) y a las imágenes;
+        // después se espera a que MathJax componga.
+        const cargada = new Promise((r) => {
+            if (document.readyState === 'complete') r();
+            else window.addEventListener('load', r, { once: true });
+        });
+        const listo = cargada.then(() => Promise.all([
+            document.fonts ? document.fonts.ready : null,
+            window.MathJax && MathJax.startup ? MathJax.startup.promise.then(() => MathJax.typesetPromise ? MathJax.typesetPromise() : null).catch(() => { }) : null,
+        ]));
+        // Si algo tarda más que el plazo, se ajusta con lo que haya y se
+        // vuelve a ajustar al terminar; mientras tanto el informe es provisional.
+        const PLAZO_CARGA = 5000;
+        let completo = false;
+        const ajustarYInformar = () => {
+            dibujarGraficas();
+            const informe = ajustar();
+            if (window.Plotly) document.querySelectorAll('.grafica[data-hecha]').forEach((g) => { try { Plotly.Plots.resize(g); } catch (e) { } });
+            if (MODO_PRESENTADOR) pintarPresentador();
+            let pre = $('informe-revision');
+            if (!pre) {
+                pre = document.createElement('pre');
+                pre.id = 'informe-revision';
+                pre.hidden = true;
+                document.body.appendChild(pre);
+            }
+            pre.textContent = JSON.stringify(Object.assign({ total: N, avisos: informe }, completo ? {} : { provisional: true }));
+            if (MODO_REVISION) console.log('[revisión]', JSON.stringify(informe));
+        };
+        const plazo = setTimeout(ajustarYInformar, PLAZO_CARGA);
+        listo.then(() => {
+            clearTimeout(plazo);
+            completo = true;
+            ajustarYInformar();
+        });
+    })();
+    </script>
+</body>
+
+</html>
