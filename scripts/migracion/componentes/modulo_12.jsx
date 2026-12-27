@@ -818,11 +818,11 @@ const FallasSection = () => (
             lineaCorrecta={7}
             tipos={[
                 'Red: el servicio escucha en un puerto distinto del que Render espera.',
-                'Código: src/ tiene un error que la suite no detectó.',
                 'Configuración: una variable tiene un valor que no se admite.',
+                'Código: src/ tiene un error que la suite no detectó.',
                 'Datos: la migración no encontró la base de PostgreSQL.',
             ]}
-            tipoCorrecto={2}
+            tipoCorrecto={1}
             consecuencias={[
                 'La URL respondió 502 hasta que se corrigió la variable.',
                 'La URL siguió respondiendo, con la versión anterior.',

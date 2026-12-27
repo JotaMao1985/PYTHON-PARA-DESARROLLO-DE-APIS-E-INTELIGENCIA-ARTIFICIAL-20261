@@ -564,12 +564,12 @@ const ValidacionSection = () => (
             ]}
             lineaCorrecta={6}
             tipos={[
-                'Error de sintaxis: falta un except con nombre.',
                 'Error de lógica: un fallo se disfraza de dato.',
+                'Error de sintaxis: falta un except con nombre.',
                 'Error de tipo: float no acepta texto.',
                 'Error de red: falta el timeout.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={0}
             consecuencias={[
                 'El programa se detiene y el informe no se genera.',
                 'La API bloquea las peticiones siguientes.',
@@ -698,7 +698,7 @@ types-requests==2.33.0.20261030`} />
         </Box>
         <OrdenaPasos
             titulo="Ordena el camino de un dato"
-            enunciado="De la API a un archivo que guardas: ordena lo que hace tu programa."
+            enunciado="De la API al texto que vas a guardar: ordena lo que hace tu programa."
             lang="python"
             pasos={[
                 'respuesta = requests.get(URL, params=params, timeout=10)',

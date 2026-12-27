@@ -3627,12 +3627,12 @@ uvicorn app.main:app --reload`} />
                     ]}
                     lineaCorrecta={5}
                     tipos={[
-                        'Error de sintaxis: al archivo le falta un delimitador o una palabra clave.',
                         'Error de nombre: la aplicación no se llama como el comando lo espera.',
+                        'Error de sintaxis: al archivo le falta un delimitador o una palabra clave.',
                         'Error de importación: FastAPI no está instalado en el entorno activo.',
                         'Error de ruta: el decorador registra un camino que nadie va a pedir.',
                     ]}
-                    tipoCorrecto={1}
+                    tipoCorrecto={0}
                     explicacion={<>La línea 5 llama <code>api</code> a la aplicación, y lo que va a la derecha de los dos puntos en <code>main:app</code> es el nombre exacto de la variable que uvicorn busca. Fíjate en cuál de los dos mensajes salió: <code>Could not import module</code> significa que ni siquiera encontró el archivo; <code>Attribute "app" not found</code> significa que lo importó bien y lo que falta está adentro. La línea 8 también cambia si renombras la variable, pero no es la causa.</>}
                     impacto={<>Hay dos arreglos igual de válidos: renombrar la variable a <code>app</code> o escribir <code>uvicorn main:api --reload</code>. En este curso se arregla por el lado de la variable, porque la semilla del taller y el Dockerfile de la semana 11 dan por hecho que se llama <code>app</code>. Cuando el comando lo escribe otro, el que se adapta es tu archivo.</>}
                 />
@@ -3711,9 +3711,9 @@ uvicorn app.main:app --reload`} />
                     pregunta={<>Sin el <code>if len(serie) &lt; 2</code>, <code>/trm/rendimientos</code> con un rango de una sola observación devolvería <code>[]</code> con un 200. ¿Por qué <code>trm-api</code> prefiere el 422?</>}
                     opciones={[
                         { texto: 'Porque FastAPI no puede convertir una lista vacía a JSON', correcta: false },
-                        { texto: 'Porque una lista vacía se confunde con una serie sin datos', correcta: true, justificacion: 'Con un 200 y [], quien llama no distingue entre «no hubo cotizaciones» y «pediste un rango que no alcanza para calcular». El 422 dice que la petición se entendió pero no se puede procesar, y el detail explica por qué y con qué dato. Es una decisión de diseño: documéntala en el contrato.' },
                         { texto: 'Porque el 200 solo se usa cuando la lista trae dos o más datos', correcta: false },
                         { texto: 'Porque así el cliente puede volver a intentar la misma petición', correcta: false },
+                        { texto: 'Porque una lista vacía se confunde con una serie sin datos', correcta: true, justificacion: 'Con un 200 y [], quien llama no distingue entre «no hubo cotizaciones» y «pediste un rango que no alcanza para calcular». El 422 dice que la petición se entendió pero no se puede procesar, y el detail explica por qué y con qué dato. Es una decisión de diseño: documéntala en el contrato.' },
                     ]}
                 /></Ejercicio>
 
@@ -3745,8 +3745,8 @@ uvicorn app.main:app --reload`} />
                 <Ejercicio tipo="E2"><MCQ
                     pregunta={<>Antes de abrir la salida: ¿qué responde la versión en Flask a <code>/trm?desde=14/11/2026&amp;hasta=2026-11-20</code>?</>}
                     opciones={[
-                        { texto: '200 con desde en None, porque la ruta no revisa nada', correcta: false },
                         { texto: '400 con «faltan desde o hasta», aunque desde sí llegó', correcta: true, justificacion: 'date.fromisoformat("14/11/2026") lanza ValueError, y get devuelve el valor por defecto, None. La ruta cree que desde no llegó y responde «faltan desde o hasta»: el motivo real, la fecha en otro formato, se perdió por el camino.' },
+                        { texto: '200 con desde en None, porque la ruta no revisa nada', correcta: false },
                         { texto: '422 con un error date_from_datetime_parsing en desde', correcta: false },
                         { texto: '500 porque date.fromisoformat lanza un ValueError sin capturar', correcta: false },
                     ]}
@@ -3817,11 +3817,11 @@ uvicorn app.main:app --reload`} />
                     lineaCorrecta={8}
                     tipos={[
                         'Error de sintaxis: dentro de async def, requests.get solo se puede llamar con await.',
-                        'Error de concurrencia: una espera bloqueante dentro de async def detiene el bucle.',
                         'Error de red: a la petición le falta un encabezado que datos.gov.co exige.',
                         'Error de tipo: la ruta devuelve un diccionario y FastAPI espera un modelo.',
+                        'Error de concurrencia: una espera bloqueante dentro de async def detiene el bucle.',
                     ]}
-                    tipoCorrecto={1}
+                    tipoCorrecto={3}
                     consecuencias={[
                         'La ruta responde 500 siempre, porque requests no funciona dentro de async def.',
                         'Mientras una petición espera la fuente, las demás quedan en fila, también /health.',
@@ -3881,8 +3881,8 @@ uvicorn app.main:app --reload`} />
                     pregunta="En la figura 2, con gunicorn y cuatro workers, la última petición termina a los 1,5 s. ¿Por qué no en 0,5 s, como la primera?"
                     opciones={[
                         { texto: 'Porque los cuatro workers comparten un solo hilo y se turnan', correcta: false },
-                        { texto: 'Porque cada worker atiende de a una: diez son tres tandas', correcta: true, justificacion: 'Cada worker síncrono atiende una petición a la vez. Con cuatro, las diez peticiones se atienden en tandas de 4, 4 y 2, y cada tanda tarda 0,5 s: la última termina en 1,5 s. Más workers acortan la fila, pero cada uno sigue esperando de a una.' },
                         { texto: 'Porque gunicorn reserva un worker para revisar la salud', correcta: false },
+                        { texto: 'Porque cada worker atiende de a una: diez son tres tandas', correcta: true, justificacion: 'Cada worker síncrono atiende una petición a la vez. Con cuatro, las diez peticiones se atienden en tandas de 4, 4 y 2, y cada tanda tarda 0,5 s: la última termina en 1,5 s. Más workers acortan la fila, pero cada uno sigue esperando de a una.' },
                         { texto: 'Porque cada worker tarda un segundo extra en arrancar', correcta: false },
                     ]}
                 /></Ejercicio>
@@ -3979,8 +3979,8 @@ WARNING:  "workers" flag is ignored when reloading is enabled.`} />
                         pregunta: 'En uvicorn app.main:app, ¿qué es lo que está a la derecha de los dos puntos?',
                         opciones: [
                             { texto: 'El nombre del archivo, sin la extensión .py', correcta: false },
-                            { texto: 'El nombre de la variable con la aplicación', correcta: true },
                             { texto: 'El nombre del paquete que contiene el código', correcta: false },
+                            { texto: 'El nombre de la variable con la aplicación', correcta: true },
                             { texto: 'El nombre de la función que atiende /health', correcta: false },
                         ],
                         justificacion: 'A la izquierda va el módulo (app.main: el archivo app/main.py) y a la derecha, el atributo: la variable que tiene la aplicación.',
@@ -3988,8 +3988,8 @@ WARNING:  "workers" flag is ignored when reloading is enabled.`} />
                     {
                         pregunta: '¿Qué responde trm-api a /trm?desde=2026-11-14&hasta=2026-11-10?',
                         opciones: [
-                            { texto: '200 con una lista vacía, porque no hay días', correcta: false },
                             { texto: '422 con value_error: el rango está invertido', correcta: true },
+                            { texto: '200 con una lista vacía, porque no hay días', correcta: false },
                             { texto: '400 porque las fechas vienen en otro orden', correcta: false },
                             { texto: '200 con las observaciones del 10 al 14 de noviembre', correcta: false },
                         ],
@@ -3999,9 +3999,9 @@ WARNING:  "workers" flag is ignored when reloading is enabled.`} />
                         pregunta: 'Una ruta lee un archivo con open(...).read(). ¿Cómo la declaras?',
                         opciones: [
                             { texto: 'Con async def, porque así es más rápida', correcta: false },
-                            { texto: 'Con def: FastAPI la corre en otro hilo', correcta: true },
                             { texto: 'Con async def y un await antes de open', correcta: false },
                             { texto: 'Da igual: FastAPI siempre usa hilos', correcta: false },
+                            { texto: 'Con def: FastAPI la corre en otro hilo', correcta: true },
                         ],
                         justificacion: 'open y read bloquean y no se usan con await. Con def, FastAPI corre la función en un grupo de hilos y el bucle sigue atendiendo. Con async def, la lectura detendría a todas las peticiones.',
                     },

@@ -1655,11 +1655,11 @@ const DefectosSection = () => (
             lineaCorrecta={1}
             tipos={[
                 'Error de aserción: la longitud esperada debería ser 0 y no 1.',
-                'Estado compartido: una lista del módulo que una prueba llena y otra lee.',
                 'Error de fixture: test_hay_un_calculo debería pedir cliente.',
+                'Estado compartido: una lista del módulo que una prueba llena y otra lee.',
                 'Error de orden: pytest corre las pruebas de un archivo en orden alfabético.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={2}
             consecuencias={[
                 'El resultado depende de qué pruebas corrieron antes y en qué orden.',
                 'La prueba falla siempre, pero pytest lo oculta en el resumen.',

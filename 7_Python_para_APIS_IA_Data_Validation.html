@@ -3460,15 +3460,17 @@ cuerpo, sin declarar:       ['rechazos']`;
                             <text x={x + 55} y="122" fontSize="10" textAnchor="middle" fill="#6b7280">{tipo}</text>
                         </g>
                     ))}
-                    <text x="20" y="160" fontSize="10.5" fill="#6b7280">nombre, monto_usd, id</text>
-                    <text x="280" y="160" fontSize="10.5" fill="#6b7280">nombre, nivel, n_rendimientos</text>
-                    <text x="410" y="160" fontSize="10.5" fill="#6b7280">valor, desde, hasta</text>
-                    <text x="150" y="160" fontSize="10.5" fill="#6b7280">desde, hasta, n_observaciones,</text>
-                    <text x="150" y="174" fontSize="10.5" fill="#6b7280">dias_por_rendimiento</text>
-                    <line x1="205" y1="130" x2="205" y2="188" stroke="#ED1E79" strokeWidth="2.5" markerEnd="url(#flecha-m7)" />
+                    <text x="75" y="151" fontSize="10.5" textAnchor="middle" fill="#6b7280">nombre, monto_usd, id</text>
+                    <text x="335" y="151" fontSize="10.5" textAnchor="middle" fill="#6b7280">nombre, nivel,</text>
+                    <text x="335" y="164" fontSize="10.5" textAnchor="middle" fill="#6b7280">n_rendimientos</text>
+                    <text x="465" y="151" fontSize="10.5" textAnchor="middle" fill="#6b7280">valor, desde, hasta</text>
+                    <text x="178" y="151" fontSize="10.5" fill="#6b7280">desde, hasta,</text>
+                    <text x="178" y="164" fontSize="10.5" fill="#6b7280">n_observaciones,</text>
+                    <text x="178" y="177" fontSize="10.5" fill="#6b7280">dias_por_rendimiento</text>
+                    <line x1="160" y1="130" x2="160" y2="188" stroke="#ED1E79" strokeWidth="2.5" markerEnd="url(#flecha-m7)" />
                     <rect x="150" y="190" width="110" height="30" rx="7" fill="#FCE7F3" stroke="#ED1E79" />
                     <text x="205" y="210" fontSize="11" textAnchor="middle" fontFamily="monospace">huecos</text>
-                    <line x1="205" y1="220" x2="205" y2="238" stroke="#ED1E79" strokeWidth="2.5" markerEnd="url(#flecha-m7)" />
+                    <line x1="160" y1="220" x2="160" y2="238" stroke="#ED1E79" strokeWidth="2.5" markerEnd="url(#flecha-m7)" />
                     <rect x="150" y="240" width="110" height="26" rx="7" fill="#FCE7F3" stroke="#ED1E79" />
                     <text x="205" y="257" fontSize="11" textAnchor="middle" fontFamily="monospace">[0] Hueco</text>
                     <line x1="260" y1="253" x2="298" y2="253" stroke="#ED1E79" strokeWidth="2.5" markerEnd="url(#flecha-m7)" />
@@ -3476,7 +3478,7 @@ cuerpo, sin declarar:       ['rechazos']`;
                     <text x="400" y="257" fontSize="11" textAnchor="middle" fontFamily="monospace">sigue = "el martes"</text>
                     <text x="20" y="292" fontSize="11" fill="#B91C1C" fontFamily="monospace">loc = ('muestra', 'huecos', 0, 'sigue')   type = date_from_datetime_parsing</text>
                 </svg></div>
-                <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. <code>RespuestaVaR</code> y sus tres modelos anidados. El <code>loc</code> de un error es el camino desde la raíz hasta el campo que falló; aquí, el <code>sigue</code> del primer hueco.</figcaption>
+                <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 2. <code>RespuestaVaR</code> y los cuatro modelos que anida. El <code>loc</code> de un error es el camino desde la raíz hasta el campo que falló; aquí, el <code>sigue</code> del primer hueco.</figcaption>
                 <Fuente propia>a partir de <code>src/modelos.py</code> (<code>trm-api</code>, <code>cap-07</code>) y de la ejecución de <code>demo_anidada.py</code></Fuente>
             </figure>
         );
@@ -3734,12 +3736,12 @@ cuerpo, sin declarar:       ['rechazos']`;
                     ]}
                     lineaCorrecta={7}
                     tipos={[
-                        'Error de lógica: la cuenta del mínimo está al revés.',
                         'Error de manejo: un ValueError en la ruta no es un error de validación.',
-                        'Error de tipo: len() no se puede usar con una SerieTRM.',
-                        'Error de orden: la serie se pide antes de buscar la exposición.',
+                        'Error de lógica: la cuenta del mínimo de rendimientos está al revés.',
+                        'Error de tipo: la función len() no se puede usar con un objeto SerieTRM.',
+                        'Error de orden: la serie se pide al servicio antes de buscar la exposición.',
                     ]}
-                    tipoCorrecto={1}
+                    tipoCorrecto={0}
                     consecuencias={[
                         'El cliente recibe 500 Internal Server Error.',
                         'El cliente recibe 422 con el tipo value_error.',

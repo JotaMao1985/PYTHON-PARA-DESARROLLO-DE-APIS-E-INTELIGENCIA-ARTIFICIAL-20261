@@ -933,12 +933,12 @@ const ComposicionSection = () => (
             ]}
             lineaCorrecta={2}
             tipos={[
-                'Error de sintaxis: una lista no puede ir en el cuerpo de la clase.',
+                'Error de sintaxis: una lista no puede ir suelta en el cuerpo de la clase.',
+                'Error de tipo: append no acepta un float como nuevo elemento de la lista.',
+                'Error de nombre: falta self en la línea 2, justo delante de observaciones.',
                 'Error de lógica: la lista es de la clase y la comparten todas las series.',
-                'Error de tipo: append no acepta un float.',
-                'Error de nombre: falta self en la línea 2.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={3}
             consecuencias={[
                 'El programa se detiene al crear la segunda serie.',
                 'Cada serie ve los valores de todas las demás.',
