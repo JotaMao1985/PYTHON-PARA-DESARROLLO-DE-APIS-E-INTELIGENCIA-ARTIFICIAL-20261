@@ -731,16 +731,16 @@ const ValidadoresSection = () => (
                 'Error de sintaxis: le falta el decorador @staticmethod a la función.',
                 'Error de lógica: cambia la coma, pero deja el punto de miles.',
                 'Error de tipo: un validador before nunca recibe el dato como texto.',
-                'Error de orden: tendría que ser un validador after, no uno before.',
+                'Error de orden: debería ser un validador after, no before.',
             ]}
             tipoCorrecto={1}
             consecuencias={[
                 'La TRM entra como 3.235 pesos, sin ningún aviso ni error en el registro.',
+                'El programa se detiene con un TypeError antes de validar.',
                 'Cada fila con punto de miles se rechaza con float_parsing.',
-                'El programa se detiene con un TypeError antes de validar ninguna fila.',
                 'Las filas con punto de miles se guardan como texto en lugar de número.',
             ]}
-            consecuenciaCorrecta={1}
+            consecuenciaCorrecta={2}
             explicacion={<><code>"3.235,59"</code> pasa a <code>"3.235.59"</code>, que no es un número. Hay que quitar primero los puntos y después cambiar la coma, como hace <code>numero_colombiano</code>, y solo si hay coma: <code>"3182.99"</code>, el formato de la API, no se toca.</>}
             impacto={<>Aun bien escrito, el validador tiene un límite: un texto como <code>"3.235"</code>, sin coma, entra como 3,235 pesos. Ese caso lo detecta una regla de rango, que es el tema del capítulo 7.</>}
         />

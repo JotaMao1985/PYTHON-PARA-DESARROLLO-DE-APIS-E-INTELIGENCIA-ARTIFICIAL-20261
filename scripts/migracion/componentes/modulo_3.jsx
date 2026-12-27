@@ -940,12 +940,12 @@ const ComposicionSection = () => (
             ]}
             tipoCorrecto={3}
             consecuencias={[
-                'El programa se detiene al crear la segunda serie.',
                 'Cada serie ve los valores de todas las demás.',
+                'El programa se detiene al crear la segunda serie.',
                 'Los valores se pierden al salir de agregar.',
                 'Python rechaza la clase al importarla.',
             ]}
-            consecuenciaCorrecta={1}
+            consecuenciaCorrecta={0}
             explicacion={<>La documentación lo advierte: con objetos mutables, como las listas, los datos compartidos pueden tener efectos sorprendentes; una lista que debe ser de cada instancia no puede ser atributo de clase, porque una sola lista queda compartida por todas las instancias <Cita k='python-doc-tutorial-classes' loc='§9.3.5' />. La lista va en <code>__init__</code>: <code>self.observaciones = []</code>. Lo comprobamos ejecutándolo: imprime <code>2 2</code>.</>}
             impacto={<>Las series de octubre y noviembre se mezclan sin ningún error visible. Cualquier rendimiento o volatilidad calculado sobre una de ellas incluye datos de la otra.</>}
         />

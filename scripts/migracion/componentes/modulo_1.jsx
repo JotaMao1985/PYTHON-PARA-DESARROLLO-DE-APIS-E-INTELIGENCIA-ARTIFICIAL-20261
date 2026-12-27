@@ -373,7 +373,7 @@ Found 1 error in 1 file (checked 1 source file)`} />
             ]}
             lineaCorrecta={3}
             tipos={[
-                'Error de sintaxis: | no se puede usar entre dos patrones de case.',
+                'Error de sintaxis: | no se puede usar entre patrones de case.',
                 'Error de tipo: abs() no acepta el valor de z que sale del diccionario.',
                 'Error de lógica: el patrón {} encaja con cualquier diccionario.',
                 'Error de orden: el case _ debería ir primero, antes que los demás.',
@@ -381,11 +381,11 @@ Found 1 error in 1 file (checked 1 source file)`} />
             tipoCorrecto={2}
             consecuencias={[
                 'La función se detiene con una excepción en la primera observación.',
-                'Todas las observaciones salen como "error", sin ningún aviso.',
                 'Solo las observaciones atípicas salen como "error".',
                 'Python rechaza el archivo al importarlo.',
+                'Todas las observaciones salen como "error", sin ningún aviso.',
             ]}
-            consecuenciaCorrecta={1}
+            consecuenciaCorrecta={3}
             explicacion={<>Un patrón de diccionario encaja si están todas las claves que nombra; <code>{'{}'}</code> no nombra ninguna, así que encaja con cualquier diccionario. Como va en el primer <code>case</code>, se lo lleva todo. Lo comprobamos ejecutándolo en Python 3.10, 3.11 y 3.14: la salida es la misma.</>}
             impacto={<>Es un error silencioso: el programa no falla, simplemente clasifica mal todo. En un servicio de verdad, cada dato bueno se rechazaría como «error» y nadie lo notaría hasta revisar los resultados.</>}
         />

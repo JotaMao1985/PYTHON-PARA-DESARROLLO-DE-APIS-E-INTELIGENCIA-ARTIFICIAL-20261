@@ -1661,12 +1661,12 @@ const DefectosSection = () => (
             ]}
             tipoCorrecto={2}
             consecuencias={[
-                'El resultado depende de qué pruebas corrieron antes y en qué orden.',
                 'La prueba falla siempre, pero pytest lo oculta en el resumen.',
                 'La lista crece en cada corrida, y la base de la aplicación se llena.',
                 'Las dos pruebas corren dos veces cada una.',
+                'El resultado depende de qué pruebas corrieron antes y en qué orden.',
             ]}
-            consecuenciaCorrecta={0}
+            consecuenciaCorrecta={3}
             explicacion={<>Cada prueba debería preparar todo lo que necesita. <code>CALCULADOS</code> vive en el módulo y sobrevive de una prueba a otra; <code>test_hay_un_calculo</code> no calcula nada y solo lee lo que dejó la otra. Corrida sola, la lista está vacía.</>}
             impacto={<>El arreglo es que la prueba prepare lo suyo: que calcule el VaR y compruebe el resultado, o que lea el historial de la exposición, que vive en la base de esa prueba y nace vacía.</>}
         />

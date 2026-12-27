@@ -3398,11 +3398,11 @@ B {'/exposiciones/{exposicion_id}': ['exposiciones']} {'id': 7}`;
                     tipoCorrecto={2}
                     consecuencias={[
                         'La aplicación no arranca: Python lanza ImportError al cargar el router.',
-                        'Las pruebas consultan datos.gov.co: pasan solo con red y no prueban el 502.',
                         'Las pruebas devuelven 422 porque las fechas de la muestra no son válidas.',
                         'Todas las rutas se vuelven lentas, también /health, porque el bucle se detiene.',
+                        'Las pruebas consultan datos.gov.co: pasan solo con red y no prueban el 502.',
                     ]}
-                    consecuenciaCorrecta={1}
+                    consecuenciaCorrecta={3}
                     explicacion={<>Al cargar el router, <code>from servicio import fuente</code> copia a <code>routers/trm.py</code> el objeto que había: <code>FuenteDatosGov()</code>. La prueba cambia después <code>servicio.fuente</code>, pero la ruta usa su copia, así que sigue consultando la API real. La prueba de <code>/trm</code> pasa porque datos.gov.co devuelve los mismos datos que la muestra; las del 502 fallan porque la fuente caída nunca llega a la ruta. Se comprobó con la red bloqueada: esas tres pruebas intentan salir a internet.</>}
                     impacto={<>Una prueba que pasa usando la red no prueba lo que crees: deja de pasar el día que datos.gov.co no responde, y nunca prueba el 502. La regla de <code>trm-api</code>: <code>import servicio</code> y <code>servicio.fuente</code>. En la semana 8, <code>Depends</code> resuelve esto de otra forma.</>}
                 />
