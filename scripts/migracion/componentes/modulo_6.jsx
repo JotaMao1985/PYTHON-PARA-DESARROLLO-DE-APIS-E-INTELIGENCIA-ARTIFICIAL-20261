@@ -720,7 +720,7 @@ app.include_router(router, prefix="/exposiciones",
                 'def trm(rango: Annotated[RangoFechas, Query()]) -> list[ObservacionTRM]:',
                 '    return list(construir_serie(fuente, rango.desde, rango.hasta))',
             ]}
-            lineaCorrecta={2}
+            lineaCorrecta={3}
             tipos={[
                 'Error de importación: servicio no existe todavía cuando se carga el router.',
                 'Error de nombres: la copia de fuente no ve el cambio que hace la prueba.',

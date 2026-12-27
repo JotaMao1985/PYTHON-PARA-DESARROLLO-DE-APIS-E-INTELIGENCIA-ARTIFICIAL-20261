@@ -4427,7 +4427,7 @@ for n in (50, 501):
                     enunciado={<>Un compañero quiere ahorrarse abrir una sesión en cada petición y escribe esto en <code>dependencias.py</code>. Las pruebas pasan una por una. <strong>¿Qué línea causa el fallo?</strong></>}
                     lang="python"
                     lineas={CODIGO_SESION_MODULO}
-                    lineaCorrecta={1}
+                    lineaCorrecta={2}
                     tipos={[
                         'Error de configuración: el motor debería crearse dentro de get_db, en cada petición.',
                         'Error de alcance: una sola sesión, creada al importar, para todas las peticiones.',

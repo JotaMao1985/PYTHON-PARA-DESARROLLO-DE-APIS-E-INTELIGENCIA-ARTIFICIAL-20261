@@ -815,7 +815,7 @@ const FallasSection = () => (
             enunciado={<>Es el final del registro de ese despliegue en Render, con las líneas recortadas para que quepan. El panel resumió la falla como «Exited with status 1». <strong>Marca la línea que dice qué valor hay que cambiar.</strong></>}
             lang="text"
             lineas={REGISTRO_FALLIDO}
-            lineaCorrecta={6}
+            lineaCorrecta={7}
             tipos={[
                 'Red: el servicio escucha en un puerto distinto del que Render espera.',
                 'Código: src/ tiene un error que la suite no detectó.',

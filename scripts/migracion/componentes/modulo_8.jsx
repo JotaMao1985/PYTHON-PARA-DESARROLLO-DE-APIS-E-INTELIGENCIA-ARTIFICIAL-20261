@@ -1223,7 +1223,7 @@ const CachesSection = () => (
                 '                         timeout=config.timeout_s, sesion=sesion)',
                 '    sesion.close()',
             ]}
-            lineaCorrecta={5}
+            lineaCorrecta={6}
             tipos={[
                 'Error de orden: la sesión se abre antes de leer el token de la configuración.',
                 'Error de manejo: el cierre no está en un finally; una excepción se lo salta.',

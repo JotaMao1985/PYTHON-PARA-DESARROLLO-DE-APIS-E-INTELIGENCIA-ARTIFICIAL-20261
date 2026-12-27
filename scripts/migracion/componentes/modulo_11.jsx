@@ -953,7 +953,7 @@ const MarchaSection = () => (
             enunciado={<>Este <code>Dockerfile</code> construye, y <code>docker logs</code> dice que uvicorn está corriendo. Pero <code>curl http://127.0.0.1:8000/health</code>, desde la máquina, responde <code>Empty reply from server</code>, aunque el contenedor se levantó con <code>-p 127.0.0.1:8000:8000</code>. <strong>¿Qué línea causa el problema?</strong></>}
             lang="dockerfile"
             lineas={CODIGO_DOCKERFILE_MALO}
-            lineaCorrecta={8}
+            lineaCorrecta={9}
             tipos={[
                 'Error de puerto: EXPOSE abre el 8000 dentro y falta abrirlo afuera.',
                 'Error de permisos: un usuario sin privilegios no puede abrir el puerto 8000.',
