@@ -197,9 +197,9 @@ const FiguraCapas = () => {
                 ))}
                 <path d="M392 56 h10 v38 h-10" fill="none" stroke="#3D008D" strokeWidth="2" />
                 <text x="410" y="80" fontSize="12" fill="#3D008D" fontWeight="700">lo que fija un entorno virtual</text>
-                <path d="M392 56 h22 v176 h-22" fill="none" stroke="#B45309" strokeWidth="2" strokeDasharray="5 3" />
-                <text x="420" y="160" fontSize="12" fill="#B45309" fontWeight="700">lo que fija una imagen</text>
-                <text x="420" y="176" fontSize="12" fill="#B45309" fontWeight="700">de contenedor</text>
+                <path d="M392 56 h22 v130 h-22" fill="none" stroke="#B45309" strokeWidth="2" strokeDasharray="5 3" />
+                <text x="420" y="132" fontSize="12" fill="#B45309" fontWeight="700">lo que fija una imagen</text>
+                <text x="420" y="148" fontSize="12" fill="#B45309" fontWeight="700">de contenedor</text>
                 <text x="420" y="226" fontSize="11" fill="#374151">el núcleo lo pone la máquina</text>
                 <text x="420" y="240" fontSize="11" fill="#374151">anfitriona</text>
             </svg></div>
@@ -373,10 +373,10 @@ Found 1 error in 1 file (checked 1 source file)`} />
             ]}
             lineaCorrecta={3}
             tipos={[
-                'Error de sintaxis: | no se puede usar entre patrones.',
+                'Error de sintaxis: | no se puede usar entre dos patrones de case.',
                 'Error de lógica: el patrón {} encaja con cualquier diccionario.',
-                'Error de tipo: abs() no acepta el valor de z.',
-                'Error de orden: el case _ debería ir primero.',
+                'Error de tipo: abs() no acepta el valor de z que sale del diccionario.',
+                'Error de orden: el case _ debería ir primero, antes que los demás.',
             ]}
             tipoCorrecto={1}
             consecuencias={[
