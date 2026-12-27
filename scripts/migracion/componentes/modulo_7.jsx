@@ -1070,12 +1070,12 @@ const ReglasSection = () => (
             ]}
             lineaCorrecta={7}
             tipos={[
-                'Error de lógica: la cuenta del mínimo está al revés.',
                 'Error de manejo: un ValueError en la ruta no es un error de validación.',
-                'Error de tipo: len() no se puede usar con una SerieTRM.',
-                'Error de orden: la serie se pide antes de buscar la exposición.',
+                'Error de lógica: la cuenta del mínimo de rendimientos está al revés.',
+                'Error de tipo: la función len() no se puede usar con un objeto SerieTRM.',
+                'Error de orden: la serie se pide al servicio antes de buscar la exposición.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={0}
             consecuencias={[
                 'El cliente recibe 500 Internal Server Error.',
                 'El cliente recibe 422 con el tipo value_error.',

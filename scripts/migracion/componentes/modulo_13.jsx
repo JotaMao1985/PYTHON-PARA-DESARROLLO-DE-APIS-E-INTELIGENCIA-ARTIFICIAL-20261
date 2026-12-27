@@ -549,10 +549,10 @@ const EntrenarSection = () => (
             tipos={[
                 'Partición: hay que barajar las filas antes de separar la prueba.',
                 'Unidades: los rendimientos deberían ir en pesos y no en porcentaje.',
-                'Ventana: una variable usa observaciones posteriores al corte.',
                 'Respuesta: shift(-5) debería ser shift(5), porque mira el futuro.',
+                'Ventana: una variable usa observaciones posteriores al corte.',
             ]}
-            tipoCorrecto={2}
+            tipoCorrecto={3}
             consecuencias={[
                 'El programa se detiene con un error cuando llega al último día.',
                 'La prueba da un error bajo, y en producción se equivoca más.',

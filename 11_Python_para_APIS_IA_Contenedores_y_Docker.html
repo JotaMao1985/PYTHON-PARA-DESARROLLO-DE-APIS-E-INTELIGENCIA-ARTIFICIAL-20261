@@ -3653,12 +3653,12 @@ en un volumen. \`docker compose up --build\` hace lo mismo que estas dos, con lo
                     lineas={CODIGO_DOCKERFILE_MALO}
                     lineaCorrecta={9}
                     tipos={[
+                        'Error de dirección: uvicorn escucha solo en 127.0.0.1, el del contenedor.',
                         'Error de puerto: EXPOSE abre el 8000 dentro y falta abrirlo afuera.',
                         'Error de permisos: un usuario sin privilegios no puede abrir el puerto 8000.',
-                        'Error de dirección: uvicorn escucha solo en 127.0.0.1, el del contenedor.',
                         'Error de orden: CMD va antes de EXPOSE para que el puerto exista al arrancar.',
                     ]}
-                    tipoCorrecto={2}
+                    tipoCorrecto={0}
                     consecuencias={[
                         'El contenedor se detiene apenas termina de arrancar.',
                         'El servicio responde dentro del contenedor, y desde afuera no.',

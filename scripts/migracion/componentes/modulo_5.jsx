@@ -961,12 +961,12 @@ uvicorn app.main:app --reload`} />
             ]}
             lineaCorrecta={5}
             tipos={[
-                'Error de sintaxis: al archivo le falta un delimitador o una palabra clave.',
                 'Error de nombre: la aplicación no se llama como el comando lo espera.',
+                'Error de sintaxis: al archivo le falta un delimitador o una palabra clave.',
                 'Error de importación: FastAPI no está instalado en el entorno activo.',
                 'Error de ruta: el decorador registra un camino que nadie va a pedir.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={0}
             explicacion={<>La línea 5 llama <code>api</code> a la aplicación, y lo que va a la derecha de los dos puntos en <code>main:app</code> es el nombre exacto de la variable que uvicorn busca. Fíjate en cuál de los dos mensajes salió: <code>Could not import module</code> significa que ni siquiera encontró el archivo; <code>Attribute "app" not found</code> significa que lo importó bien y lo que falta está adentro. La línea 8 también cambia si renombras la variable, pero no es la causa.</>}
             impacto={<>Hay dos arreglos igual de válidos: renombrar la variable a <code>app</code> o escribir <code>uvicorn main:api --reload</code>. En este curso se arregla por el lado de la variable, porque la semilla del taller y el Dockerfile de la semana 11 dan por hecho que se llama <code>app</code>. Cuando el comando lo escribe otro, el que se adapta es tu archivo.</>}
         />
@@ -1151,11 +1151,11 @@ const AsincroniaSection = () => (
             lineaCorrecta={8}
             tipos={[
                 'Error de sintaxis: dentro de async def, requests.get solo se puede llamar con await.',
-                'Error de concurrencia: una espera bloqueante dentro de async def detiene el bucle.',
                 'Error de red: a la petición le falta un encabezado que datos.gov.co exige.',
                 'Error de tipo: la ruta devuelve un diccionario y FastAPI espera un modelo.',
+                'Error de concurrencia: una espera bloqueante dentro de async def detiene el bucle.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={3}
             consecuencias={[
                 'La ruta responde 500 siempre, porque requests no funciona dentro de async def.',
                 'Mientras una petición espera la fuente, las demás quedan en fila, también /health.',

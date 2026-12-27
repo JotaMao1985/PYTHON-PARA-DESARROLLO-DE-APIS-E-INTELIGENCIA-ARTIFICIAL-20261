@@ -723,11 +723,11 @@ app.include_router(router, prefix="/exposiciones",
             lineaCorrecta={3}
             tipos={[
                 'Error de importación: servicio no existe todavía cuando se carga el router.',
-                'Error de nombres: la copia de fuente no ve el cambio que hace la prueba.',
                 'Error de concurrencia: la ruta bloquea el bucle porque la fuente espera.',
+                'Error de nombres: la copia de fuente no ve el cambio que hace la prueba.',
                 'Error de validación: RangoFechas no acepta las fechas de la muestra.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={2}
             consecuencias={[
                 'La aplicación no arranca: Python lanza ImportError al cargar el router.',
                 'Las pruebas consultan datos.gov.co: pasan solo con red y no prueban el 502.',

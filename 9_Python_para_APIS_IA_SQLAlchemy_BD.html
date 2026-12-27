@@ -4430,11 +4430,11 @@ for n in (50, 501):
                     lineaCorrecta={2}
                     tipos={[
                         'Error de configuración: el motor debería crearse dentro de get_db, en cada petición.',
-                        'Error de alcance: una sola sesión, creada al importar, para todas las peticiones.',
                         'Error de tipo: get_db no puede devolver Iterator[Session] si no abre nada.',
                         'Error de orden: BaseDeDatos se define antes de que exista la sesión.',
+                        'Error de alcance: una sola sesión, creada al importar, para todas las peticiones.',
                     ]}
-                    tipoCorrecto={1}
+                    tipoCorrecto={3}
                     consecuencias={[
                         'Dos peticiones al mismo tiempo usan la misma sesión desde hilos distintos.',
                         'Ninguna petición puede escribir en la base, porque la sesión nunca hace commit.',

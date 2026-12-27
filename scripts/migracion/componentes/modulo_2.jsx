@@ -564,12 +564,12 @@ const ValidacionSection = () => (
             ]}
             lineaCorrecta={6}
             tipos={[
-                'Error de sintaxis: falta un except con nombre.',
                 'Error de lógica: un fallo se disfraza de dato.',
+                'Error de sintaxis: falta un except con nombre.',
                 'Error de tipo: float no acepta texto.',
                 'Error de red: falta el timeout.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={0}
             consecuencias={[
                 'El programa se detiene y el informe no se genera.',
                 'La API bloquea las peticiones siguientes.',

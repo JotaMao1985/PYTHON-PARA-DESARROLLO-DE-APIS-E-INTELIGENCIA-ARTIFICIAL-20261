@@ -374,11 +374,11 @@ Found 1 error in 1 file (checked 1 source file)`} />
             lineaCorrecta={3}
             tipos={[
                 'Error de sintaxis: | no se puede usar entre dos patrones de case.',
-                'Error de lógica: el patrón {} encaja con cualquier diccionario.',
                 'Error de tipo: abs() no acepta el valor de z que sale del diccionario.',
+                'Error de lógica: el patrón {} encaja con cualquier diccionario.',
                 'Error de orden: el case _ debería ir primero, antes que los demás.',
             ]}
-            tipoCorrecto={1}
+            tipoCorrecto={2}
             consecuencias={[
                 'La función se detiene con una excepción en la primera observación.',
                 'Todas las observaciones salen como "error", sin ningún aviso.',
