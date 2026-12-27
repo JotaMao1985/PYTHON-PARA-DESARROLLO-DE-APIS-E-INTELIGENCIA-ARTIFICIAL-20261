@@ -1,414 +1,741 @@
 ---
 modulo: ../../7_Python_para_APIS_IA_Data_Validation.html
 agenda: si
+duracion: 90
 ---
 
 <!--
-  Semana 7 · Validación avanzada de datos.
-  Cubre los 60 min de exposición del reparto («Antes de empezar»): introducción 5,
-  tipos 13, validadores 19, anidados 23 y error 422 10 (el material mide 70).
-  La práctica guiada de 180 min se presenta al final, no se desarrolla.
-  Código verificado con Python 3.11, FastAPI 0.141 y Pydantic 2.13
-  (taller_corte2/build/venv).
+  Semana 7 · Validación avanzada de datos. Rehecha desde cero el 2026-12-21 sobre el capítulo
+  reescrito (trm-api en la etiqueta cap-07).
+
+  El arco:
+  · La pregunta: ¿dieciséis rendimientos alcanzan para un VaR al 95 %? Y si no, ¿cómo se niega el
+    servicio y cómo lo explica?
+  · Lo que hace falta: distinguir lo imposible de lo improbable (1), un error con nombre y números
+    (2), las reglas que dependen de los datos, dentro de la ruta (3), que la cifra viaje con su
+    muestra y su método (4) y que todo 422 salga igual, en el cuerpo y en /docs (5).
+  · La respuesta, en el cierre: no alcanzan; el mínimo al 95 % es 20 y al 90 % es 10. El servicio
+    responde 422 con la regla, el motivo y los números.
+
+  Quedan en el material: la figura interactiva de los saltos y el código que la arma (§2), el
+  emparejamiento situación-política (§2), la traza del orden de validadores (§3), el guion de los
+  huecos y demo_equivalencia.py (§4), la lista de rendimientos de 4 y 5 días (§4), el componente
+  DosFormatos (§6) y los enlaces para practicar (§8).
 -->
 
-# Por qué validar antes de modelar {seccion=modulo-0}
+## ¿Dieciséis rendimientos alcanzan para un VaR al 95 %? {.gancho etiqueta="La pregunta de hoy" fuente="Capítulo 7, §1"}
 
-> Con una edad de −5, su regresión no protesta: calcula. Devuelve coeficientes, *p*-valor e intervalo, con la misma cara de seguridad que si los datos fueran buenos.
-
-???
-5 minutos para toda la sección. Es la motivación del material, casi literal: dejarla caer y preguntar quién ha visto un modelo ajustado sobre datos que nadie revisó.
-
-## Un modelo no sabe que le mintieron {.idea etiqueta="El problema de la semana"}
-
-Un fallo ruidoso se ve. Una edad de −5 que entra se convierte en una conclusión que usted tendrá que defender en la sustentación **sin saber que está podrida**.
+La semana pasada, `trm-api` calculó el VaR de noviembre al 99 % con 16 rendimientos: respondió 200 y un número, con la misma cara de seguridad que con cinco años de datos.
 
 ???
-Es el lema del capítulo. La semana 4 enseñó a declarar que un campo es `int`; esta semana, a decir *qué* entero, con qué rango, dentro de qué estructura, y a explicar por qué se rechazó.
+Pedir una respuesta rápida: sí, no, depende. Anotar los votos en el tablero; el cierre vuelve a ellos. Preguntar también: «si no alcanzan, ¿qué debería responder el servicio?». Hay una segunda trampa que viene del capítulo 4: un dato que pasa todas las reglas y está mal.
 
-## En producción nadie mira los datos: las reglas se escriben antes
+Transición: empecemos por ese dato.
 
-![Pipeline de validación estadística del material](recursos/m7/modulo-0-1.svg){alto=430}
+# Lo imposible y lo improbable {seccion=rango}
 
-La etapa 2 es la **aduana**: tipos, rangos y campos obligatorios, antes de cualquier cálculo.
-
-???
-En el análisis exploratorio hay un analista mirando y decidiendo sobre la marcha; en un pipeline automático, no. Por eso el paradigma es confirmatorio: la decisión sobre un dato raro se codifica de antemano. Es la primera pregunta del cuestionario de la sección 2.
-
-# El tipo es el libro de códigos {seccion=modulo-1}
-
-> Declarar un tipo es escribir el *codebook* de la encuesta antes de salir a campo.
+> Un dato puede pasar todas las reglas y estar mal. ¿Con qué se le descubre?
 
 ???
-13 minutos. La analogía del material: el codebook dice qué significa cada columna y qué valores admite; el tipo lo vuelve una regla que se cumple, no un comentario.
+Unos 18 minutos.
 
-## `int` ya no alcanza: una edad y un número de encuesta son los dos enteros
+Transición: el caso que el capítulo 4 dejó pendiente.
 
-| Anotación | Qué declara | En estadística |
+## Un «3.235» escrito sin coma llega como TRM: ¿qué responde `GET /trm`? {.pregunta tipo=E2 fuente="Capítulo 7, §2"}
+
+El validador del capítulo 4 lee «3.235,59». Aquí no hay coma: entra el número 3,235.
+
+::: respuesta
+**Responde 200.** 3,235 es positivo, finito y mayor que cero: pasa todas las reglas de `ObservacionTRM`.
+:::
+
+???
+Dejar que escriban la respuesta antes de revelar. Muchos esperan un 422. La pregunta de fondo: ¿qué regla podría decir que 3,235 está mal?
+
+Transición: hay una ruta nueva que sí lo ve.
+
+## La revisión ve el error, y lo ve dos veces {fuente="Capítulo 7, §2: salida de demo_revision.py"}
+
+```text demo_revision.py, salida
+La historia completa: {'n_observaciones': 8401, 'umbral': 0.1,
+                       'sospechosas': [], 'huecos': []}
+GET /trm: 200
+  3237.83 (2026-11-07) ->   3.235 (2026-11-10): log-rendimiento -6.9086
+    3.235 (2026-11-10) -> 3297.07 (2026-11-11): log-rendimiento 6.9268
+```
+
+Un dato malo en medio de una serie produce **dos** rendimientos absurdos: el de entrada y el de salida.
+
+???
+La salida se partió en dos líneas la primera. La ruta es /trm/revision y el guion está en la sección 2: mete el 3.235 en la fila del 10 de noviembre. Sobre la historia completa no marca nada. La regla compara cada observación con la anterior, no con un límite fijo.
+
+Transición: de ahí salen dos clases de rango.
+
+## El rango lógico no necesita datos; el estadístico necesita una referencia {fuente="Capítulo 7, §2"}
+
+::: tarjetas {columnas=2}
+### Rango lógico
+Lo **imposible**: una TRM de cero o negativa, un nivel de confianza de 1,2.
+
+Se escribe con `Field(gt=0)` o `Field(lt=1)`, y lo que lo viola se rechaza siempre.
+
+### Rango estadístico
+Lo **improbable** frente a una referencia: 3,235 no es imposible en abstracto; lo es porque ayer fue 3 237,83.
+
+La regla vale lo que valga esa referencia.
+:::
+
+???
+Pedir un ejemplo de cada clase tomado del proyecto de cada quien. Esa distinción es la que califica el trabajo autónomo.
+
+Transición: ¿cuál es la referencia de trm-api?
+
+## En 35 años, ningún log-rendimiento de la TRM llegó a 0,06 {.plena fuente="Capítulo 7, §2: datos_figura.py; Superintendencia Financiera de Colombia (2017), conjunto 32sa-8pi3; consulta 2026-12-08"}
+
+![El mayor salto de cada mes, 1991–2026, con el umbral de la revisión](recursos/m7/saltos.json){alto=470}
+
+???
+Son 8401 observaciones, de diciembre de 1991 a diciembre de 2026, guardadas sin cambios en tests/datos/trm_historia.json. Cada barra es el mayor valor absoluto del log-rendimiento de un mes. El umbral es 0,10, un número redondo por encima del máximo: no marca nada de la historia. En la historia hay 32 log-rendimientos de más de 0,03 y 5 de más de 0,05, en valor absoluto. El 3.235 no cabe en la gráfica.
+
+Transición: ¿cuánto se sale?
+
+## El «3.235» da un log-rendimiento de −6,91; el mayor de la historia fue 0,0593 {.dato cifra="−6,91" fuente="Capítulo 7, §2: medido sobre la historia de la TRM"}
+
+En valor absoluto, es más de 100 veces el mayor log-rendimiento de 35 años, el del 10 de marzo de 2020.
+
+???
+Se compara el valor absoluto de los log-rendimientos, no la variación porcentual simple. El umbral queda escrito en servicio.py con su referencia al lado: UMBRAL_SALTO = 0.10, con las fechas de la muestra y la del mayor salto. Un umbral sin referencia no se puede defender.
+
+Transición: detectar no es lo mismo que rechazar.
+
+## Tirar los días grandes al recoger hace que el riesgo parezca menor {fuente="Capítulo 7, §2: salida de demo_sesgo.py, enero a noviembre de 2026"}
+
+| Se conservan | Rendimientos | VaR al 95 % (COP) |
 |---|---|---|
-| `List[float]` | Vector homogéneo | Una columna de la matriz de diseño |
-| `Optional[T]` · `T \| None` | Valor o faltante explícito | La no respuesta, documentada |
-| `Literal["a", "b"]` | Niveles cerrados | Un factor con niveles conocidos |
-| `Annotated[int, Field(ge=0, le=120)]` | Tipo **y** rango | Un criterio de inclusión |
+| Todos | 213 | 5 787 846,92 |
+| \|r\| ≤ 2 % | 207 | 5 459 391,35 |
+| \|r\| ≤ 1,5 % | 197 | 4 457 136,09 |
+| \|r\| ≤ 1 % | 168 | 3 469 667,17 |
 
-Y solo una de las dos puede valer 40 000.
+> Al tirar los de más del 1 %, que son días reales de 2026, el VaR cae un 40 %.
 
 ???
-La tabla 1.1.2 del material trae `List`, `Union`, `Optional` y `NDArray`; aquí van las que usan los ejemplos de la semana. `NDArray[np.float64]` queda para la lectura: sirve a mypy, no a Pydantic.
+Antes de mostrar la tabla se puede preguntar si el VaR sube o baja. Es la exportación de 120 000 USD. El VaR mide la cola, y la cola son los días grandes. Por eso /trm/revision marca y no rechaza: al recoger no se sabe si lo raro es un error o un día raro de verdad.
 
-## Tipo y rango van en la misma línea
+Transición: la regla de la sección, en una frase.
 
-```python ObservacionClinica {resaltar=2,4,5}
-class ObservacionClinica(BaseModel):
-    edad: Annotated[int, Field(ge=0, le=120, description="Edad en años")]
+## Lo improbable se marca; lo imposible y lo incalculable se rechazan {.idea icono=fa-filter}
 
-    presion_sistolica: Annotated[float, Field(ge=60.0, le=250.0)]
-    tratamiento: Literal["placebo", "dosis_baja", "dosis_alta"]
+Un `nivel` de 1,2, o un VaR que no tiene datos para calcularse, no deben responder con un número.
+
+???
+/trm/revision devuelve las sospechosas y los huecos sin rechazar nada. Las rutas que sirven un cálculo, en cambio, sí dicen que no. Si datos.gov.co no responde, es un 502, no un 422.
+
+Transición: rechazar bien es explicar. Eso empieza en el validador.
+
+# Explicar el rechazo {seccion=validadores}
+
+> «Value error» no le dice nada a quien consume la API. ¿Qué debería decirle?
+
+???
+Unos 18 minutos.
+
+Transición: hay tres formas de lanzar un error.
+
+## Para una regla del dominio, el error lleva nombre propio {fuente="Pydantic (s. f.-e), «Raising validation errors»"}
+
+| Se lanza | Cómo sale |
+|---|---|
+| `ValueError` | La más común: tipo `value_error` y prefijo «Value error, » |
+| `AssertionError` | Con `assert`, que Python salta si corre con `-O` |
+| `PydanticCustomError` | Más larga de escribir, más flexible: el tipo es suyo |
+
+???
+El ValueError se usó en el capítulo 4. Para una regla del dominio conviene la tercera porque le pone nombre al error, y ese nombre lo puede leer un programa. Si alguien usa assert para validar, recordar el -O.
+
+Transición: así se escribe la regla del VaR.
+
+## `Metodo` se niega si ningún rendimiento queda en la cola {fuente="Capítulo 7, §3: src/modelos.py de trm-api en cap-07"}
+
+```python src/modelos.py {resaltar=5-8}
+class Metodo(BaseModel):
+    …
+    @model_validator(mode="after")
+    def cola_con_datos(self) -> "Metodo":
+        minimo = math.ceil(round(1 / (1 - self.nivel), 9))
+        if self.n_rendimientos < minimo:
+            raise PydanticCustomError(
+                "pocas_observaciones",
+                …
+                {"n": self.n_rendimientos, "nivel": f"{self.nivel:.0%}",
+                 "cola": f"{1 - self.nivel:.0%}", "minimo": minimo},
+            )
+        return self
 ```
 
-`ge` y `le` son el rango; `Literal`, los niveles del factor. Lo que queda fuera no entra.
+???
+Recortado: faltan la docstring, los campos nombre, nivel y n_rendimientos, y el comentario; la línea del mensaje se quitó y quedó marcada con «…» (el mensaje armado se ve en la diapositiva siguiente), así que no copiar desde aquí. PydanticCustomError recibe tres cosas: el tipo, la plantilla y el contexto.
+
+Transición: ¿qué recibe el cliente?
+
+## El cliente recibe la regla, el motivo y los números {fuente="Pydantic (s. f.-b), introducción, tabla de ErrorDetails; capítulo 7, §3: demo_error_propio.py"}
+
+```text demo_error_propio.py, salida
+type: pocas_observaciones
+msg:  con 16 rendimientos ninguno queda en la cola del 5%: un VaR al 95%
+      necesita al menos 20
+ctx:  {'n': 16, 'nivel': '95%', 'cola': '5%', 'minimo': 20}
+```
+
+- `type`: un identificador para programas
+- `msg`: el mensaje ya armado, para personas
+- `ctx`: los valores para armarlo; además vienen `loc`, `input` y `url`
 
 ???
-Es la solución del ejercicio 2 de la sección 3 (1.5), sin la `description` de la presión. Preguntar qué pasa con `tratamiento="dosis_media"`: 422, porque no está entre los niveles.
+La línea de msg se partió. Aquí ya está la respuesta corta a la pregunta de hoy: 16 rendimientos, mínimo 20. Falta saber cómo llega esto a quien consume la API.
 
-## `Optional` obliga a decidir qué hacer con el faltante {columnas=3:2}
+Transición: cuidado con la plantilla.
 
-```python EspecificacionCoche
-modelo_vehiculo: Optional[str] = Field(
-    default=None,
-    description="Identificador nominal del sujeto experimental"
-)
+## El mensaje es "cola del {cola:.0%}" y ctx {"cola": 0.05}. ¿Qué sale en `msg`? {.pregunta tipo=E2}
+
+- cola del 5%, con el formato aplicado
+- cola del 0.05, sin el formato aplicado
+- cola del {cola:.0%}, tal cual se escribió
+- Un KeyError, porque la clave cola:.0% no existe
+
+::: respuesta
+**cola del {cola:.0%}, tal cual se escribió.** La plantilla solo sustituye `{nombre}`: las cifras se formatean antes de ponerlas en el contexto.
+:::
+
+???
+Es la pregunta de la síntesis. Por eso Metodo pone en el contexto «5%» y «95%» ya formateados. Es la trampa que más se ve al escribir el primer error propio.
+
+Transición: un campo puede tener varios validadores; ¿en qué orden corren?
+
+## Los before corren de derecha a izquierda; los after, al revés {columnas=3:2 fuente="Pydantic (s. f.-e), «Ordering of validators»"}
+
+```python demo_orden.py {resaltar=3-6}
+class Prueba(BaseModel):
+    valor: Annotated[float,
+        BeforeValidator(avisa("before 1")),
+        BeforeValidator(avisa("before 2")),
+        AfterValidator(avisa("after 1")),
+        AfterValidator(avisa("after 2"))]
+
+    @field_validator("valor", mode="after")
+    @classmethod
+    def decorado(cls, v):
+        print("corre el decorado (after) con", repr(v))
+        return v
+
+Prueba(valor="3235.59")
 ```
 
 |||
 
-- `Optional[T]` es `T | None`: el faltante es un valor **legal**
-- No se disfraza de 0 ni de `NaN`
-- Imputar o excluir pasa a ser una decisión **explícita**
+Antes de ver la salida, diga el orden.
 
-???
-Un `None` convertido en cero sesga la media y la varianza sin que nadie lo note. El material lo formaliza como unión disjunta (ecuación 1.1); en clase basta con la consecuencia.
-
-## ¿Su API acepta `"25"` en un campo `edad: int`? {.pregunta tipo=E2}
-
-Un cliente envía `{"edad": "25"}`, con la edad **entre comillas**.
-
-::: respuesta Sí, en el modo por defecto
-Pydantic trabaja en modo **laxo**: convierte `"25"` en `25` y responde 200. Con `model_config = ConfigDict(strict=True)` el mismo JSON da 422, `int_type`.
+::: revelar
+```text Salida
+corre before 2 con '3235.59'
+corre before 1 con '3235.59'
+corre after 1 con 3235.59
+corre after 2 con 3235.59
+corre el decorado (after) con 3235.59
+```
 :::
 
 ???
-Es la pregunta 1 de sustentación (sección 9). Comprobado: modo laxo, 200; estricto, 422. La tabla 2.1.2 del material compara los dos modos.
+Faltan los imports y la función avisa, que imprime nombre y valor. Entre los before y los after está la conversión a float de Pydantic: los before reciben texto y los after, número. El decorado se agrega al final, después de lo que el campo ya tenía. La traza está como ejercicio en la sección 3.
 
-# Validadores: el criterio de exclusión {seccion=modulo-2}
+Transición: un validador mal escrito no siempre da 422.
 
-> Una saturación de oxígeno de 104 % viola el dominio fisiológico igual que una edad negativa. El validador es la regla que la rechaza.
+## Hay tres caminos de una petición mala al 500 {fuente="Capítulo 7, §3: salida de demo_500.py"}
 
-???
-19 minutos, la sección más cargada de la exposición.
+| Camino al 500 | Por qué |
+|---|---|
+| Un `TypeError` en un before | Se supone que llega texto y llega un 4: es un error del programa |
+| Un NaN en el cuerpo | `json` de Python lo acepta; la respuesta por defecto no puede escribirlo |
+| Un manejador que devuelve `exc.errors()` tal cual | El `ctx` de un `ValueError` trae la excepción, que no es JSON |
 
-## Un validador es un criterio de exclusión del protocolo, en código
-
-```python ObservacionIris {resaltar=1,5-6}
-@field_validator('especie_taxonomica')
-@classmethod
-def validar_factor_categorico(cls, valor: str) -> str:
-    valor_limpio = valor.strip().lower()
-    if valor_limpio not in cls.ESPECIES_PERMITIDAS:
-        raise ValueError(
-            f"Anomalía Taxonómica. Especie no reconocida: '{valor}'. "
-            f"El hiperespacio poblacional permite: {cls.ESPECIES_PERMITIDAS}"
-        )
-    return valor_limpio
-```
-
-`raise ValueError` **rechaza**; `return` deja pasar el valor, aquí ya normalizado.
+> En un validador, lo que no es un error de validación sigue de largo.
 
 ???
-Del ejemplo del dataset iris (sección 4, 2.3). Un nivel fantasma como «rosa» crearía grados de libertad espurios en un ANOVA. Notar que el validador también normaliza (`strip().lower()`): valida y transforma a la vez, como pregunta la sustentación 5.
+Un before debe revisar el tipo de lo que recibe, como numero_colombiano con isinstance. El estándar de JSON no admite NaN ni infinito (Bray, 2017, §6), pero el módulo json de Python los acepta por defecto. El ejemplo de la documentación de FastAPI pasa los errores por jsonable_encoder. Con un ValueError y el manejador por defecto sale 422 sin problema.
 
-## Limpiar el formato: `before`. Comprobar la regla: `after`.
+Transición: además de validadores, los tipos ya dicen mucho.
 
-::: flujo
-1. **Dato crudo** — str, int, dict… sin validar
-2. **mode='before'** — `"1,234.56"` → `"1234.56"`, `"NA"` → `None`
-3. **Coerción** — `"4"` → `4`, o `ValidationError`
-4. **mode='after'** — rango y dominio, sobre el tipo ya seguro
-5. **Valor validado** — listo para el análisis
-:::
-
-???
-Es el diagrama 2.2 del material, «Arquitectura del pipeline de validación por campo», que proyectado no se lee: aquí va como flujo. La pregunta que sigue muestra qué pasa si se confunden.
-
-## El rango 1–6 en `mode='before'`, y llega `"3"` {.pregunta tipo=E2}
-
-Su validador de **estrato socioeconómico** comprueba que el valor esté entre 1 y 6. Lo declaró con `mode='before'`, y el JSON trae el estrato como el string `"3"`.
-
-¿Qué responde la API?
-
-::: respuesta Ni 200 ni 422: un error del servidor
-En `before` el valor todavía es `"3"`, y `1 <= "3"` lanza **`TypeError`**. Pydantic no lo convierte en error de validación: sale como 500. La regla de rango va en `after`, cuando ya es `int`.
-:::
-
-???
-Pregunta 4 de sustentación. Comprobado con Pydantic 2.13: el `TypeError` sube tal cual. Buena ocasión para decir que un validador solo produce 422 si lanza `ValueError` o `AssertionError`.
-
-## ¿Qué está mal en este validador? {.pregunta tipo=E3}
-
-```python
-@field_validator('edad')
-@classmethod
-def validar_edad(cls, v: int) -> int:
-    if v < 0:
-        return abs(v)
-    return v
-```
-
-::: respuesta Corrige en silencio
-Convierte −25 en 25 y **esconde** el fallo del instrumento. Lo correcto es rechazar: `raise ValueError(f"Edad con valor negativo detectado: {v}. ...")`.
-:::
-
-???
-Ejercicio 2 de la sección 4 (2.4), sin los comentarios que delatan la respuesta. El material llama a esto «mutación silenciosa». La alternativa de apartar el dato para revisarlo (*dead letter queue*) está en el mismo ejercicio.
-
-## Del ejemplo iris salen 3 rechazos de 15: una tasa del 20 %
-
-| Índice | Valor | Validador | Por qué |
-|---|---|---|---|
-| 3 | `sepal_length = -5.1` | `auditar_axiomas_biologicos` | Una longitud no es negativa |
-| 7 | `petal_length = 85.0` | `auditar_axiomas_biologicos` | Probable error de mm a cm |
-| 11 | `especie = "rosa"` | `validar_factor_categorico` | Nivel fuera del factor |
-
-Por encima del 5 % de exclusión, hay que **investigar el mecanismo**.
-
-???
-La tasa del 20 % es deliberada, para el ejercicio. El decorador `@cronometrar_bootstrap` del mismo ejemplo mide cuánto cuesta validar; queda para la lectura.
-
-## Cada rechazo es un dato faltante que usted fabricó {.idea icono=fa-scale-balanced}
-
-Si los rechazos caen en los extremos reales —los centenarios legítimos que una regla `le=120` expulsa—, el mecanismo es **MNAR** y la muestra que queda está sesgada.
-
-???
-Es el cierre del pliegue sobre la taxonomía de Rubin (sección 4): rechazos estructurales tienden a ser MCAR; rechazos que se concentran en valores extremos, MNAR. Por eso la bitácora de exclusiones no es burocracia.
-
-# Modelos anidados: la forma del diseño {seccion=modulo-3}
-
-> Si su dato tiene bloques y unidades, su modelo también debería tenerlos.
-
-???
-23 minutos, la sección más larga. Si el tiempo aprieta, el material dice que es la que mejor aguanta quedar como lectura: en ese caso, dar solo las tres primeras diapositivas y la pregunta.
-
-## Un modelo anidado tiene la forma de una parcela dividida {columnas=5:4}
-
-![Topología de anidamiento del material](recursos/m7/modulo-3-1.svg){alto=470}
-
-|||
-
-- **Contenedor** — `SesionDinamometro`: el bloque, la parcela entera
-- **`List[...]`** — la agrupación de unidades dentro del bloque
-- **Anidado** — `EnsayoVehiculo`: la unidad observacional
-
-Misma forma, distinto contexto.
-
-???
-Es el diagrama 3.2 del material. «Isomorfo» asusta en el texto; en voz alta es «tienen la misma forma», como dos organigramas con los mismos niveles.
-
-## Aplanar la jerarquía en una tabla pierde la correlación intraclase
-
-- La tabla rectangular **repite** el contexto del bloque en cada fila
-- Las observaciones de un mismo bloque no son independientes
-- Tratarlas como si lo fueran infla el tamaño de muestra efectivo
-
-$$ \text{ICC} = \frac{\sigma^2_{\text{entre}}}{\sigma^2_{\text{entre}} + \sigma^2_{\text{dentro}}} $$
-
-???
-Ecuación 3.2 del material. Es el argumento estadístico del anidamiento: pseudorreplicación. El caso de COVID en regiones del NHS (Dhada y Labra Montes, 2024) queda para la lectura.
-
-## Una sola línea anida el nivel micro dentro del macro
-
-```python {resaltar=11}
-# 1. NIVEL MICRO: Sub-modelo dependiente (Unidad observacional)
-class EnsayoVehiculo(BaseModel):
-    id_vehiculo: str = Field(min_length=2)
-    cilindros_motor_cyl: int
-    peso_wt: float = Field(..., gt=0.0, le=10.0)
-
-# 2. NIVEL MACRO: Modelo Principal Contenedor (Bloque experimental)
-class SesionDinamometro(BaseModel):
-    id_sesion_laboratorio: str = Field(pattern=r'^SES-\d{4}-[A-Z]{2}$')
-    investigador_responsable: str = Field(min_length=3)
-    ensayos_experimentales: List[EnsayoVehiculo]
-```
-
-Cada nivel lleva sus reglas: el patrón del bloque, el rango de cada unidad.
-
-???
-Recortado de la sección 5 (3.3): sin las `description`, sin `millas_por_galon_mpg` ni `caballos_fuerza_hp`, que repiten el patrón de `peso_wt`. Validar la sesión con `model_validate` valida también cada vehículo, en cascada.
-
-## El bloque exige su tamaño de muestra
-
-```python SesionDinamometro {resaltar=6}
-@field_validator('ensayos_experimentales')
-@classmethod
-def validar_potencia_muestral_del_bloque(
-    cls, ensayos_vector: List[EnsayoVehiculo]
-) -> List[EnsayoVehiculo]:
-    if len(ensayos_vector) < 3:
-        raise ValueError(
-            f"Insuficiencia de Grados de Libertad: El diseño estadístico "
-            f"exige al menos 3 vehículos por sesión. Recibidos: {len(ensayos_vector)}"
-        )
-    return ensayos_vector
-```
-
-La sesión `SES-2024-CC`, con 2 vehículos, se rechaza **entera**.
-
-???
-Con menos de 3 unidades no se estima la varianza intrabloque. Es un validador del nivel macro que mira la colección, no a cada unidad.
-
-## El tercer vehículo trae 5 cilindros {.pregunta tipo=E2}
-
-Una sesión con tres ensayos; el tercero tiene `cilindros_motor_cyl = 5` (solo se admiten 4, 6 y 8).
-
-¿Se rechaza solo ese vehículo o la sesión completa? ¿Qué dice el error?
-
-::: respuesta La sesión completa, y el error dice dónde
-```text
-('ensayos_experimentales', 2, 'cilindros_motor_cyl')  value_error
-```
-Si una unidad del bloque está corrupta, todo el bloque queda bajo sospecha.
-:::
-
-???
-Ejercicio 1 de la sección 5 (3.5); el material usa el décimo vehículo, aquí el tercero. Comprobado: la ruta del error incluye el índice. El ejercicio pide además la alternativa que aparta solo el vehículo inválido: buen puente con la práctica.
-
-## Cuando la regla cruza campos, va en `model_validator`
-
-```python AdmisionDiaria {resaltar=1,3}
-@model_validator(mode='after')
-def validar_coherencia_admisiones(self):
-    if self.admisiones_uci > self.admisiones_nuevas:
-        raise ValueError(
-            f"Incoherencia lógica: admisiones UCI ({self.admisiones_uci}) "
-            f"no puede superar admisiones totales ({self.admisiones_nuevas})"
-        )
-    return self
-```
-
-Un `field_validator` ve un campo; `model_validator` ve el registro entero.
-
-???
-Del caso epidemiológico de la sección 5 (3.4): UCI es un subconjunto de las admisiones. Mismo patrón que la pregunta avanzada de la sección 4: `fecha_alta >= fecha_ingreso` en un estudio de supervivencia.
-
-# El rechazo que explica su motivo {seccion=modulo-4}
-
-> Si sus validadores solo saben decir «no», su API es tan difícil de usar como un formulario que se pone rojo sin decir dónde.
-
-???
-10 minutos. La frase es de la motivación del capítulo.
-
-## 422: el JSON llegó bien; el dato no cumple el dominio {columnas=1:1}
-
-- **422** — sintaxis correcta, contenido fuera de las reglas: edad = 200
-- **409** — petición válida que **choca** con lo que ya hay: el sujeto ya fue registrado
-
-La respuesta dice qué campo, qué regla y por qué.
-
-|||
-
-```text Respuesta de FastAPI a edad = 200
-HTTP 422 Unprocessable Entity
-
-{"detail": [{
-  "type": "less_than_equal",
-  "loc": ["body", "edad"],
-  "msg": "Input should be less than or equal to 120",
-  "input": 200
-}]}
-```
-
-???
-Respuesta real de FastAPI 0.141. OJO: la tabla 4.1.2 del material dice que un JSON mal formado (sin comilla de cierre) da 400; en FastAPI da 422 con `type: json_invalid`. Por eso aquí no se proyecta la fila del 400: ver la nota de entrega.
-
-## `loc`, `type` y `msg`: dónde, qué regla y por qué
-
-```python {resaltar=5,7,9}
-try:
-    sujeto = ObservacionDemografica.model_validate(registro)
-    sujetos_validados.append(sujeto)
-except ValidationError as error_auditoria:
-    errores = error_auditoria.errors()
-    for fallo in errores:
-        campo = ' -> '.join(str(x) for x in fallo['loc'])
-        print(f"   Campo: {campo}")
-        print(f"   Tipo:  {fallo['type']}")
-#>    Campo: edad_biologica
-#>    Tipo:  greater_than_equal
-```
-
-???
-De `procesar_lote_muestral` (sección 6, 4.3), recortado: sin el bucle externo ni el `print` del mensaje. La salida es la del sujeto 1002, edad −15, comprobada. El sujeto 1005, «preescolar», da `literal_error`.
-
-## ¿Qué pierde este código? {.pregunta tipo=E3}
-
-```python
-def procesar_datos(lista_datos):
-    resultados = []
-    for dato in lista_datos:
-        try:
-            resultado = Modelo.model_validate(dato)
-            resultados.append(resultado)
-        except Exception:
-            pass
-    return resultados
-```
-
-::: respuesta Todo rastro de lo que excluyó
-`except Exception: pass` se traga los rechazos: no queda qué se excluyó ni por qué, no hay diagrama STROBE posible y los que sobreviven sesgan el análisis. Capture `ValidationError` y registre cada exclusión.
-:::
-
-???
-Ejercicio 2 de la sección 6 (4.4). Además atrapa errores que no son de validación: un fallo del propio código también desaparecería.
-
-## La bitácora de exclusiones es su diagrama STROBE
+## Tres anotaciones dicen la regla una vez y la publican en `/docs` {fuente="Pydantic (s. f.-d), «Using the annotated pattern»; Python Software Foundation (s. f.-b), typing.Literal"}
 
 ::: tarjetas {columnas=3}
-### Registrar
-Momento, sujeto, campo, tipo de error, mensaje y valor rechazado
-### Reportar
-El flujo de participantes que piden CONSORT y STROBE
-### Diagnosticar
-Fallas del instrumento y el mecanismo de pérdida: MCAR, MAR, MNAR
+### `Literal`
+`Literal["historico"]`: el campo vale exactamente eso. En el esquema queda como `const`.
+
+### Un tipo con nombre
+`Nivel = Annotated[float, Field(gt=0.5, lt=1, …)]` valida la consulta y el campo de `Metodo`.
+
+### `description`
+Solo cambia el esquema JSON, y del esquema llega a `/docs`.
 :::
 
 ???
-Es la clase `BitacoraAuditoria` de la sección 6: el ejemplo completo está en el material. Sin registro de exclusiones, reportar el flujo de un estudio es imposible.
+El día que el servicio calcule un VaR paramétrico, Literal pasa a tener dos valores y el esquema lo publica. Con Nivel, la regla no puede quedar distinta en los dos sitios. La salida de demo_tipos.py muestra que el límite y la descripción llegaron al parámetro de la consulta sin escribirlos dos veces.
 
-# Cierre y práctica {seccion=modulo-6}
+Transición: una trampa de los patrones de texto.
 
-## Lo que se llevan hoy {.cierre}
+## Por defecto, `\d` deja pasar dígitos arábigo-índicos {columnas=3:2 fuente="The Rust Project Developers y Gallant (s. f.), «Perl character classes (Unicode friendly)»; Pydantic (s. f.-a), regex_engine"}
 
-- El tipo es el libro de códigos: `Annotated`, `Literal` y `Optional` dicen **qué** valor entra
-- Limpiar el formato en `before`; comprobar la regla en `after`
-- Rechazar, no corregir en silencio, y registrar por qué
-- Un modelo anidado tiene la forma del diseño; un error adentro rechaza el bloque
-- El 422 explica: `loc`, `type` y `msg`
+```python demo_regex.py {resaltar=2,6}
+class ConD(BaseModel):
+    codigo: Annotated[str, Field(pattern=r"^\d{6}$")]
+
+
+class ConClase(BaseModel):
+    codigo: Annotated[str, Field(pattern=r"^[0-9]{6}$")]
+```
+
+|||
+
+```text Salida
+'١١٠١١١' con ConD: pasa
+'١١٠١١١' con ConClase:
+   string_pattern_mismatch
+```
+
+Si la regla es «seis dígitos del 0 al 9», escriba `[0-9]`.
 
 ???
-Recordar que el capítulo es el más largo del curso: el material dice qué es de clase y qué de consulta, en «Antes de empezar».
+Pydantic valida los patrones, por defecto, con el motor rust-regex (Pydantic, s. f.-a, regex_engine), y en él \d reconoce cualquier dígito decimal de Unicode. Hasta int() convierte el texto. Se quitaron las dos líneas de '110111', que pasa con ambos, y el bucle.
 
-## Práctica guiada: la API de encuestas poblacionales
+Transición: hay reglas que ningún tipo puede escribir, porque dependen de los datos.
+
+# Las reglas que dependen de los datos {seccion=reglas}
+
+> La petición está bien escrita. ¿Los datos alcanzan para contestarla?
+
+???
+Unos 21 minutos: aquí se contesta la pregunta del principio.
+
+Transición: primero, predecir con noviembre.
+
+## Noviembre tiene 17 observaciones. ¿Qué responde `cap-07` al 95 % y al 90 %? {.pregunta tipo=E2 fuente="Capítulo 7, §4: demo_reglas.py"}
+
+- 200 al 95 % y 200 al 90 %, con dos VaR distintos entre sí
+- 422 al 95 % y 200 al 90 %: al 90 bastan 10
+- 422 al 95 % y 422 al 90 %: noviembre es una muestra corta
+- 200 al 95 % y 422 al 90 %: un nivel menor pide más datos
+
+::: respuesta
+**422 al 95 % y 200 al 90 %: al 90 bastan 10.** 17 observaciones dan 16 rendimientos, y al 95 % hacen falta 20.
+:::
+
+???
+En cap-06, el VaR de noviembre al 95 % respondía 200 con 5 229 287,13 pesos. Hacer votar antes de revelar y relacionar con los votos del principio. El 95 % ya se conoce por el mensaje de Metodo; el 90 % hay que calcularlo.
+
+Transición: la cuenta general.
+
+## `trm-api` exige al menos un rendimiento en la cola: \(n \ge 1/(1-\alpha)\) {fuente="Capítulo 7, §4"}
+
+$$ n\,(1-\alpha) \ge 1 \quad\Longleftrightarrow\quad n \ge \frac{1}{1-\alpha} $$
+
+| Nivel \(\alpha\) | 90 % | 95 % | 99 % |
+|---|---|---|---|
+| Mínimo de rendimientos | 10 | 20 | 100 |
+
+> Es el mínimo que adopta el capítulo para `trm-api`; no es una garantía.
+
+???
+Es un criterio: pide que n(1 − α) llegue a 1. En el código, el techo se toma después de redondear: en punto flotante, 1/(1 − 0,9) da 10.000000000000002 y sin round(…, 9) se exigirían 11.
+
+Transición: la salida del guion.
+
+## Al 95 %, el servicio se niega; al 90 %, responde {fuente="Capítulo 7, §4: salida de demo_reglas.py"}
+
+```text Noviembre, exportación de 120 000 USD
+Noviembre al 95%: 422
+   [{'campo': 'metodo', 'valor': {'nivel': 0.95, 'n_rendimientos': 16},
+     'regla': 'pocas_observaciones',
+     'motivo': 'con 16 rendimientos ninguno queda en la cola del 5%:
+                un VaR al 95% necesita al menos 20',
+     'contexto': {'n': 16, 'nivel': '95%', 'cola': '5%', 'minimo': 20}}]
+Noviembre al 90%: 200
+   {'metodo': {'nombre': 'historico', 'nivel': 0.9, 'n_rendimientos': 16},
+    'var_cop': 1386704.03}
+```
+
+???
+Las líneas se partieron. Notar que el rechazo es un objeto que se puede programar: campo, regla y contexto. Falta la otra regla del puente del capítulo 6, la de los huecos.
+
+Transición: si falta una observación en medio.
+
+## Si dos vigencias no se tocan, `Muestra` rechaza la serie {fuente="Capítulo 7, §4: src/modelos.py de trm-api en cap-07"}
+
+```python src/modelos.py {resaltar=3,5-6}
+    @model_validator(mode="after")
+    def sin_huecos(self) -> "Muestra":
+        if self.huecos:
+            h = self.huecos[0]
+            raise PydanticCustomError(
+                "hueco_en_la_serie",
+                …
+                {"vence": h.vence.isoformat(), "sigue": h.sigue.isoformat(),
+                 "huecos": len(self.huecos)},
+            )
+        return self
+```
+
+???
+La línea del mensaje se quitó: dice «faltan observaciones entre la que vence el {vence} y la que empieza el {sigue}: el rendimiento que las une no cubre los días que el resto». Cada observación rige desde su desde hasta su hasta, y la siguiente empieza al día siguiente. Si no se tocan, faltan observaciones y el rendimiento que las une cubre días que nadie vio. Quitando la fila del 10 de noviembre llegan dos rechazos a la vez: el hueco entre el 9 y el 11, y 15 rendimientos que no alcanzan para el 95 %.
+
+Transición: ¿y por qué no contar días entre observaciones?
+
+## Contar más de cinco días entre observaciones deja el hueco sin ver {columnas=1:1 .arriba fuente="Capítulo 7, §4: demo_equivalencia.py, noviembre sin la fila del 10"}
+
+```python Versión A (trm-api)
+def huecos(o):
+    return [(a, b) for a, b in zip(o, o[1:])
+            if (b.desde - a.hasta).days != 1]
+```
+
+::: revelar
+**Lo encuentra:** la vigencia vence el 9 y la siguiente empieza el 11.
+:::
+
+|||
+
+```python Versión B
+def huecos(o):
+    return [(a, b) for a, b in zip(o, o[1:])
+            if (b.desde - a.desde).days > 5]
+```
+
+::: revelar
+**No lo ve:** del 7 al 11 hay cuatro días, lo que dura un puente festivo normal.
+:::
+
+???
+Preguntar cuál encuentra el hueco antes de revelar. La observación del sábado 7 rige hasta el lunes 9 y la siguiente empieza el miércoles 11: falta el martes 10. B solo mira cuántos días hay entre dos fechas desde.
+
+Transición: estas reglas no se pueden comprobar al recibir la petición.
+
+## Dentro de la ruta, el `ValidationError` se relanza como 422 {fuente="Ramírez (s. f.-c), «Override request validation exceptions»; capítulo 7, §4: salida de demo_relanzar.py"}
+
+```python src/routers/exposiciones.py {resaltar=8-9}
+    try:
+        calculo = _Calculo.model_validate({
+            "muestra": {
+                …
+            },
+            "metodo": {"nivel": nivel,
+                       "n_rendimientos": max(len(observaciones) - 1, 0)},
+        })
+    except ValidationError as e:
+        raise RequestValidationError(e.errors(include_url=False))
+```
+
+| | Sin relanzar | Relanzado |
+|---|---|---|
+| `demo_relanzar.py` responde | 500 | 422 `pocas_observaciones` |
+
+???
+Recortado: los datos de muestra están en la sección 4. _Calculo agrupa muestra y método para que lleguen los dos errores juntos. FastAPI tiene manejador para RequestValidationError; un ValidationError que se escapa de la ruta es una excepción cualquiera. Para una regla sin modelo, como el rango de una sola observación en /trm/rendimientos, está servicio.rechazar.
+
+Transición: busquen el error en esta otra versión.
+
+## Con noviembre al 95 % no llega un 422. ¿Qué línea causa el fallo? {.pregunta tipo=E3}
+
+```python
+def var_historico(exposicion_id: int,
+                  rango: Annotated[RangoFechas, Query()],
+                  nivel: Annotated[Nivel, Query()] = 0.95) -> RespuestaVaR:
+    exposicion = _buscar(exposicion_id)
+    serie = servicio.serie_o_502(rango.desde, rango.hasta)
+    n = len(serie) - 1
+    if n < math.ceil(round(1 / (1 - nivel), 9)):
+        raise ValueError(f"con {n} rendimientos no alcanza")
+    ...
+```
+
+::: respuesta
+**La del `raise ValueError(…)`.** En el cuerpo de la ruta, un `ValueError` no es un error de validación: sale como 500. La cuenta está bien.
+:::
+
+???
+Solo dentro de un validador de Pydantic un ValueError se vuelve error de validación. Dos arreglos: lanzar la regla desde un modelo y relanzar su ValidationError, o llamar a servicio.rechazar.
+
+Transición: queda un detalle del capítulo 6 sobre la palabra «diario». Apliquémoslo a un informe.
+
+## Un comité lee «VaR diario al 95 %: 5,79 millones». ¿Qué le diría? {.pregunta tipo=E8 fuente="Capítulo 7, §4: medido con los datos de trm-api"}
+
+- Nada: un rendimiento entre observaciones es un rendimiento diario
+- Que el horizonte no es un día: 50 de 213 rendimientos cubren de 2 a 5
+- Que hay que quitar los rendimientos de fin de semana para que sea diario
+- Que el VaR con 213 rendimientos es diario y con 16 no lo es
+
+::: respuesta
+**Que el horizonte no es un día: 50 de 213 rendimientos cubren de 2 a 5.** La cifra es la de «una observación a la siguiente».
+:::
+
+???
+Pedir la respuesta antes de revelar; la tabla de la diapositiva siguiente muestra la cuenta. Casi una cuarta parte de los rendimientos cubre más de un día. Corregirlo exige un supuesto sobre cómo escala el riesgo con el tiempo, que hay que declarar si se hace.
+
+Transición: la cuenta, días por rendimiento.
+
+## No todos los rendimientos cubren un día, y la respuesta lo dice {columnas=2:3 fuente="J.P. Morgan y Reuters (1996), p. 6; capítulo 7, §4: demo_horizonte.py"}
+
+| Días que cubre | Rendimientos |
+|---|---|
+| 1 | 163 |
+| 2 | 2 |
+| 3 | 28 |
+| 4 | 19 |
+| 5 | 1 |
+
+|||
+
+- El VaR se define sobre un horizonte fijado de antemano
+- `Muestra` lo cuenta en `dias_por_rendimiento`
+- `trm-api` no lo corrige: llevar cada rendimiento a un día exige un supuesto que el curso no ha presentado
+
+???
+Son los 213 rendimientos de enero a noviembre. Los de cuatro días casi siempre empiezan un sábado antes de un lunes festivo; el de cinco va del jueves 2 al lunes 6 de abril. Es honestidad estadística: si no se corrige, se declara.
+
+Transición: la cifra necesita viajar acompañada.
+
+# La cifra viaja con su muestra {seccion=anidada}
+
+> Un VaR plano no dice con qué se calculó. ¿Cómo se lee?
+
+???
+Unos 7 minutos.
+
+Transición: el modelo de la respuesta.
+
+## La respuesta se organiza por lo que significa cada parte {fuente="Ramírez (s. f.-b), «Nested Models»; capítulo 7, §5: demo_anidada.py"}
+
+```python src/modelos.py {resaltar=3-6,9}
+class RespuestaVaR(BaseModel):
+    …
+    exposicion: Exposicion
+    muestra: Muestra
+    metodo: Metodo
+    trm_cierre: ObservacionTRM = Field(
+        …
+    )
+    var_cop: float = Field(
+        …
+    )
+```
+
+> Con enero a noviembre, `var_cop` es 5 787 846,92: el mismo VaR del capítulo 6, con todo lo que hace falta para leerlo.
+
+???
+Se quitaron la docstring y las dos descripciones. Exposicion es la del capítulo 6, ObservacionTRM la del 4, y Muestra y Metodo las de hoy. En cap-06 todo salía al mismo nivel. La respuesta completa está impresa en la sección 5: muestra de 214 observaciones y 213 rendimientos, nivel 0,95.
+
+Transición: el anidamiento también ordena los errores.
+
+## El `loc` de un error es el camino desde la raíz {.plena fuente="Pydantic (s. f.-b), introducción; capítulo 7, §5: demo_anidada.py"}
+
+![RespuestaVaR y sus modelos anidados, con el loc de un error](recursos/m7/anidada-1.svg){alto=460}
+
+???
+Se dañó el sigue del primer hueco con el texto «el martes». El loc es ('muestra', 'huecos', 0, 'sigue') y el tipo date_from_datetime_parsing. Si falla un hijo, no hay padre a medias: RespuestaVaR no se construye. El componente interactivo ArbolRespuesta está en el material.
+
+Transición: ¿y si el que se equivoca es el servidor?
+
+## La ruta devuelve un `Metodo` sin `n_rendimientos`. ¿Qué código recibe el cliente? {.pregunta etiqueta="Pregunta para la clase" fuente="Ramírez (s. f.-d), «Validate the returned data»"}
+
+::: respuesta
+**Un 500, no un 422.** La culpa no es del cliente: el código de la aplicación está roto. El `loc` empieza por `response`.
+:::
+
+???
+Es demo_respuesta_invalida.py: el tipo de retorno valida lo que la ruta devuelve y FastAPI responde con error del servidor en lugar de entregar datos incorrectos. La salida del error es (('response', 'n_rendimientos'), 'missing').
+
+Transición: volvamos a los errores del cliente y démosles una sola forma.
+
+# Un solo 422 {seccion=rechazos}
+
+> Dos clientes, dos formatos de error. ¿Cuál de los dos lee el suyo?
+
+???
+Unos 17 minutos.
+
+Transición: primero, qué significa el código.
+
+## 422: la petición se entiende, pero no se puede procesar {fuente="Fielding et al. (2022), §15.5.21"}
+
+- El tipo de contenido se entiende y la sintaxis es correcta
+- Un `nivel` de 1,2 está bien escrito y no tiene sentido
+- Noviembre está bien escrito y no alcanza para el 95 %
+
+> El cuerpo por defecto usa nombres de Pydantic y un NaN lo tumba.
+
+???
+Hoy se llama Unprocessable Content; viene de WebDAV (Dusseault, 2007, §11.2), donde era Unprocessable Entity. El RFC lo define sobre el contenido; FastAPI lo usa también para la consulta y trm-api sigue esa convención. La anatomía del detail se vio en el capítulo 4.
+
+Transición: se cambia con un manejador.
+
+## Un manejador propio da a todo 422 el mismo cuerpo {fuente="Ramírez (s. f.-c), «Override request validation exceptions»"}
+
+```python src/app.py {resaltar=1,13-14}
+@app.exception_handler(RequestValidationError)
+async def rechazo_explicado(request: Request,
+        exc: RequestValidationError) -> JSONResponse:
+    rechazos = [
+        Rechazo(
+            campo=".".join(str(parte) for parte in e["loc"]),
+            valor=_a_json(e.get("input")),
+            …
+        )
+        for e in exc.errors()
+    ]
+    …
+    return JSONResponse(status_code=422,
+        content=Rechazos(rechazos=rechazos).model_dump(mode="json"))
+```
+
+???
+Recortado: faltan la docstring, regla=e["type"], motivo=e["msg"], el contexto, que deja fuera la excepción, y la línea de la bitácora. El manejador no inventa nada: renombra lo que Pydantic ya trae. _a_json escribe NaN e infinito como texto. Como las reglas de la sección 4 pasan por aquí, todos los 422 salen iguales. No copiar desde la diapositiva.
+
+Transición: antes y después, lado a lado.
+
+## La información es la misma; cambian los nombres y el NaN ya no tumba el servicio {fuente="Capítulo 7, §6: demo_rechazos.py y tests/test_validacion.py"}
+
+| | Por defecto | Con `rechazo_explicado` |
+|---|---|---|
+| La lista | `detail` | `rechazos` |
+| Dónde | `"loc": ["body", "monto_usd"]` | `"campo": "body.monto_usd"` |
+| Qué llegó | `"input": 0` | `"valor": 0` |
+| Qué regla | `"type": "greater_than"` | `"regla": "greater_than"` |
+| Por qué | `"msg": …` | `"motivo": …` |
+| Con qué datos | `"ctx": {"gt": 0.0}` | `"contexto": {"gt": 0.0}` |
+| Un NaN en el cuerpo | 500 | 422, con `"valor": "nan"` |
+
+???
+Es POST /exposiciones con monto_usd igual a cero. El componente DosFormatos del material permite compararlos.
+
+Transición: sigamos una petición de principio a fin.
+
+## De la consulta al 422 propio hay dos validaciones
 
 ::: flujo
-1. **Modelos** — `Encuestado`, `RespuestaEncuesta` y `EncuestaCompleta`, anidados
-2. **Validadores** — edad, estrato 1–6, departamento, Likert; uno `before` y otro `after`
-3. **Endpoints** — CRUD más `/encuestas/estadisticas/`
-4. **Errores** — un manejador de 422 que explique cada campo
-:::
-
-::: info Sustentación
-Puede usar IA, pero debe explicar cada línea. Las 15 preguntas de la sección 9 son las de la sustentación.
+1. **La petición** — `desde`, `hasta` y `nivel` con `RangoFechas` y `Nivel`
+2. **La ruta** — Busca la exposición y pide la serie
+3. **Los datos** — `_Calculo` valida y `Metodo` rechaza: faltan datos
+4. **Se relanza** — El `ValidationError` sale como error de la petición
+5. **El manejador** — Arma `Rechazos`, escribe en la bitácora y responde 422
 :::
 
 ???
-Los 180 minutos de práctica. El enunciado completo, con requerimientos técnicos (venv, Git, estructura, Swagger) y rúbrica, está en la sección 8 del material: proyectarlo desde ahí.
+Es el ejercicio de ordenar pasos de la sección 6; se puede pedir el orden antes de proyectar. El tipo del paso 3 es pocas_observaciones y el del paso 4, RequestValidationError. Primero se valida lo que llega; las reglas que dependen de los datos solo corren cuando la ruta ya tiene la serie.
+
+Transición: falta que la documentación diga lo mismo.
+
+## Con el manejador, pero sin `responses=`, ¿qué publica `/docs` para el 422? {.pregunta tipo=E2}
+
+- Rechazos, porque FastAPI lee el manejador registrado
+- Nada: el 422 desaparece del esquema
+- HTTPValidationError, el cuerpo por defecto
+- Un error al generar el esquema de la API
+
+::: respuesta
+**HTTPValidationError, el cuerpo por defecto.** FastAPI no lee el cuerpo del manejador: el manejador y `responses=RECHAZOS` van juntos.
+:::
+
+???
+El caso inverso también miente: el router declara Rechazos, pero sin manejador sale detail. tests/test_contrato.py de cap-07 comprueba que las rutas con parámetros publican Rechazos en el 422 (Ramírez, s. f.-a, «Additional Response with model»).
+
+Transición: cada rechazo deja además una huella.
+
+## La bitácora dice qué reglas rechazan más {columnas=1:1 fuente="Nottingham et al. (2023), §1 y §3; capítulo 7, §6: demo_rechazos.py"}
+
+```text trm_api.rechazos
+bitácora | POST /exposiciones:
+  2 rechazo(s)
+  ['greater_than',
+   'string_too_short']
+```
+
+- Peticiones rechazadas y reglas que rechazan no son la misma cuenta
+- Si `pocas_observaciones` sale a diario, el nivel por defecto pide más datos de los que hay
+
+|||
+
+### Problem Details (RFC 9457)
+
+- `application/problem+json`: `type`, `status`, `title`, `detail`, `instance`
+- Cada tipo de problema agrega los suyos: el ejemplo del RFC agrega `errors`, parecido a `Rechazos`
+- `trm-api` no lo adopta completo; con terceros que no controla, conviene
+
+???
+La línea de la bitácora se partió. Adoptar el estándar cambiaría también el Error {detail} del 404, el 409 y el 502 del capítulo 6. Si pocas_observaciones aparece todos los días, no es que los clientes se equivoquen.
+
+Transición: ¿sabrían actuar ante un rechazo?
+
+## Llegan `hueco_en_la_serie` y `pocas_observaciones` (15 rendimientos al 95 %). ¿Qué hace? {.pregunta tipo=E7 fuente="Capítulo 7, §6"}
+
+- Esperar a que llegue la fila del 10 y repetir la misma consulta
+- Bajar el nivel al 90 %, porque así desaparecen los dos rechazos
+- Resolver el hueco y, además, ampliar el rango o bajar el nivel
+- Reportar un error del servidor, porque un 422 no depende del cliente
+
+::: respuesta
+**Resolver el hueco y, además, ampliar el rango o bajar el nivel.** Son reglas independientes: aun con la fila del 10, noviembre tiene 16 rendimientos, y el hueco no depende del nivel.
+:::
+
+???
+El cuerpo completo está en la sección 6: hueco entre el 9 y el 11 de noviembre, y n = 15 con mínimo 20.
+
+Transición: ahora, ustedes.
+
+# Práctica y cierre {seccion=autonomo}
+
+> ¿Su API sabe decir que no, y por qué?
+
+???
+Unos 9 minutos, más la práctica de la sesión.
+
+Transición: el reto de hoy, en trm-api.
+
+## El reto: las dos reglas del VaR y el 422 propio
+
+::: flujo
+1. **Modelos** — `Nivel`, `Metodo` y `Muestra`, con `PydanticCustomError`
+2. **La ruta** — Devuelve `RespuestaVaR` y relanza lo que no pasa
+3. **El 422** — Manejador propio y `Rechazos` en `responses=`
+4. **Pruebas** — Una por regla, el NaN y el 422 en `/openapi.json`
+:::
+
+**Entregas:** el enlace a su copia de `trm-api`, con un commit por paso.
+
+???
+Se parte de cap-06 y se actualizan las pruebas de ese capítulo que cambian. Cómo saber que está bien: noviembre al 95 % da 422 con contexto n = 16 y mínimo 20; al 90 %, var_cop 1386704.03; enero a noviembre, 5787846.92; sin la fila del 10, dos rechazos; un NaN da 422; y python -m pytest pasa con el Wi-Fi apagado.
+
+Transición: y en el proyecto propio.
+
+## El trabajo autónomo lleva lo mismo a su proyecto {fuente="Capítulo 7, §7: adaptada de la rúbrica de la versión anterior del capítulo"}
+
+| Criterio | % | Para lograrlo |
+|---|---|---|
+| Rangos lógicos | 20 | Cada campo con su límite, o el README dice por qué no |
+| Rango estadístico | 20 | Referencia reproducible y política (marcar o rechazar) justificada |
+| Descripciones | 15 | Todos los campos con `description`, visible en `/docs` |
+| El 422 propio | 20 | Un solo cuerpo, sin 500 con NaN, publicado en `/docs` |
+| Pruebas | 25 | Sin red: una por regla y una del contrato |
+
+???
+Además, al menos una regla con PydanticCustomError. Alimenta el criterio C4 del Taller del Corte II, que ya evalúa los capítulos 6 y 7: no se califica dos veces. Condición de entrada: trabajo propio; si coincide con trm-api o con el de otra persona, o usa IA sin declarar, no entra a calificación. La fecha la fija el docente en la plataforma. El docente puede pedir que expliquen de dónde sale cada umbral.
+
+Transición: volver a la pregunta del principio.
+
+## Lo que se lleva hoy {.cierre fuente="Capítulo 7, §4 y §8"}
+
+- **No alcanzan:** 16 rendimientos no bastan al 95 %, que pide 20; al 90 % bastan 10
+- El servicio se niega con un 422 que trae la regla, el motivo y los números
+- Lo improbable se marca, no se rechaza; al servir se rechaza lo imposible y lo que no alcanza para calcularse
+- La cifra viaja con su muestra y su método
+- El manejador y `responses=` van juntos
+
+???
+Volver a los votos del principio. Un 200 con 16 rendimientos tenía la misma cara que uno con cinco años de datos; ahora el servicio sabe negarse y decir por qué. Puente al capítulo 8: el umbral 0,10 y el nivel 0,95 quedaron escritos en el código; la semana siguiente pasan a una configuración que se lee al arrancar, y la fuente de la TRM se inyecta con Depends.
