@@ -754,7 +754,7 @@ const PrimeroSection = () => (
         <p>La misma página aconseja nombrar la versión de Debian, como aquí <code>bookworm</code>, si vas a instalar paquetes del sistema: así se rompe menos cuando sale una versión nueva <Cita k='docker-hub-python' loc='«python:&lt;version&gt;»' />. Debian 12 ya no recibe el soporte normal: desde el 11 de junio de 2026 está en soporte de largo plazo, hasta el 30 de junio de 2028 <Cita k='debian-doc-lts' loc='«Debian Long Term Support»' />. Le sirve a este semestre; un proyecto que empiece en 2028 debería partir de otra.</p>
 
         <Ejercicio tipo="E2"><MCQ
-            pregunta={<>Cambias el contenedor por <code>docker run --rm trm-api:primero python --version</code>. ¿Qué pasa?</>}
+            pregunta={<>Corres la imagen así: <code>docker run --rm trm-api:primero python --version</code>. ¿Qué pasa?</>}
             opciones={[
                 { texto: 'Corre la suite y después imprime la versión de Python', correcta: false },
                 { texto: 'Imprime Python 3.14.10 y no corre la suite', correcta: true, justificacion: 'Lo que va después del nombre de la imagen reemplaza el CMD. Es lo que permite entrar a mirar una imagen sin cambiarla: docker run --rm trm-api:primero ls, por ejemplo.' },
@@ -821,7 +821,7 @@ const CapasSection = () => (
         <Fuente propia>a partir de la ejecución del 2026-12-15, con <code>docker build --progress plain</code></Fuente>
         <p>El tamaño es lo de menos. Sin <code>.dockerignore</code>, <code>COPY . .</code> mete en la imagen el <code>.env</code>, la base <code>trm.db</code>, la carpeta <code>.git</code> y un entorno virtual de otro sistema. <code>trm-api</code> lo resuelve al revés de lo usual: excluye todo y nombra lo que entra.</p>
         <CodeBlock title=".dockerignore" lang="text" code={CODIGO_DOCKERIGNORE} />
-        <p>Una línea que empieza con <code>!</code> es una excepción, y gana la última que coincide con el archivo <Cita k='docker-doc-context' loc='«Negating matches»' />. La ventaja es qué pasa con un olvido: en una lista de exclusiones, lo que olvidas entra; en esta, lo que olvidas se queda afuera, y la construcción o la suite lo avisan. Le pasó a <code>trm-api</code>: sin <code>!.env.example</code>, la prueba que revisa ese archivo no lo encontraba en la imagen y pasaba sin comprobar nada. Ahora exige que el archivo exista.</p>
+        <p>Una línea que empieza con <code>!</code> es una excepción, y gana la última que coincide con el archivo <Cita k='docker-doc-context' loc='«Negating matches»' />. La ventaja es qué pasa con un olvido: en una lista de exclusiones, lo que olvidas entra; en esta, lo que olvidas se queda afuera, que es el error menos grave, pero no siempre avisa. Le pasó a <code>trm-api</code>: sin <code>!.env.example</code>, la prueba que revisa ese archivo no lo encontraba en la imagen y pasaba sin comprobar nada. Ahora exige que el archivo exista, y un olvido así rompe la suite.</p>
 
         <h3>Un secreto no se borra</h3>
         <p>¿Y si el <code>.env</code> entra y lo borras en la línea siguiente? Antes de abrir la salida, piensa qué es una capa:</p>
@@ -953,7 +953,7 @@ const MarchaSection = () => (
             enunciado={<>Este <code>Dockerfile</code> construye, y <code>docker logs</code> dice que uvicorn está corriendo. Pero <code>curl http://127.0.0.1:8000/health</code>, desde la máquina, responde <code>Empty reply from server</code>, aunque el contenedor se levantó con <code>-p 127.0.0.1:8000:8000</code>. <strong>¿Qué línea causa el problema?</strong></>}
             lang="dockerfile"
             lineas={CODIGO_DOCKERFILE_MALO}
-            lineaCorrecta={8}
+            lineaCorrecta={9}
             tipos={[
                 'Error de puerto: EXPOSE abre el 8000 dentro y falta abrirlo afuera.',
                 'Error de permisos: un usuario sin privilegios no puede abrir el puerto 8000.',

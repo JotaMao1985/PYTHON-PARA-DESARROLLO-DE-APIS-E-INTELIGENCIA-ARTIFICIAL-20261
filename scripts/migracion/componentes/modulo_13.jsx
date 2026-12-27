@@ -545,7 +545,7 @@ const EntrenarSection = () => (
             enunciado={<>Un compañero predice la volatilidad de las cinco observaciones siguientes con pandas. Partió los datos en orden y no barajó nada. Aun así, su error es sospechosamente bajo. <strong>Marca la línea que deja entrar información que no estaría disponible al predecir.</strong></>}
             lang="python"
             lineas={CODIGO_FUGA}
-            lineaCorrecta={2}
+            lineaCorrecta={3}
             tipos={[
                 'Partición: hay que barajar las filas antes de separar la prueba.',
                 'Unidades: los rendimientos deberían ir en pesos y no en porcentaje.',

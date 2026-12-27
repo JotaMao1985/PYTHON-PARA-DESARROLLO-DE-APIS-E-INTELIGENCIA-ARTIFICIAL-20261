@@ -1762,7 +1762,7 @@ const SesionSection = () => (
             enunciado={<>Un compañero quiere ahorrarse abrir una sesión en cada petición y escribe esto en <code>dependencias.py</code>. Las pruebas pasan una por una. <strong>¿Qué línea causa el fallo?</strong></>}
             lang="python"
             lineas={CODIGO_SESION_MODULO}
-            lineaCorrecta={1}
+            lineaCorrecta={2}
             tipos={[
                 'Error de configuración: el motor debería crearse dentro de get_db, en cada petición.',
                 'Error de alcance: una sola sesión, creada al importar, para todas las peticiones.',
@@ -1844,7 +1844,7 @@ const MigracionesSection = () => (
         <h3>Renombrar no es borrar y crear</h3>
         <CodeBlock title="demo_renombrar.py" lang="python" code={CODIGO_RENOMBRAR} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_RENOMBRAR} />) }]} />
-        <p>Autogenerate no ve un renombre: ve una columna nueva y otra que sobra, y propone agregar una y borrar la otra <Cita k='alembic-doc-autogenerate' loc='«What does Autogenerate Detect (and what does it not detect?)»' />. Aplicada así, la migración se lleva los montos. Editada a mano, con <code>op.alter_column(..., new_column_name=...)</code>, manda un <code>RENAME COLUMN</code>, y SQLite cambia el nombre en toda la definición de la tabla <Cita k='sqlite-doc-altertable' loc='«3. ALTER TABLE RENAME COLUMN»' />: en <code>demo_renombrar.py</code>, la CHECK cambió con la columna. Ese <code>op.alter_column</code> va fuera de un <code>batch_alter_table</code>: dentro del bloque, Alembic copiaría la tabla, y para renombrar una columna que aparece en una CHECK con nombre hay que quitar antes la CHECK <Cita k='alembic-doc-batch' loc='«Including CHECK constraints»' />.</p>
+        <p>Autogenerate no ve un renombre: ve una columna nueva y otra que sobra, y propone agregar una y borrar la otra <Cita k='alembic-doc-autogenerate' loc='«What does Autogenerate Detect (and what does it not detect?)»' />. Aplicada así sobre <code>exposicion</code>, la migración ni siquiera corre: SQLite no agrega una columna <code>NOT NULL</code> sin valor por defecto, y con <code>batch_alter_table</code> la CHECK todavía nombra a <code>monto_usd</code>. Es la suerte de esta tabla: con una columna que admitiera nulos y sin CHECK, la migración correría y dejaría los montos en <code>NULL</code> (comprobado con Alembic 1.20.1 y SQLite 3.55.0). Editada a mano, con <code>op.alter_column(..., new_column_name=...)</code>, manda un <code>RENAME COLUMN</code>, y SQLite cambia el nombre en toda la definición de la tabla <Cita k='sqlite-doc-altertable' loc='«3. ALTER TABLE RENAME COLUMN»' />: en <code>demo_renombrar.py</code>, la CHECK cambió con la columna. Ese <code>op.alter_column</code> va fuera de un <code>batch_alter_table</code>: dentro del bloque, Alembic copiaría la tabla, y para renombrar una columna que aparece en una CHECK con nombre hay que quitar antes la CHECK <Cita k='alembic-doc-batch' loc='«Including CHECK constraints»' />.</p>
 
         <h3>SQLite casi no sabe <code>ALTER TABLE</code></h3>
         <p>De <code>ALTER TABLE</code>, SQLite admite un subconjunto limitado: renombrar la tabla o una columna, y agregar o quitar una columna <Cita k='sqlite-doc-altertable' loc='«1. Overview»' />. Desde la versión 3.53.0 también pone y quita <code>NOT NULL</code> <Cita k='sqlite-doc-altertable' loc='«6. ALTER TABLE ALTER COLUMN»' />. Para lo demás, como cambiar el tipo de una columna, hay que crear una tabla nueva, copiar las filas y cambiarle el nombre. Alembic lo hace con <code>batch_alter_table</code>, en lo que su documentación llama «mover y copiar» (<em>move and copy</em>) <Cita k='alembic-doc-batch' loc='«Running “Batch” Migrations for SQLite and Other Databases»' />.</p>
@@ -1941,7 +1941,7 @@ const RecuerdaSection = () => (
         <CodeBlock title="tests/test_persistencia.py (la caché)" lang="python" code={CODIGO_PRUEBAS_CACHE} />
 
         <h3>El historial del VaR</h3>
-        <p>La práctica de esta semana pide registrar el histórico de los resultados que entrega el servicio. En <code>trm-api</code> son los VaR: al final de <code>var_historico</code>, cada cálculo queda en <code>calculo_var</code>, con lo necesario para repetirlo.</p>
+        <p>La práctica de esta semana pide registrar el histórico de los resultados que entrega el servicio. En <code>trm-api</code> son los VaR: al final de <code>var_historico</code>, cada cálculo queda en <code>calculo_var</code>, con la consulta (el rango y el nivel) y el resultado. No guarda el monto de la exposición ni la TRM de cierre: si después un <code>PUT</code> cambia el monto, el historial ya no basta para repetir el cálculo.</p>
         <CodeBlock title="src/routers/exposiciones.py (el final de var_historico)" lang="python" code={CODIGO_VAR_COLA} />
         <CodeBlock title="src/routers/exposiciones.py (el historial)" lang="python" code={CODIGO_HISTORIAL_RUTA} />
         <CodeBlock title="demo_historial.py" lang="python" code={CODIGO_HISTORIAL} />
@@ -2027,7 +2027,7 @@ const SintesisSection = () => (
             { num: 3, title: 'Ligar', desc: 'Los valores viajan como parámetros, nunca pegados al SQL' },
             { num: 4, title: 'Migrar', desc: 'El esquema cambia con migraciones revisadas, y el servicio no arranca sin ellas' },
             { num: 5, title: 'Recordar', desc: 'La TRM que ya pasó sale de la base, y solo entra lo que se validó' },
-            { num: 6, title: 'Registrar', desc: 'Cada VaR queda guardado con lo necesario para repetirlo' },
+            { num: 6, title: 'Registrar', desc: 'Cada VaR queda guardado con su consulta y su resultado' },
         ]} />
 
         <h3>Puente al capítulo 10</h3>

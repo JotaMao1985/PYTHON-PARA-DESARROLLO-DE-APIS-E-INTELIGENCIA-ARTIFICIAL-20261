@@ -1386,13 +1386,13 @@ const SuiteSection = () => (
 
         <SuitePorNivel />
 
-        <p>La suite de <code>trm-api</code> no tiene forma de pirámide: hay más pruebas de integración que unitarias, y ninguna de punta a punta. Pero el supuesto de la pirámide no se cumple aquí. Las pruebas de integración no usan la red ni un servidor: <code>TestClient</code> llama a la app en el mismo proceso, con una base en memoria, y cada una tarda unos milisegundos. Las más lentas son las de propiedad de la sección 8, que son unitarias pero corren cien casos cada una. Las de punta a punta, contra el servicio desplegado, tendrán sentido cuando haya un servicio desplegado (capítulo 12).</p>
+        <p>La suite de <code>trm-api</code> no tiene forma de pirámide: hay más pruebas de integración que unitarias, y ninguna de punta a punta. Pero el supuesto de la pirámide no se cumple aquí. Las pruebas de integración no usan la red ni un servidor: <code>TestClient</code> llama a la app en el mismo proceso, con una base en memoria, y cada una tarda unos milisegundos. De las cinco más lentas, tres son las de propiedad de la sección 8, que son unitarias pero corren cien casos cada una; las otras dos son de la precarga. Las de punta a punta, contra el servicio desplegado, tendrán sentido cuando haya un servicio desplegado (capítulo 12).</p>
 
         <Ejercicio tipo="E7"><MCQ
             pregunta={<>Un compañero mira la figura 1 y propone convertir 40 pruebas de integración en unitarias, «para que la suite tenga forma de pirámide». ¿Qué le respondes?</>}
             opciones={[
                 { texto: 'Que sí: el reparto 70/20/10 es la forma correcta de cualquier suite', correcta: false },
-                { texto: 'Que la forma no es la meta: estas pruebas de integración son rápidas y estables', correcta: true, justificacion: 'La pirámide se apoya en que las pruebas amplias son lentas y frágiles. Aquí no lo son: las 73 de integración tardan menos de medio segundo en total y no dependen de la red. Wacker presenta el 70/20/10 como una primera aproximación que cambia en cada equipo.' },
+                { texto: 'Que la forma no es la meta: estas pruebas de integración son rápidas y estables', correcta: true, justificacion: 'La pirámide se apoya en que las pruebas amplias son lentas y frágiles. Aquí no lo son: las 79 de integración, contando las 6 que migran una base, tardan medio segundo en total y no dependen de la red. Wacker presenta el 70/20/10 como una primera aproximación que cambia en cada equipo.' },
                 { texto: 'Que no se puede: una prueba con TestClient no se puede escribir como unitaria', correcta: false },
                 { texto: 'Que sí, porque las pruebas de integración son las que vuelven inestable una suite', correcta: false },
             ]}
@@ -1478,7 +1478,7 @@ const FixturesSection = () => (
         <h3>Sin red, sin pedirlo</h3>
         <p>El README de <code>trm-api</code> promete desde el capítulo 1 que las pruebas no usan la red. Hasta <code>cap-09</code> era una promesa; en <code>cap-10</code> se comprueba sola:</p>
         <CodeBlock title="tests/conftest.py (sin red)" lang="python" code={CODIGO_SIN_RED} />
-        <p><code>autouse=True</code> hace que todas las pruebas pidan la fixture sin nombrarla <Cita k='pytest-doc-fixtures' loc='«Autouse fixtures (fixtures you don’t have to request)»' />. La documentación de pytest muestra la misma idea con <code>requests</code>: una fixture <code>autouse</code> en <code>conftest.py</code> que le quita a <code>requests</code> el método que manda las peticiones, para que ninguna prueba pueda hacerlas <Cita k='pytest-doc-monkeypatch' loc='«Global patch example: preventing “requests” from remote operations»' />. <code>sin_red</code> va un piso más abajo, al módulo <code>socket</code>, así que atrapa a <code>requests</code>, a <code>httpx2</code> y a cualquier biblioteca que use el módulo <code>socket</code> de Python. La misma página advierte que cambiar funciones de la biblioteca estándar puede romper a pytest, y recomienda parchear la referencia que usa tu código o limitar el cambio con <code>monkeypatch.context()</code> <Cita k='pytest-doc-monkeypatch' loc='«Global patch example: preventing “requests” from remote operations»' />. <code>sin_red</code> se aparta de ese consejo a propósito, porque quiere atrapar cualquier conexión; para reducir el riesgo deja pasar las direcciones de la propia máquina, y toda la suite corre con ella.</p>
+        <p><code>autouse=True</code> hace que todas las pruebas pidan la fixture sin nombrarla <Cita k='pytest-doc-fixtures' loc='«Autouse fixtures (fixtures you don’t have to request)»' />. La documentación de pytest muestra la misma idea con <code>requests</code>: una fixture <code>autouse</code> en <code>conftest.py</code> que le quita a <code>requests</code> el método que manda las peticiones, para que ninguna prueba pueda hacerlas <Cita k='pytest-doc-monkeypatch' loc='«Global patch example: preventing “requests” from remote operations»' />. <code>sin_red</code> va un piso más abajo, al módulo <code>socket</code>, así que atrapa a <code>requests</code>, a <code>httpx2</code> y a cualquier biblioteca que resuelva nombres con <code>socket.getaddrinfo</code> o se conecte con <code>socket.socket.connect</code>. Lo que no pase por esas dos funciones se le escapa: <code>connect_ex</code>, por ejemplo, o una biblioteca que abra la conexión desde C. La misma página advierte que cambiar funciones de la biblioteca estándar puede romper a pytest, y recomienda parchear la referencia que usa tu código o limitar el cambio con <code>monkeypatch.context()</code> <Cita k='pytest-doc-monkeypatch' loc='«Global patch example: preventing “requests” from remote operations»' />. <code>sin_red</code> se aparta de ese consejo a propósito, porque quiere atrapar cualquier conexión; para reducir el riesgo deja pasar las direcciones de la propia máquina, y toda la suite corre con ella.</p>
         <CodeBlock title="demo_sin_red.py" lang="python" code={CODIGO_DEMO_SIN_RED} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_SIN_RED} />) }]} />
         <p>La prueba falla con un mensaje que dice adónde quiso ir. Y una prueba comprueba que la guarda funciona con la fuente real:</p>
@@ -1610,7 +1610,7 @@ const DetectanSection = () => (
 
         <CoberturaFrenteAMutantes />
 
-        <p>Cuatro pruebas nuevas matan a los cuatro mutantes que vivían. Dos de ellas son las de la caché que acabas de leer, que usan <code>fuente_contada</code> para contar los pedidos. Otra es el VaR al centavo de la sección 3. La cuarta es esta pareja:</p>
+        <p>Cuatro pruebas matan a los cuatro mutantes que vivían, y solo tres son nuevas. Dos son las de la caché que acabas de leer, que usan <code>fuente_contada</code> para contar los pedidos. Otra, <code>test_noviembre_al_90</code>, ya estaba en <code>cap-09</code> y solo cambió su tolerancia: ahora compara al centavo (sección 3). La que falta es esta pareja:</p>
         <Comparador
             titulo="¿Cuál detecta la desviación poblacional?"
             enunciado={<>Las dos pruebas son de <code>tests/test_serie.py</code> en <code>cap-10</code>. La de la izquierda ya estaba en <code>cap-09</code>.</>}
@@ -1625,7 +1625,7 @@ const DetectanSection = () => (
                 { texto: 'Ninguna falla: con ventanas tan cortas las dos desviaciones son casi iguales', correcta: false },
             ]}
         />
-        <p>La A ejecuta todas las líneas de <code>volatilidad</code>, así que para la cobertura no hay diferencia. Es el caso que describe el artículo de Google: el código se ejecuta y nadie comprueba el resultado. Y es el mismo sesgo, <em>n</em> frente a <em>n</em> − 1, que la versión anterior de este capítulo pedía introducir a propósito para ver qué prueba lo detectaba.</p>
+        <p>La A ejecuta todas las líneas de <code>volatilidad</code>, así que para la cobertura no hay diferencia. Es el caso que describe el artículo de Google: el código se ejecuta y nadie comprueba el resultado.</p>
 
         <h3>El mutante que no se puede matar</h3>
         <p>«La caché sirve el día de hoy» cambia <code>hasta &lt; self.hoy</code> por <code>hasta &lt;= self.hoy</code> en la condición que decide si un rango sale de la base. Vive en las dos versiones, y no por falta de una prueba. La caché solo guarda un rango que terminó antes del día en que se pidió. Mientras el día de hoy no retroceda, ningún rango guardado llega hasta hoy, así que un rango que termina hoy nunca está cubierto, con <code>&lt;</code> o con <code>&lt;=</code>. El cambio no altera nada que se pueda observar: es un mutante <em>equivalente</em>. Los mutantes equivalentes son un problema conocido de las pruebas de mutación, y en general no se pueden detectar de forma automática <Cita k='petrovic2022practical' loc='«3.2.2 Heuristics to Prevent Equivalent Mutants»' />. Por eso <code>mutantes.py</code> los anota a mano, con la razón en un comentario, y no cuenta como fallo que vivan.</p>
@@ -1652,7 +1652,7 @@ const DefectosSection = () => (
             enunciado={<>Este es el trozo de <code>demo_defectos.py</code> con la tercera clase de defecto. Con <code>python -m pytest</code> pasa; con <code>python -m pytest -k hay_un_calculo</code>, falla. <strong>¿Qué línea causa el problema?</strong></>}
             lang="python"
             lineas={CODIGO_ESTADO_COMPARTIDO}
-            lineaCorrecta={0}
+            lineaCorrecta={1}
             tipos={[
                 'Error de aserción: la longitud esperada debería ser 0 y no 1.',
                 'Estado compartido: una lista del módulo que una prueba llena y otra lee.',
@@ -1667,7 +1667,7 @@ const DefectosSection = () => (
                 'Las dos pruebas corren dos veces cada una.',
             ]}
             consecuenciaCorrecta={0}
-            explicacion={<>Cada prueba debería preparar todo lo que necesita. <code>CALCULADOS</code> vive en el módulo y sobrevive de una prueba a otra; <code>test_hay_un_calculo</code> no calcula nada y solo lee lo que dejó la otra. Corrida sola, la lista está vacía. Es el mismo problema que la versión anterior de este capítulo mostraba con el almacén en memoria de <code>encuestas-api</code>.</>}
+            explicacion={<>Cada prueba debería preparar todo lo que necesita. <code>CALCULADOS</code> vive en el módulo y sobrevive de una prueba a otra; <code>test_hay_un_calculo</code> no calcula nada y solo lee lo que dejó la otra. Corrida sola, la lista está vacía.</>}
             impacto={<>El arreglo es que la prueba prepare lo suyo: que calcule el VaR y compruebe el resultado, o que lea el historial de la exposición, que vive en la base de esa prueba y nace vacía.</>}
         />
 
@@ -1863,7 +1863,7 @@ const SintesisSection = () => (
                 justificacion: 'La tolerancia relativa por defecto es una parte en un millón del valor esperado: unos 1,39 pesos aquí. Por eso test_noviembre_al_90 pasa a abs=0.005, al centavo.',
             },
             {
-                pregunta: 'La suite cubre el 99 % de las líneas y las ramas, y 4 de 15 mutantes viven. ¿Qué indica?',
+                pregunta: 'La suite cubre el 99 % de las líneas y las ramas, y 4 de 15 mutantes viven, sin contar uno equivalente. ¿Qué indica?',
                 opciones: [
                     { texto: 'Que la cobertura está mal medida y hay que activar --cov-branch', correcta: false },
                     { texto: 'Que el 1 % sin cubrir es donde están los cuatro errores sembrados', correcta: false },

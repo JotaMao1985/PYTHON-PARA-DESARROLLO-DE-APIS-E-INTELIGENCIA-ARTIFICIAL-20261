@@ -3793,7 +3793,7 @@ uvicorn app.main:app --reload`} />
                 <p>El bucle de eventos solo cambia de tarea en un <code>await</code>. Si dentro de un <code>async def</code> llamas a algo que espera <strong>sin</strong> <code>await</code>, como <code>requests.get</code>, <code>open(...).read()</code> o <code>time.sleep</code>, el bucle se queda quieto, y con él todas las demás peticiones. Con <code>def</code>, en cambio, FastAPI corre la función en un grupo de hilos aparte <Cita k='fastapi-doc-async' loc='«Path operation functions»' />. Para medirlo, la misma espera de 0,3 s en las dos formas, y un cálculo trivial que no espera nada:</p>
                 <CodeBlock title="rutas_bloqueo.py" lang="python" code={CODIGO_BLOQUEO} />
                 <Accordion items={[
-                    { titulo: 'Ver salida (2026-12-08, una corrida, Apple M4 Pro)', contenido: (<CodeBlock lang="text" code={SALIDA_BLOQUEO} />) },
+                    { titulo: 'Ver salida (2026-12-08, Apple M4 Pro; de tres ráfagas por ruta, la mejor)', contenido: (<CodeBlock lang="text" code={SALIDA_BLOQUEO} />) },
                     { titulo: 'Cómo se midió (bloqueo.py)', contenido: (<CodeBlock title="bloqueo.py" lang="python" code={CODIGO_MEDIR_BLOQUEO} />) },
                 ]} />
                 <p>La misma espera, diez veces: <strong>3 s</strong> con <code>async def</code>, porque cada petición esperó a que terminara la anterior, y <strong>0,3 s</strong> con <code>def</code>. Con el cálculo trivial casi no hay diferencia; para ese caso, FastAPI recomienda <code>async def</code> <Cita k='fastapi-doc-async' loc='«Path operation functions»' />.</p>
@@ -3841,6 +3841,7 @@ uvicorn app.main:app --reload`} />
                     { titulo: 'Cómo se midió (pool.py)', contenido: (<CodeBlock title="pool.py" lang="python" code={CODIGO_MEDIR_POOL} />) },
                 ]} />
                 <p>Mientras corre el bootstrap de 1,5 s, <code>/health</code> tardó 1,4 s con el cálculo en el bucle, una décima de segundo con <code>def</code> (el hilo del cálculo y el de la ruta compitieron por el mismo proceso) y nada con el grupo de procesos, donde el cálculo corre en otro proceso. El <code>lifespan</code> crea el grupo cuando arranca la aplicación y lo cierra cuando se detiene.</p>
+                <p>Un detalle de los guiones de medición de esta sección: declaran <code>/health</code> con <code>def</code>, no con <code>async def</code> como <code>trm-api</code>. Las cifras de <code>/health</code> en <code>rutas_pool.py</code> son, por tanto, las de una ruta <code>def</code>, que corre en un hilo.</p>
 
                 <h3>La regla, en cuatro casos</h3>
                 <table>
