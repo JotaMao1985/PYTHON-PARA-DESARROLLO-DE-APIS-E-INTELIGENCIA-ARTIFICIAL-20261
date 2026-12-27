@@ -762,9 +762,9 @@ const SaltosHistoricos = () => {
         <ChartFrame
             id="chart-m7-saltos"
             height="chart-h-320"
-            descripcion="Barras con el mayor salto de la TRM de cada mes, de diciembre de 1991 a diciembre de 2026, como valor absoluto del log-rendimiento entre dos observaciones seguidas. Casi todas las barras están por debajo del 3 %; la más alta, 5,93 %, es la del 10 de marzo de 2020. Una línea punteada marca el umbral de la revisión, 10 %, que ninguna barra alcanza. El «3.235» sin coma daría un salto de 691 %, fuera de la escala."
+            descripcion="Barras con el mayor salto de la TRM de cada mes, de diciembre de 1991 a diciembre de 2026, como valor absoluto del log-rendimiento entre dos observaciones seguidas. Casi todas las barras están por debajo del 3 %; la más alta, 5,93 %, es la del 10 de marzo de 2020. Una línea punteada marca el umbral de la revisión, 10 %, que ninguna barra alcanza. El «3.235» sin coma daría un log-rendimiento de −6,91, 691 en la escala del eje, que queda fuera de la gráfica: la TRM caería un 99,9 %."
             fuente={<Fuente propia>a partir de la ejecución de <code>datos_figura.py</code> sobre la historia completa de <Cita k='sfc-trm-datos' loc='conjunto 32sa-8pi3' narrativa />, consultada el 2026-12-08</Fuente>}
-            caption="Figura 1. Rango lógico y rango estadístico. Cualquier TRM positiva pasa el rango lógico; el estadístico compara el salto con 35 años de historia. El «3.235» sin coma saltaría 691 %, más de cien veces el mayor salto registrado, y no cabe en la gráfica." />
+            caption="Figura 1. Rango lógico y rango estadístico. Cualquier TRM positiva pasa el rango lógico; el estadístico compara el salto con 35 años de historia. El «3.235» sin coma da un log-rendimiento de −6,91 (la TRM cae un 99,9 %): más de cien veces el mayor salto registrado, y no cabe en la gráfica." />
     );
 };
 
@@ -860,7 +860,7 @@ const AperturaSection = () => (
                         <li>Modelos anidados (sección 5) y el manejo del error 422 (sección 6)</li>
                     </ul></td></tr>
                     <tr><td>Práctica</td><td><ul>
-                        <li>Un validador que rechaza lo que está fuera del rango estadístico y justifica el rechazo (secciones 2 y 4)</li>
+                        <li>Una revisión que marca lo que está fuera del rango estadístico (sección 2) y reglas que dependen de los datos y justifican el rechazo (sección 4)</li>
                         <li>El reto: las reglas del VaR y el 422 propio en <code>trm-api</code> (sección 6)</li>
                     </ul></td></tr>
                     <tr><td>Trabajo autónomo</td><td><ul>
@@ -896,7 +896,7 @@ const RangoSection = () => (
             <li><strong>Rango lógico:</strong> lo imposible. Una TRM de cero o negativa, un nivel de confianza de 1,2. No depende de ningún dato: se escribe con <code>Field(gt=0)</code> o <code>Field(lt=1)</code>, y lo que lo viola se rechaza siempre.</li>
             <li><strong>Rango estadístico:</strong> lo improbable frente a una referencia. Una TRM de 3,235 no es imposible en abstracto; es improbable porque ayer fue 3 237,83. Para decir «improbable» hace falta una referencia, y la regla vale lo que valga esa referencia.</li>
         </ul>
-        <p>La referencia de <code>trm-api</code> es la historia completa de la TRM en datos.gov.co <Cita k='sfc-trm-datos' loc='conjunto 32sa-8pi3' />, consultada el 2026-12-08 y guardada sin cambios en <code>tests/datos/trm_historia.json</code>: 8401 observaciones, de diciembre de 1991 a diciembre de 2026. En esos 35 años, el mayor salto entre dos observaciones seguidas fue un log-rendimiento de 0,0593 (5,93 %), el 10 de marzo de 2020. El del «3.235» es −6,91: unas 117 veces el mayor salto de la historia.</p>
+        <p>La referencia de <code>trm-api</code> es la historia completa de la TRM en datos.gov.co <Cita k='sfc-trm-datos' loc='conjunto 32sa-8pi3' />, consultada el 2026-12-08 y guardada sin cambios en <code>tests/datos/trm_historia.json</code>: 8401 observaciones, de diciembre de 1991 a diciembre de 2026. En esos 35 años, el mayor salto entre dos observaciones seguidas fue un log-rendimiento de 0,0593 (5,93 %), el 10 de marzo de 2020. El del «3.235» es −6,91: en valor absoluto, unas 116 veces el mayor salto de la historia.</p>
 
         <SaltosHistoricos />
         <Accordion items={[{ titulo: 'Cómo se armó la figura (datos_figura.py)', contenido: (<><CodeBlock title="datos_figura.py" lang="python" code={CODIGO_FIGURA} /><CodeBlock lang="text" code={SALIDA_FIGURA} /></>) }]} />
@@ -1016,9 +1016,9 @@ const ValidadoresSection = () => (
 const ReglasSection = () => (
     <div className="prose-lp">
         <h3>¿Cuántos rendimientos hacen falta?</h3>
-        <p>El VaR histórico es el cuantil empírico de orden {'\\(1 - \\alpha\\)'} de los rendimientos (capítulo 6). Si en la muestra no hay ningún rendimiento en esa cola, el cuantil no se apoya en ningún dato de la cola: <code>numpy.quantile</code> interpola entre el peor rendimiento y el siguiente, y lo que se reporta como «el 5 % peor» es una mezcla del peor día con uno normal. La regla de <code>trm-api</code> pide al menos un rendimiento en la cola:</p>
+        <p>El VaR histórico es el cuantil empírico de orden {'\\(1 - \\alpha\\)'} de los rendimientos (capítulo 6). La cola de la que sale tiene, en promedio, {'\\(n\\,(1-\\alpha)\\)'} rendimientos: con los 16 de noviembre y un nivel de 0,95, son 0,8. Con menos de uno, «el 5 % peor» de la muestra es menos que un día y ningún dato lo representa: se reporta el peor día, o una mezcla del peor con el siguiente, según el método. La regla de <code>trm-api</code> pide que la cola tenga al menos un rendimiento:</p>
         <Eq>{'$$n\\,(1-\\alpha) \\ge 1 \\quad\\Longleftrightarrow\\quad n \\ge \\frac{1}{1-\\alpha}$$'}</Eq>
-        <p>Al 90 % hacen falta 10 rendimientos; al 95 %, 20; al 99 %, 100. Es un mínimo, no una garantía: con 20 rendimientos, el VaR al 95 % descansa en un solo día.</p>
+        <p>Al 90 % hacen falta 10 rendimientos; al 95 %, 20; al 99 %, 100. Es un mínimo, no una garantía, y no quita la interpolación. <code>numpy.quantile</code> interpola, por omisión, en la posición {'\\((n-1)(1-\\alpha)\\)'} de los rendimientos ordenados: con 20 rendimientos al 95 % es la posición 0,95, así que el VaR sale en un 95 % del segundo peor día y en un 5 % del peor (comprobado con NumPy 2.5.5). Con 19 sería la posición 0,90: casi lo mismo. Lo que cambia al llegar a 20 es que la cola ya tiene, en promedio, un día que la represente; el VaR sigue descansando en uno o dos días.</p>
 
         <Ejercicio tipo="E2"><MCQ
             pregunta={<>En <code>cap-06</code>, el VaR de noviembre al 95 % respondía 200 con 5 229 287,13 pesos. Noviembre tiene 17 observaciones. Antes de abrir la salida de abajo: ¿qué responde <code>cap-07</code> al 95 % y al 90 %?</>}
@@ -1293,7 +1293,7 @@ const SintesisSection = () => (
                 opciones: [
                     { texto: 'gt=0 en ObservacionTRM, porque 3,235 es demasiado pequeño', correcta: false },
                     { texto: 'allow_inf_nan=False, porque 3,235 no es un número finito', correcta: false },
-                    { texto: 'La revisión de saltos: cae 691 % frente a la anterior', correcta: true },
+                    { texto: 'La revisión de saltos: un log-rendimiento de −6,91', correcta: true },
                     { texto: 'numero_colombiano, porque el texto tiene un punto de miles', correcta: false },
                 ],
                 justificacion: '3,235 es positivo y finito: pasa todo el rango lógico. Solo una regla que lo compara con una referencia, el salto frente a la observación anterior, lo ve.',

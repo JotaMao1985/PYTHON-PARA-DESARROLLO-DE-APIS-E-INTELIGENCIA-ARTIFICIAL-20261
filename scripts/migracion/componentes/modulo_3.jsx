@@ -784,12 +784,12 @@ const FiguraAnotacion = () => {
         { t: '@dataclass (semana 3)', d: 'la anotación documenta; no se comprueba', c: '#F3F4F6' },
         { t: 'Pydantic (semana 4)', d: 'se comprueba y se convierte al crear el objeto', c: '#EDE9FE' },
         { t: 'FastAPI (semana 6)', d: 'se valida la petición y se documenta la API', c: '#DDD6FE' },
-        { t: 'SQLAlchemy (semana 9)', d: 'la clase se mapea a una tabla', c: '#FEF3C7' },
+        { t: 'SQLAlchemy (semana 9)', d: 'escrita Mapped[float], la clase se mapea a una tabla', c: '#FEF3C7' },
     ];
     return (
         <figure className="my-8">
             <div className="overflow-x-auto"><svg viewBox="0 0 640 250" className="w-full h-auto" style={{ minWidth: 540 }} role="img"
-                aria-label="La misma línea valor: float pasa por cuatro herramientas. Con dataclass documenta; con Pydantic se comprueba; con FastAPI valida la petición y documenta la API; con SQLAlchemy la clase se mapea a una tabla.">
+                aria-label="La misma línea valor: float pasa por cuatro herramientas. Con dataclass documenta; con Pydantic se comprueba; con FastAPI valida la petición y documenta la API; con SQLAlchemy, escrita Mapped[float], la clase se mapea a una tabla.">
                 <rect x="220" y="6" width="200" height="34" rx="6" fill="#3D008D" />
                 <text x="320" y="28" fontSize="14" textAnchor="middle" fill="#ffffff" fontFamily="monospace">valor: float</text>
                 {pasos.map((p, i) => (
@@ -802,10 +802,10 @@ const FiguraAnotacion = () => {
                         ))}
                     </g>
                 ))}
-                <text x="320" y="232" fontSize="11" textAnchor="middle" fill="#4b5563">Escribes la anotación una vez; cada herramienta hace algo distinto con ella.</text>
+                <text x="320" y="232" fontSize="11" textAnchor="middle" fill="#4b5563">Cada herramienta hace algo distinto con la anotación; SQLAlchemy pide envolverla en Mapped.</text>
             </svg></div>
             <figcaption className="text-sm text-gray-600 text-center mt-2">Figura 3. El camino de una anotación de tipo a lo largo del curso.</figcaption>
-            <Fuente propia>con base en <Cita k='python-doc-dataclasses' loc='decorador @dataclass' narrativa />, <Cita k='fastapi-doc-body' loc='«Results»' narrativa /> y <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' narrativa />; lo de Pydantic, de la ejecución de la sección 6</Fuente>
+            <Fuente propia>con base en <Cita k='python-doc-dataclasses' loc='decorador @dataclass' narrativa />, <Cita k='fastapi-doc-body' loc='«Results»' narrativa /> y <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' narrativa />; lo de Pydantic, de la ejecución de la sección 6; lo de <code>Mapped</code>, de una ejecución con SQLAlchemy 2.0.59</Fuente>
         </figure>
     );
 };
@@ -1053,6 +1053,7 @@ const CimientoSection = () => (
 
         <h3>SQLAlchemy (semana 9): la clase es una tabla</h3>
         <p>En SQLAlchemy 2.0 escribes <code>class Base(DeclarativeBase): pass</code> y cada modelo hereda de <code>Base</code>. Es la misma sintaxis de herencia de la sección 5, con otro propósito: al heredar, la librería prepara la clase nueva como un mapeo declarativo <Cita k='sqlalchemy-doc-mapping-api' loc='«DeclarativeBase»' />; con su <code>__tablename__</code> y sus columnas, queda asociada a una tabla. No se trata de redefinir métodos, como en las fuentes, sino de que la librería se entere de que la clase existe.</p>
+        <p>Ahí la anotación cambia un poco: el campo se escribe <code>valor: Mapped[float]</code>. Con <code>valor: float</code> a secas, SQLAlchemy 2.0 no monta la clase y lanza <code>MappedAnnotationError</code> (comprobado con la versión 2.0.59). Lo verás en el capítulo 9.</p>
 
         <Box type="tip" label="La idea que te llevas">
             <p className="mb-0">A partir de la semana 4 vas a escribir menos funciones y más clases que describen la forma de los datos. Muchas las instancia el framework cuando llega una petición; otras las vas a crear tú en las pruebas (semana 10) y al guardar en la base de datos (semana 9).</p>

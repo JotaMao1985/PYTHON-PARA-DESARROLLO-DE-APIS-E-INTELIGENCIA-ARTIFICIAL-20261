@@ -3106,7 +3106,7 @@ typing_extensions==4.16.0`} />
 
                 <OrdenaPasos
                     titulo="Ordena el arranque de un proyecto"
-                    enunciado="Tienes una carpeta vacía y Python 3.14 instalado. Ordena los pasos para dejar el proyecto con su entorno y sus dependencias fijadas."
+                    enunciado="Tienes una carpeta vacía en la que ya corriste git init, y Python 3.14 instalado. Ordena los pasos para dejar el proyecto con su entorno y sus dependencias fijadas."
                     lang="shell"
                     pasos={[
                         'python3.14 -m venv .venv',
@@ -3229,11 +3229,12 @@ $ git commit -m "Estructura inicial del proyecto"
                 />
 
                 <h3>Un decorador que valida la entrada</h3>
-                <p>Este es el decorador que vas a escribir en el reto. Antes de dejar pasar la llamada, comprueba que los datos sean utilizables: suficientes valores y todos números finitos. Es lo mismo que hará Pydantic en la semana 4 con los datos de una petición.</p>
+                <p>Este es el decorador que vas a escribir en el reto. Antes de dejar pasar la llamada, comprueba que los datos sean utilizables: suficientes valores, todos números y ninguno NaN. Es lo mismo que hará Pydantic en la semana 4 con los datos de una petición.</p>
                 <CodeBlock title="validacion.py" lang="python" code={CODIGO_DECORADOR} />
                 <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_DECORADOR} />) }]} />
                 <FiguraDecorador />
-                <p>La segunda línea de la salida es obra de <code>functools.wraps</code>: copia el nombre y la documentación de la función original al envoltorio <Cita k='python-doc-functools' loc='«functools.wraps»' />. Sin él, <code>media.__name__</code> diría <code>envoltorio</code> y los mensajes de error apuntarían a la función equivocada.</p>
+                <p>La segunda línea de la salida es obra de <code>functools.wraps</code>: copia el nombre y la documentación de la función original al envoltorio <Cita k='python-doc-functools' loc='«functools.wraps»' />. Sin él, <code>media.__name__</code> diría <code>envoltorio</code>, <code>media.__doc__</code> sería <code>None</code> y <code>help(media)</code> describiría el envoltorio. Los mensajes de error no cambiarían: los arma <code>func.__name__</code>, que es la función original.</p>
+                <p>Ojo con el docstring: promete «números finitos», pero <code>math.isnan</code> solo atrapa el NaN, y <code>media([1.0, float("inf")])</code> devuelve <code>inf</code> sin protestar. Para rechazar también el infinito, la condición es <code>not math.isfinite(v)</code>, como en el módulo de limpieza de la práctica.</p>
 
                 <h3>Lo que un decorador no debe decidir</h3>
                 <p>Validar la <em>entrada</em> es una cosa; decidir el <em>método estadístico</em> es otra. Una idea que circula es un decorador que corre Shapiro-Wilk y, si rechaza normalidad, bloquea la prueba t. Parece prudente y no lo es. Un estudio encontró que la prueba previa de normalidad alteró seriamente el error tipo I condicional del análisis posterior, tanto en pruebas paramétricas como no paramétricas <Cita k='rochon2012test' loc='«Results»' />, y concluyó que, desde un punto de vista formal, es incorrecta y debería evitarse <Cita k='rochon2012test' loc='«Conclusions»' />. Los mismos autores añaden que, en la práctica y en los casos que estudiaron, el daño no pareció grande <Cita k='rochon2012test' loc='«Conclusions»' />. Su estudio comparaba dos muestras; aquí lo comprobamos con una:</p>
@@ -3275,7 +3276,8 @@ def registros_validos(registros: list[dict]) -> list[dict]:
         r for r in registros
         if isinstance(r.get("ticker"), str)
         and isinstance(r.get("precio"), (int, float))
-        and not math.isnan(r["precio"])
+        and not isinstance(r.get("precio"), bool)
+        and math.isfinite(r["precio"])
         and r["precio"] > 0
     ]
 
@@ -3286,7 +3288,7 @@ def rendimientos(precios: list[float]) -> list[float]:
     return [p1 / p0 - 1 for p0, p1 in zip(precios, precios[1:])]`} />
                 <CodeBlock title="src/usar_limpieza.py" lang="python" code={`from limpieza import registros_validos, rendimientos
 
-registros = [
+registros: list[dict] = [
     {"ticker": "AAPL", "precio": 100.0},
     {"ticker": "AAPL", "precio": -1},
     {"ticker": "AAPL", "precio": 105.0},

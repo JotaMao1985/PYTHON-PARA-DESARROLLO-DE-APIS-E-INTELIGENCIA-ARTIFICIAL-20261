@@ -756,7 +756,7 @@ const RegistrosSection = () => (
             </table>
         </div>
         <Fuente k='python-doc-logging-lib' loc='«Logging Levels»'>la tercera columna es propia; las otras dos, según</Fuente>
-        <p><code>TRM_NIVEL_LOG</code> dice desde cuál se escribe lo de <code>trm-api</code>. Las líneas de uvicorn van aparte: con <code>ERROR</code>, las de cada petición siguieron saliendo. La variable está declarado en <code>Settings</code> como una lista cerrada, así que una palabra que no esté ahí impide arrancar. Es más brusco que ignorarla, y más barato que descubrir, en plena falla, que el nivel nunca cambió.</p>
+        <p><code>TRM_NIVEL_LOG</code> dice desde cuál se escribe lo de <code>trm-api</code>. Las líneas de uvicorn van aparte: con <code>ERROR</code>, las de cada petición siguieron saliendo. La variable está declarada en <code>Settings</code> como una lista cerrada, así que una palabra que no esté ahí impide arrancar. Es más brusco que ignorarla, y más barato que descubrir, en plena falla, que el nivel nunca cambió.</p>
 
         <h3>Lo que no se escribe</h3>
         <p>OWASP enumera lo que normalmente no va en un registro: contraseñas, tokens, cadenas de conexión a la base, datos personales sensibles y valores delicados que vayan en la dirección <Cita k='owasp-logging' loc='«Data to exclude»' />. Por eso la línea del 422 dice la ruta y la regla, y no el valor que llegó: podría ser cualquier cosa.</p>

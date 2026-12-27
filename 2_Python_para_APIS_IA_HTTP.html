@@ -3094,7 +3094,7 @@ True False False`;
                 <h3>Lo mismo, sin Python</h3>
                 <p>Una petición HTTP no es cosa de requests: es texto que viaja. Con <code>curl -v</code> la ves entera, lo que envías y lo que recibes:</p>
                 <CodeBlock lang="shell" title="curl -v (salida real, recortada)" code={`$ curl -v -G "https://www.datos.gov.co/resource/32sa-8pi3.json" \\
-    --data-urlencode "$where=vigenciadesde = '2026-11-04'" -H "Accept: application/json"
+    --data-urlencode "\\$where=vigenciadesde = '2026-11-04'" -H "Accept: application/json"
 > GET /resource/32sa-8pi3.json?$where=vigenciadesde+%3d+%272026-11-04%27 HTTP/1.1
 > Host: www.datos.gov.co
 > User-Agent: curl/8.7.1
@@ -3158,7 +3158,7 @@ True False False`;
                 <p>Los errores no se estudian en abstracto: se provocan. Estas cuatro peticiones están mal a propósito:</p>
                 <CodeBlock title="errores.py" lang="python" code={CODIGO_ERRORES} />
                 <Accordion items={[{ titulo: 'Ver salida (ejecutada el 2026-12-03)', contenido: (<CodeBlock lang="text" code={SALIDA_ERRORES} />) }]} />
-                <p>El <code>400</code> dice que el servidor percibe un error del cliente, como una sintaxis mal formada <Cita k='fielding2022semantics' loc='§15.5.1' />: aquí, una columna que no existe o un <code>$limit</code> que no es número. El <code>404</code>, que no encontró el recurso <Cita k='fielding2022semantics' loc='§15.5.5' />. El <code>403</code>, que entendió la petición y se niega a cumplirla <Cita k='fielding2022semantics' loc='§15.5.4' />: este conjunto se puede leer, no escribir.</p>
+                <p>El <code>400</code> dice que el servidor percibe un error del cliente, como una sintaxis mal formada <Cita k='fielding2022semantics' loc='§15.5.1' />: aquí, una columna que no existe o un <code>$limit</code> que no es número. El <code>404</code>, que no encontró el recurso <Cita k='fielding2022semantics' loc='§15.5.5' />. El <code>403</code>, que entendió la petición y se niega a cumplirla <Cita k='fielding2022semantics' loc='§15.5.4' />. El cuerpo de la respuesta dice por qué: <code>"code": "authentication_required"</code>. Para escribir en el conjunto hay que identificarse, y la petición no llevaba credenciales (comprobado el 2026-12-27). Al final de la sección vuelves sobre ese 403.</p>
                 <p>Hay otros dos que conviene reconocer. El <code>422 Unprocessable Content</code> significa que el contenido tiene la sintaxis correcta pero el servidor no puede procesar lo que pide <Cita k='fielding2022semantics' loc='§15.5.21' />; es el que devuelve FastAPI cuando un dato no pasa la validación, y lo verás en la semana 6. El <code>429 Too Many Requests</code> indica que enviaste demasiadas peticiones en un tiempo dado <Cita k='nottingham2012additional' loc='§4' />. Esta API lo usa cuando limita: sin token de aplicación, las peticiones salen de un cupo compartido por dirección IP <Cita k='socrata-doc-app-tokens' loc='«Throttling limits»' />.</p>
                 <p>Tampoco es cierto que POST no tenga límite: un servidor puede rechazar un cuerpo demasiado grande con <code>413 Content Too Large</code> <Cita k='fielding2022semantics' loc='§15.5.14' />.</p>
 

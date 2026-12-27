@@ -420,7 +420,7 @@ Muestra de enero a noviembre (214 observaciones)
   200 {'exposicion_id': 1, 'nivel': 0.99, 'n_rendimientos': 213, 'trm': 3498.46, 'var_cop': 9479591.39}
 nivel=1.2: 422 Input should be less than 1`;
 
-const CODIGO_FIGURA = `"""Escribe rendimientos.json: los rendimientos de las dos muestras, en porcentaje, para la figura 4."""
+const CODIGO_FIGURA = `"""Escribe rendimientos.json: los rendimientos de las dos muestras, en porcentaje, para la figura 3."""
 import comun  # trm-api cap-06, sin red
 import json
 from datetime import date
@@ -649,7 +649,7 @@ const PaqueteSection = () => (
         <p>Un <code>APIRouter</code> se crea y se usa como <code>FastAPI</code>: se le declaran rutas con los mismos decoradores y admite las mismas opciones. La documentación lo describe como una clase «FastAPI en miniatura» <Cita k='fastapi-doc-bigger-apps' loc='«Path operations with APIRouter»' />. Este es el router de la TRM en <code>cap-06</code>, con las tres rutas que en la semana 5 vivían en <code>app.py</code>:</p>
         <CodeBlock title="src/routers/trm.py (trm-api, cap-06)" lang="python" code={CODIGO_TRM} />
         <ul>
-            <li><strong><code>prefix="/trm"</code></strong> se antepone a todas las rutas del router: <code>@router.get("/ultima")</code> atiende <code>/trm/ultima</code>. Como cada ruta empieza con <code>/</code>, el prefijo no termina en <code>/</code> <Cita k='fastapi-doc-bigger-apps' loc='«Another module with APIRouter»' />. Por eso la primera ruta se declara con <code>""</code>: es <code>/trm</code> a secas.</li>
+            <li><strong><code>prefix="/trm"</code></strong> se antepone a todas las rutas del router: <code>@router.get("/ultima")</code> atiende <code>/trm/ultima</code>. Como cada ruta empieza con <code>/</code>, o va vacía, el prefijo no termina en <code>/</code> <Cita k='fastapi-doc-bigger-apps' loc='«Another module with APIRouter»' />. La primera es la vacía, <code>""</code>: así atiende <code>/trm</code> a secas.</li>
             <li><strong><code>tags</code> y <code>responses</code></strong> declarados en el router se aplican a todas sus rutas <Cita k='fastapi-doc-bigger-apps' loc='«Another module with APIRouter»' />. Lo de <code>responses</code> es la sección 3.</li>
             <li><strong>Las rutas no cambian por dentro.</strong> Solo leen la fuente y el día de hoy de otro módulo, <code>servicio</code>. Esa es la parte delicada de esta sección.</li>
         </ul>
@@ -883,7 +883,7 @@ const CrudSection = () => (
             </table>
         </div>
         <Fuente propia>con base en las fuentes citadas en la tabla y en la ejecución de <code>demo_crud.py</code></Fuente>
-        <p>Dos cosas de la salida que conviene mirar. El POST con <code>"id": 99</code> en el cuerpo creó la exposición 2: el campo sobrante se ignoró, porque <code>ExposicionNueva</code> no lo tiene, y el <code>id</code> lo puso el servidor. Y el <code>id</code> 2, una vez borrado, no se vuelve a usar: <code>itertools.count</code> solo avanza, así que <code>/exposiciones/2</code> nunca va a nombrar a otra exposición.</p>
+        <p>Dos cosas de la salida que conviene mirar. El POST con <code>"id": 99</code> en el cuerpo creó la exposición 2: el campo sobrante se ignoró, porque <code>ExposicionNueva</code> no lo tiene, y el <code>id</code> lo puso el servidor. Y el <code>id</code> 2, una vez borrado, no se vuelve a usar: <code>itertools.count</code> solo avanza, así que, mientras el proceso siga vivo, <code>/exposiciones/2</code> no va a nombrar a otra exposición. Si el servicio se reinicia, el contador y las exposiciones vuelven a empezar: viven en memoria hasta el capítulo 9.</p>
 
         <h3>Seguro e idempotente, otra vez</h3>
         <p>En la semana 2 viste estas dos propiedades de los métodos. Ahora se ven en tu propio servicio:</p>
@@ -958,7 +958,7 @@ const VarSection = () => (
         <p><code>numpy.quantile</code> tiene varios métodos, numerados como en el artículo de Hyndman y Fan (1996) que cita su documentación; el que usa por defecto es <code>'linear'</code>, el 7 de esa lista. Ordena la muestra y, en la posición {'\\(q\\,(n-1)\\)'}, interpola entre los dos datos vecinos <Cita k='numpy-doc-quantile' loc='«method» y «Notes»' />. Con los 16 rendimientos de noviembre se puede hacer a mano:</p>
         <CodeBlock title="demo_cuantil.py" lang="python" code={CODIGO_CUANTIL} />
         <Accordion items={[{ titulo: 'Ver salida', contenido: (<CodeBlock lang="text" code={SALIDA_CUANTIL} />) }]} />
-        <p>Con 16 datos, el cuantil del 5 % cae en la posición 0,75: tres cuartos del camino entre el peor rendimiento (−3,65 %) y el segundo (−0,45 %). Un solo día decide casi todo el VaR.</p>
+        <p>Con 16 datos, el cuantil del 5 % cae en la posición 0,75: tres cuartos del camino entre el peor rendimiento (−3,65 %) y el segundo (−0,45 %). El peor día pesa un cuarto, pero está tan lejos que aporta casi tres cuartos del cuantil: −0,91 de los −1,25 puntos. Dos días deciden el VaR, y uno de ellos casi todo.</p>
 
         <h3>Lo que tu ruta tiene que responder</h3>
         <p>La ruta es <code>GET /exposiciones/{'{exposicion_id}'}/var?desde=…&amp;hasta=…&amp;nivel=…</code>, y devuelve un <code>VaRHistorico</code>. <code>nivel</code> es un parámetro de consulta con límites: <code>Annotated[float, Query(gt=0.5, lt=1)] = 0.95</code>. Un nivel de 1,2 no tiene sentido, y FastAPI lo rechaza con un 422 antes de que la función se ejecute. Con la exposición de 120 000 USD y las dos muestras congeladas, <code>cap-06</code> responde esto:</p>
@@ -973,7 +973,7 @@ const VarSection = () => (
             pregunta={<>Con noviembre, el VaR al 99 % da 13,3 millones de pesos; con enero a noviembre, 9,5 millones. Y el peor rendimiento de las dos muestras es el mismo: −3,65 %, el 28 de noviembre, cuando la TRM pasó de 3 630,89 a 3 498,46 pesos. ¿Qué cifra defenderías ante un comité de riesgo?</>}
             opciones={[
                 { texto: 'La de noviembre, porque es la más reciente y la más prudente', correcta: false },
-                { texto: 'La de enero a noviembre, y diciendo con cuántos datos sale', correcta: true, justificacion: 'Con 16 rendimientos, el cuantil del 99 % está en la posición 0,15: es prácticamente el peor día, y el VaR al 99 % es casi ese día por el monto. Con 213, el cuantil se apoya en más datos y el peor día pesa menos. RiskMetrics habla de ventanas que suelen ir de 6 meses a 2 años (p. 27); noviembre no llega ni a un mes. Ninguna cifra es «la verdadera»: es una estimación, y se reporta con su número de datos, como hace VaRHistorico con n_rendimientos.' },
+                { texto: 'La de enero a noviembre, y diciendo con cuántos datos sale', correcta: true, justificacion: 'Con 16 rendimientos, el cuantil del 99 % está en la posición 0,15: es prácticamente el peor día, y el VaR al 99 % es casi ese día por el monto. Con 213, el cuantil se apoya en más datos y el peor día pesa menos. RiskMetrics habla de ventanas que suelen ir de 6 meses a 2 años (p. 27); noviembre es un solo mes. Ninguna cifra es «la verdadera»: es una estimación, y se reporta con su número de datos, como hace VaRHistorico con n_rendimientos.' },
                 { texto: 'Cualquiera de las dos: el VaR no depende del tamaño de la muestra', correcta: false },
                 { texto: 'El promedio de las dos, para no favorecer ninguna de las muestras', correcta: false },
             ]}
@@ -1067,7 +1067,7 @@ const SintesisSection = () => (
                     { texto: '/trm, porque el prefijo reemplaza al camino', correcta: false },
                     { texto: '/trm//ultima, con las dos barras seguidas en medio', correcta: false },
                 ],
-                justificacion: 'El prefijo se antepone a cada ruta del router. Por eso no termina en /: cada ruta ya empieza con una.',
+                justificacion: 'El prefijo se antepone a cada ruta del router. Por eso no termina en /: las rutas con camino propio ya empiezan con una.',
             },
             {
                 pregunta: 'Una prueba cambia servicio.fuente, pero el router hizo from servicio import fuente. ¿Qué usa la ruta?',
