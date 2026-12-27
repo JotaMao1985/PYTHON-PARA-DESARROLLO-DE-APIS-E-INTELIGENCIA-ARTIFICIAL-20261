@@ -1077,12 +1077,12 @@ const ReglasSection = () => (
             ]}
             tipoCorrecto={0}
             consecuencias={[
+                'El cliente recibe 422 con value_error.',
                 'El cliente recibe 500 Internal Server Error.',
-                'El cliente recibe 422 con el tipo value_error.',
                 'El cliente recibe 200 con el VaR calculado igual.',
                 'El cliente recibe 404, porque la exposición no se encuentra.',
             ]}
-            consecuenciaCorrecta={0}
+            consecuenciaCorrecta={1}
             explicacion={<>Un <code>ValueError</code> solo se vuelve error de validación dentro de un validador de Pydantic. En el cuerpo de la ruta es una excepción cualquiera, y sale como 500. Hay que lanzar la regla desde un modelo y relanzar su <code>ValidationError</code> como <code>RequestValidationError</code>, o llamar a <code>servicio.rechazar</code>.</>}
             impacto={<>La cuenta, en cambio, está bien: <code>math.ceil(round(…, 9))</code> es la de <code>Metodo</code>.</>}
         />

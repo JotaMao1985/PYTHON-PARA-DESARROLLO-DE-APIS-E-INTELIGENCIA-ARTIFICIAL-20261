@@ -3823,12 +3823,12 @@ uvicorn app.main:app --reload`} />
                     ]}
                     tipoCorrecto={3}
                     consecuencias={[
-                        'La ruta responde 500 siempre, porque requests no funciona dentro de async def.',
                         'Mientras una petición espera la fuente, las demás quedan en fila, también /health.',
+                        'La ruta responde 500 siempre, porque requests no funciona dentro de async def.',
                         'FastAPI se niega a arrancar y muestra un error al importar la aplicación del módulo.',
                         'La respuesta llega bien, pero sin el encabezado que dice que el contenido es JSON.',
                     ]}
-                    consecuenciaCorrecta={1}
+                    consecuenciaCorrecta={0}
                     explicacion={<><code>requests.get</code> espera sin <code>await</code>: es una llamada bloqueante. Dentro de <code>async def</code>, corre en el bucle de eventos y lo detiene durante toda la espera. Con <code>def</code> en la línea 8, FastAPI la corre en un hilo aparte y el bucle sigue atendiendo. Python no protesta, porque llamar a una función normal dentro de <code>async def</code> es válido: el error solo se ve con carga.</>}
                     impacto={<>La otra salida es cambiar de librería: con un cliente asíncrono, como <code>httpx.AsyncClient</code>, la ruta sí va con <code>async def</code> y <code>await</code>. Lo que no funciona es mezclar: <code>async def</code> con una librería que bloquea.</>}
                 />

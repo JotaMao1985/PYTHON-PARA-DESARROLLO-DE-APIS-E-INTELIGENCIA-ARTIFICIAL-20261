@@ -3207,14 +3207,14 @@ salida          {"volatilidad": 0.6148…, "referencia": 0.6243…}`;
                     lineas={CODIGO_FUGA}
                     lineaCorrecta={3}
                     tipos={[
-                        'Partición: hay que barajar las filas antes de separar la prueba.',
+                        'Partición: hay que barajar antes de separar la prueba.',
                         'Unidades: los rendimientos deberían ir en pesos y no en porcentaje.',
                         'Respuesta: shift(-5) debería ser shift(5), porque mira el futuro.',
                         'Ventana: una variable usa observaciones posteriores al corte.',
                     ]}
                     tipoCorrecto={3}
                     consecuencias={[
-                        'El programa se detiene con un error cuando llega al último día.',
+                        'El programa se detiene con un error en el último día.',
                         'La prueba da un error bajo, y en producción se equivoca más.',
                         'El modelo queda igual, porque dos días de más no alcanzan a pesar.',
                         'El error sale bajo en la prueba y sigue igual de bajo en producción.',

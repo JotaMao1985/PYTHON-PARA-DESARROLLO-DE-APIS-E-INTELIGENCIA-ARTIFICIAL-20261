@@ -1771,12 +1771,12 @@ const SesionSection = () => (
             ]}
             tipoCorrecto={3}
             consecuencias={[
-                'Dos peticiones al mismo tiempo usan la misma sesión desde hilos distintos.',
                 'Ninguna petición puede escribir en la base, porque la sesión nunca hace commit.',
                 'FastAPI rechaza la dependencia al arrancar, porque no tiene finally.',
+                'Dos peticiones al mismo tiempo usan la misma sesión desde hilos distintos.',
                 'Cada petición abre una conexión nueva y nunca la devuelve.',
             ]}
-            consecuenciaCorrecta={0}
+            consecuenciaCorrecta={2}
             explicacion={<>Una <code>Session</code> es un objeto con estado que representa una transacción: no se comparte entre hilos sin sincronizar, y se usa desde un solo hilo a la vez <Cita k='sqlalchemy-doc-session-basics' loc='«Is the Session thread-safe? Is AsyncSession safe to share in concurrent tasks?»' />. FastAPI corre cada ruta escrita con <code>def</code> en un grupo de hilos <Cita k='fastapi-doc-async' loc='«Path operation functions»' />, así que dos peticiones simultáneas tocan la misma sesión. Además, lo que una petición deja a medias lo hereda la siguiente. Las pruebas, que van una por una, no lo ven.</>}
             impacto={<>Crear el motor al importar no es el problema: el motor sí se comparte, y está hecho para eso. El criterio B3 del Taller del Corte II pide justamente eso: ninguna sesión a nivel de módulo.</>}
         />

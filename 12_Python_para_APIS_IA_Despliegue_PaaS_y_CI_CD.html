@@ -3524,12 +3524,12 @@ docker rm -f trm trm-pg; docker network rm red-trm      # al terminar`;
                     ]}
                     tipoCorrecto={1}
                     consecuencias={[
-                        'La URL respondió 502 hasta que se corrigió la variable.',
                         'La URL siguió respondiendo, con la versión anterior.',
+                        'La URL respondió 502 hasta que se corrigió la variable.',
                         'La URL respondió, pero sin la base de datos.',
                         'Render volvió sola a la configuración anterior.',
                     ]}
-                    consecuenciaCorrecta={1}
+                    consecuenciaCorrecta={0}
                     explicacion={<>La línea del puerto es cierta, pero es una consecuencia: el proceso terminó antes de abrir ninguno. Render la escribió seis minutos después de la traza y en rojo; la traza no tenía color. Su guía pone entre las causas de ese mensaje que el servicio no abra ningún puerto <Cita k='render-doc-troubleshooting' loc='«Startup failures», «Port scan timeout reached»' />. Quien lee solo la última línea revisa <code>PORT</code> y <code>--host</code>, que estaban bien.</>}
                     impacto={<>En el registro de un despliegue busca la <em>primera</em> falla, no el último mensaje. Dentro de la traza es al revés: la causa está al final, como en la sección 7. La misma guía aconseja empezar filtrando las líneas de nivel <code>error</code> <Cita k='render-doc-troubleshooting' loc='«1. Check the logs»' />: aquí la traza no tenía esa marca, así que mira también sin el filtro.</>}
                 />

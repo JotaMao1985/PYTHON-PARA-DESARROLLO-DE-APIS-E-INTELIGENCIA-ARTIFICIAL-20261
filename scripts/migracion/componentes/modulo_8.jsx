@@ -1225,7 +1225,7 @@ const CachesSection = () => (
             ]}
             lineaCorrecta={6}
             tipos={[
-                'Error de orden: la sesión se abre antes de leer el token de la configuración.',
+                'Error de orden: la sesión se abre antes de leer el token de configuración.',
                 'Error de manejo: el cierre no está en un finally; una excepción se lo salta.',
                 'Error de tipo: una función con yield no puede declarar que devuelve un Iterator.',
                 'Error de configuración: el token se lee aunque la configuración no lo traiga.',
